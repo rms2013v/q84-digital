@@ -198,7 +198,7 @@ def cta(title='Find out if Business Central fits your business', text='Pick a ti
     {right}
   </div></div></section>'''
 
-PHOTO_H = {'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119}  # height of the 2000px version
+PHOTO_H = {'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119, 'business-central-papercut': 1119}  # height of the 2000px version
 
 def page_head(title, crumb, h1, lede, button=True, art=None, photo=None):
     # photo = (name, alt, focus, phone focus[, desktop width[, video]]): images/<name>-{800,1200,2000}.webp behind the header text.
@@ -624,7 +624,7 @@ add('business-central/', 'business-central',
     'What Is Business Central? Features & Fit | Q84 Digital',
     'What Business Central does, its core features for finance, inventory, sales, purchasing and warehousing, and how to tell whether it fits your operations.',
     page_head('Business Central', 'Business Central', 'Microsoft Dynamics 365 Business Central',
-              'One cloud ERP for finance, inventory, sales, purchasing and warehousing, built for small and midsize companies and connected to Microsoft 365.', art=('page-business-central.webp', 'Illustration of a cloud connected to a ledger, a box, a shopping cart and a bar chart')) + f'''
+              'One cloud ERP for finance, inventory, sales, purchasing and warehousing, built for small and midsize companies and connected to Microsoft 365.', photo=('business-central-papercut', 'Layered paper-cut illustration of a glowing cloud connected by ribbons to floating islands with a finance desk, a warehouse with a forklift, a delivery truck, a shop and a meeting room with charts', '60% 20%', '72% 60%')) + f'''
 <section id="overview-video"><div class="wrap split video-split">
   <div class="stack"><span class="eyebrow">Watch the overview</span><h2>See Business Central in three minutes</h2>
   <p class="lede">Microsoft\u2019s official overview of Business Central: how finance, sales, inventory and operations come together in one system.</p>
