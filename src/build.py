@@ -338,7 +338,7 @@ TOUR = '''<section id="tour" style="border-top:1px solid var(--line)">
   </div>
 
   <div class="tour-panel" role="tabpanel" id="panel-wh" aria-labelledby="tab-wh" hidden>
-    <figure class="shot" style="margin:0" data-shot="@/images/warehouse-bin-contents.png" data-alt="Business Central Bin Contents report showing warehouse quantity and available quantity to take by bin">
+    <figure class="shot" style="margin:0" data-shot="@/images/warehouse-bin-contents.webp" data-alt="Business Central Bin Contents report showing warehouse quantity and available quantity to take by bin">
       <div class="shot-bar"><b>Bin Contents</b><span>Example data</span></div>
       <div class="shot-body">
         <div class="fields"><div><span>Source</span><b>SO-101009</b></div><div><span>Location</span><b>MAIN</b></div><div><span>Assigned to</span><b>Picker 2</b></div><div><span>Lines</span><b>6</b></div></div>
@@ -879,7 +879,7 @@ add('migration/quickbooks/', 'mig-quickbooks',
     page_head('Migration', '<a href="@/migration/">Migration</a> / QuickBooks', 'QuickBooks to Business Central migration',
               'You’ve outgrown QuickBooks. We move your accounts, customers, vendors, items and balances into Business Central, then prove the numbers match.', art=('paper-mig-quickbooks.webp', 'Paper-cut illustration of an open ledger book and calculator, cardboard boxes on a wooden pallet, and a laptop showing an inventory list, joined by a small paper path')) + f'''
 <section><div class="wrap split">
-  <div class="stack"><span class="eyebrow">Why companies move</span><h2>Signs you’ve outgrown QuickBooks</h2><p class="lede">QuickBooks is a good accounting system for a small company. It wasn’t built to run inventory, warehouses and several entities. For a closer look, read <a href="@/blog/signs-you-have-outgrown-quickbooks/">seven signs your distribution business has outgrown QuickBooks</a>.</p></div>
+  <div class="stack"><span class="eyebrow">Why companies move</span><h2>Signs you’ve outgrown QuickBooks</h2><p class="lede">QuickBooks is a good accounting system for a small company. It wasn’t built to run inventory, warehouses and several entities. For a closer look, read <a href="@/blog/signs-you-have-outgrown-quickbooks/">seven signs your distribution business has outgrown QuickBooks</a>. If NetSuite is also on your shortlist, see <a href="@/blog/business-central-vs-netsuite/">how Business Central and NetSuite compare for distributors</a>.</p></div>
   {checks(['<strong>Inventory lives in spreadsheets.</strong> Stock and costs are tracked outside your books. <a href="@/migration/spreadsheets/">We move those too.</a>', '<strong>More than one location or company.</strong> Consolidation and inter-company work take days.', '<strong>Month-end takes a week.</strong> Reports are rebuilt in Excel every month.', '<strong>File size and speed.</strong> QuickBooks Desktop slows down or hits its limits.', '<strong>No real controls.</strong> Approvals, user permissions and audit trails are thin.'])}
 </div></section>
 <section class="band"><div class="wrap">
@@ -1358,7 +1358,7 @@ add('integrations/power-bi/', 'int-powerbi',
 {cta('Want reports you don’t have to rebuild every month?', 'Book a free 30-minute call. Tell us which numbers matter and we’ll show you how to get them.')}''', [faq_schema(FAQ_PBI)])
 
 # WAREHOUSE INSIGHT (mobile WMS app for Business Central)
-WI_SHOT = next((f for f in ('shot-warehouse-insight-app.webp', 'shot-warehouse-insight-app.png') if os.path.exists(os.path.join(ROOT, 'images', f))), None)
+WI_SHOT = next((f for f in ('shot-warehouse-insight-app.webp', 'shot-warehouse-insight-app.webp') if os.path.exists(os.path.join(ROOT, 'images', f))), None)
 WI_FIG = (f'<figure class="phone-shot"><img src="@/images/{WI_SHOT}" alt="Warehouse Insight mobile app home screen with item inquiry, bin inquiry, count, receive, put-away, move, pick, ship, consumption, output, assembly order, license plate and scratchpad" width="329" height="664" loading="lazy"><figcaption>The Warehouse Insight home screen on a handheld device.</figcaption></figure>'
           if WI_SHOT else '')
 FAQ_WI = [
@@ -1957,7 +1957,7 @@ add('development/', 'development',
     <div class="card">{icon('link')}<h3>APIs &amp; integrations</h3><p>Custom API pages and connections to the other systems your business runs on.</p></div>
     <div class="card">{icon('chart')}<h3>Automation</h3><p>Job queue tasks, workflows and Power Automate flows for routine work.</p></div>
     <div class="card">{icon('warehouse')}<h3>Warehouse &amp; operations</h3><p>Picking rules, labels and scanning steps tailored to how your floor works.</p></div>
-    <div class="card">{icon('migrate')}<h3>NAV code conversion</h3><p>Old C/AL customizations rewritten as AL extensions, or replaced with standard features.</p></div>
+    <div class="card">{icon('migrate')}<h3>NAV code conversion</h3><p>Old C/AL customizations rewritten as AL extensions, or replaced with standard features. <a href="@/blog/nav-customizations-business-central/">What happens to your NAV customizations →</a></p></div>
   </div>
 </div></section>
 <section class="band"><div class="wrap split">
@@ -2460,6 +2460,7 @@ compare_page('compare/netsuite/', 'cmp-netsuite', 'NetSuite',
 <p>Business Central is sold and implemented almost entirely through Microsoft partners, so you can choose a firm by industry, size and location, and change partners later without changing software. NetSuite can be implemented by Oracle NetSuite’s own services team or by partners. Either way, the consultant’s experience in your industry matters more than the product logo.</p>
 <h2>Day to day with Microsoft 365</h2>
 <p>For teams that live in Outlook, Excel and Teams, Business Central’s Microsoft 365 integration is a practical difference. Sales staff can create quotes from Outlook, finance can open almost any list in Excel and publish changes back, and colleagues can share a live customer or order card in a Teams chat.</p>
+<p>Running a distribution business? Our article on <a href="@/blog/business-central-vs-netsuite/">Business Central vs NetSuite for small distributors</a> goes deeper on warehouse features, pricing and what each costs to run.</p>
 <h2>Switching between them</h2>
 <p>Companies move in both directions. A move is a new implementation either way: master data, open transactions and balances are migrated, and detailed history usually stays in the old system for reference.</p>''', art=('paper-cmp-netsuite.webp', 'Paper-cut illustration of a balance scale weighing a laptop against a white paper cloud'))
 
@@ -2714,8 +2715,12 @@ def _home_v2():
     from home_v2 import home
     f = os.path.join(ROOT, 'index.html'); s = open(f).read()
     ver = lambda n: hashlib.md5(open(os.path.join(ROOT, 'assets', n), 'rb').read()).hexdigest()[:8]
-    fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap">')
+    # DM Sans and Manrope are self-hosted (latin variable fonts, SIL Open Font License) instead of loaded from Google Fonts
+    UR = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+    fonts = ('<link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>'
+             '<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>'
+             f'<style>@font-face{{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/dm-sans-latin.woff2) format("woff2");unicode-range:{UR}}}'
+             f'@font-face{{font-family:"Manrope";font-style:normal;font-weight:600 800;font-display:swap;src:url(/assets/fonts/manrope-latin.woff2) format("woff2");unicode-range:{UR}}}</style>')
     s = home(s)
     s = s.replace('</head>', f'{fonts}<link rel="stylesheet" href="/assets/home-v2.css?v={ver("home-v2.css")}">\n</head>', 1)
     s = s.replace('</body>', f'<script src="/assets/home-v2.js?v={ver("home-v2.js")}" defer></script>\n</body>', 1)

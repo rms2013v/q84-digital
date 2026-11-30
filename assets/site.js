@@ -115,8 +115,11 @@
   }
 
   // Real screenshots replace the example screens once the files exist in /images
+  // (fetched only when a screenshot comes near the viewport, so they don't weigh on the first load)
   var shots = document.querySelectorAll('[data-shot]');
-  [].forEach.call(shots, function (fig) {
+  function loadShot(fig) {
+    if (fig.dataset.shotLoaded) return;
+    fig.dataset.shotLoaded = '1';
     var img = new Image();
     img.onload = function () {
       img.alt = fig.getAttribute('data-alt') || '';
@@ -126,7 +129,20 @@
       if (tag) tag.textContent = '';
     };
     img.src = fig.getAttribute('data-shot');
-  });
+  }
+  if ('IntersectionObserver' in window) {
+    var shotIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        // load every screenshot in the same tour together, so switching tabs never shows a placeholder
+        var group = en.target.closest('section') || document;
+        [].forEach.call(group.querySelectorAll('[data-shot]'), function (f) { loadShot(f); shotIO.unobserve(f); });
+      });
+    }, { rootMargin: '600px 0px' });
+    [].forEach.call(shots, function (fig) { shotIO.observe(fig); });
+  } else {
+    [].forEach.call(shots, loadShot);
+  }
   // Click-to-play video: the player loads only when the visitor asks for it
   [].forEach.call(document.querySelectorAll('.video-poster'), function (b) {
     b.addEventListener('click', function () {

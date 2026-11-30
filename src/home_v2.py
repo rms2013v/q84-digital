@@ -27,7 +27,7 @@ def home(s):
 
     # A + B: slogan and featured-client card. One client is featured at a time (logo + industry),
     # the next four sit in the grid below; rd.js rotates through them. No quotes or results are invented.
-    img = lambda f, n, w, h, cls='': f'<img class="{cls}" src="/images/clients/{f}" alt="" width="{w}" height="{h}" loading="eager" decoding="async">'
+    img = lambda f, n, w, h, cls='': f'<img class="{cls}" src="/images/clients/{f}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
     feat = ''.join(img(f, n, w, h, 'is-on' if k == 0 else '') for k, (f, n, w, h, ind) in enumerate(CLIENT_LOGOS))
     grid = ''.join(f'<button type="button" class="rd-cc-cell" data-i="{k}" tabindex="-1">{img(f, n, w, h)}</button>' for k, (f, n, w, h, ind) in enumerate(CLIENT_LOGOS[1:5], 1))
     names = ''.join(f'<li>{n}</li>' for f, n, w, h, ind in CLIENT_LOGOS)
