@@ -20,7 +20,7 @@ add(GP_EOS_PATH, 'guide-gp-eos',
     GP_EOS_DESC,
     guide_head('Dynamics GP end of support', 'Dynamics GP end of support: dates and your options',
                'Microsoft is retiring Dynamics GP. Here’s exactly what ends and when, what keeps working, and how to plan a move on your own timetable.',
-               photo=('guide-gp-diorama', 'Miniature model scene of workers moving servers and boxes by truck from an old office building to a modern building with a cloud-shaped roof', '60% 55%', '30% 60%')) + f'''
+               photo=('guide-gp-papercut', 'Layered paper-cut illustration of an old office with a CRT computer and servers beside a large hourglass running low at sunset, with people carrying boxes over a bridge to a modern glass office with a cloud', '60% 40%', '70% 60%')) + f'''
 <section style="padding-top:32px"><div class="wrap prose">
 <p><strong>The short answer:</strong> Microsoft ends product support for Dynamics GP on <strong>December 31, 2029</strong>. That’s the last day for product updates, tax and regulatory updates and technical support. Security patches, if needed, continue until <strong>April 30, 2031</strong>. Older GP versions lose support sooner: GP 2018 on January 11, 2028, and GP 2016 already lost support on July 14, 2026. Microsoft has also stopped selling GP to new customers and points existing customers to <a href="@/business-central/">Dynamics 365 Business Central</a>.</p>
 <p>GP won’t switch off on those dates. But every month you run it past them, you carry more risk: tax changes you have to handle yourself, no help when something breaks, and fewer people who know the product.</p>
@@ -36,6 +36,7 @@ add(GP_EOS_PATH, 'guide-gp-eos',
       <tr><td>Dynamics GP 2015 and earlier</td><td>Out of support</td><td>Already ended</td></tr>
     </tbody></table></div>
   <p class="shot-note" style="margin-top:12px">Source: <a href="{GP_LIFECYCLE}" target="_blank" rel="noopener">Microsoft Dynamics GP lifecycle policy</a>, checked November 2026. Microsoft has moved these dates before, so check the page for the latest.</p>
+  <p style="margin-top:12px">Running Dynamics NAV rather than GP? NAV 2018, the last version, loses extended support on January 11, 2028. See our <a href="@/migration/dynamics-nav/">Dynamics NAV to Business Central migration guide</a>.</p>
 </div></section>
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">What stops</span><h2>What stops, and what keeps working</h2><p class="lede">Support ending is a gradual risk, not a cliff. These are the parts of GP that feel it first.</p></div>
@@ -77,7 +78,7 @@ add(NAV_COST_PATH, 'guide-nav-cost',
     NAV_COST_DESC,
     guide_head('NAV to Business Central cost', 'How much does moving from NAV to Business Central cost?',
                'An honest look at what drives the price of leaving Dynamics NAV, how the two paths compare, and what most companies end up spending.',
-               photo=('guide-nav-diorama', 'Miniature model scene of workers sorting parts from an old building beside coins and a calculator, while a crane builds a modern office from blue blocks', '60% 55%', '45% 60%')) + f'''
+               photo=('guide-nav-cost-papercut', 'Layered paper-cut illustration of people carrying a calculator, a plan and gold coins from old computers on a hill to a modern glass office with a piggy bank, coin stacks and a laptop', '60% 50%', '70% 60%')) + f'''
 <section style="padding-top:32px"><div class="wrap prose">
 <p><strong>The short answer:</strong> moving from <a href="@/migration/dynamics-nav/">Dynamics NAV to Business Central</a> typically starts at {cur('$35,000 to $50,000', 'CA$35,000 to CA$50,000')} for implementation services, plus monthly Business Central licenses. A small, lightly customized NAV system sits at that starting point. Heavy customization, several companies or manufacturing push it higher. The single biggest factor is how much custom code your NAV system carries.</p>
 <p>Timing matters too. NAV 2016 is already out of support, NAV 2017 loses extended support on January 11, 2027, and NAV 2018, the last version, on January 11, 2028.</p>
@@ -126,7 +127,7 @@ add(NAV_COST_PATH, 'guide-nav-cost',
   {checks(['<strong>Start with an object analysis.</strong> Knowing what each customization does is the cheapest way to cut scope.', '<strong>Retire aggressively.</strong> Reports, fields and code nobody uses shouldn’t move.', '<strong>Prefer apps to custom code.</strong> Proven AppSource apps cost less to maintain than your own extensions.', '<strong>Clean data first.</strong> Delete duplicates and inactive records in NAV before migration starts.', '<strong>Phase it.</strong> Finance and inventory first; warehousing and integrations next.'])}
 </div></section>
 {faq_section(FAQ_NAV_COST, 'NAV upgrade cost questions')}
-{related('Keep reading', [('@/migration/dynamics-nav/', 'NAV to Business Central upgrade', 'Upgrade or re-implement, and what happens to your code.'), ('@/guides/implementation-cost/', 'Implementation cost', 'The full Business Central budget, line by line.'), ('@/development/', 'AL extensions', 'Rebuilding the customizations you keep.')])}
+{related('Keep reading', [('@/migration/dynamics-nav/', 'NAV to Business Central migration', 'Steps, timelines, common problems and what happens to your code.'), ('@/guides/implementation-cost/', 'Implementation cost', 'The full Business Central budget, line by line.'), ('@/development/', 'AL extensions', 'Rebuilding the customizations you keep.')])}
 {cta('Get a NAV upgrade estimate', 'Book a free 30-minute call. We’ll look at your NAV version and customizations and tell you which path will cost less.')}''',
     [article_schema(NAV_COST_PATH, 'How much does moving from NAV to Business Central cost?', NAV_COST_DESC), faq_schema(FAQ_NAV_COST)])
 

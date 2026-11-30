@@ -18,7 +18,7 @@ Contact: hello@q84digital.com, (253) 294-9237
 - [Business Central Data Migration Services](https://q84digital.com/migration/): Move to Business Central with clean, reconciled data. Migration from QuickBooks, Dynamics GP, Dynamics NAV, Sage, other ERPs and spreadsheets.
 - [QuickBooks to Business Central Migration](https://q84digital.com/migration/quickbooks/): Move from QuickBooks Online or Desktop to Microsoft Dynamics 365 Business Central with clean data, real inventory and balances that reconcile to the cent.
 - [Migrate from Dynamics GP to Business Central](https://q84digital.com/migration/dynamics-gp/): Move from Dynamics GP to Business Central before GP support ends: Microsoft’s migration tools, segments to dimensions, history and add-on replacements.
-- [Dynamics NAV to Business Central Upgrade](https://q84digital.com/migration/dynamics-nav/): Upgrade from Dynamics NAV to Business Central before NAV 2018 support ends in 2028: upgrade or re-implement, C/AL customizations, cost and cloud.
+- [Dynamics NAV to Business Central Migration](https://q84digital.com/migration/dynamics-nav/): Dynamics NAV to Business Central migration: upgrade vs re-implementation, step-by-step process, timelines, cost ranges, common problems and FAQs.
 - [Sage 50 & 100 to Business Central Migration](https://q84digital.com/migration/sage/): Move from Sage 50 or Sage 100 to Microsoft Dynamics 365 Business Central: what maps where, how data is extracted, and how balances are reconciled.
 - [Moving from Spreadsheets to Business Central](https://q84digital.com/migration/spreadsheets/): Replace inventory, customer and order spreadsheets with Microsoft Dynamics 365 Business Central: cleaning Excel data, building master data and opening stock.
 

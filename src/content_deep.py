@@ -32,7 +32,7 @@ DEEP['implementation/'] = ('What a well-run Business Central implementation look
 DEEP['business-central/'] = ('How Business Central works day to day', '''
 <p>Microsoft Dynamics 365 Business Central is a cloud ERP for small and midsize companies. It replaces separate accounting, inventory and order systems with one database, so a sales order, the stock it reserves, the shipment and the invoice are all the same record moving through stages.</p>
 <h3>Who Business Central is built for</h3>
-<p>It typically suits companies with roughly 10 to a few hundred employees, from distributors and manufacturers to professional services firms. Companies usually move to it from QuickBooks, Sage or older Microsoft products such as Dynamics GP and Dynamics NAV, when spreadsheets and disconnected tools start costing more than they save.</p>
+<p>It typically suits companies with roughly 10 to a few hundred employees, from distributors and manufacturers to professional services firms. Companies usually move to it from QuickBooks, Sage or older Microsoft products such as <a href="@/migration/dynamics-gp/">Dynamics GP</a> and <a href="@/migration/dynamics-nav/">Dynamics NAV</a>, when spreadsheets and disconnected tools start costing more than they save.</p>
 <h3>Role centers instead of menus</h3>
 <p>Each user opens Business Central to a role center: a home page built for their job. An accountant sees cash, receivables and payables; a warehouse manager sees open picks and shipments; a buyer sees items below their reorder point. Every number can be drilled into to see the entries behind it.</p>
 <h3>Microsoft 365 built in</h3>
@@ -353,7 +353,7 @@ DEEP['guides/implementation-timeline/'] = ('Example timeline: a 20-person distri
 <li>Manufacturing with routings and capacity planning.</li>
 <li>Several companies with inter-company transactions and consolidation.</li>
 <li>EDI with large retailers, because each trading partner tests and certifies separately.</li>
-<li>Heavily customized source systems, such as older Dynamics NAV.</li>
+<li>Heavily customized source systems, such as older <a href="@/migration/dynamics-nav/">Dynamics NAV</a>.</li>
 </ul>
 <h3>How to keep your project on schedule</h3>
 <p>Agree the go-live date at the start and work backwards. Book key users’ time for testing weeks in advance. Hold a short weekly status meeting with an open-issues list, and make sure every issue has an owner and a date. Most delays come from questions waiting for answers, not from the work itself.</p>
@@ -431,7 +431,7 @@ MORE = {}
 MORE['blog/'] = '''<h3>Topics we cover</h3>
 <ul>
 <li><strong>ERP selection:</strong> when to move off entry-level accounting, how to compare systems and how to run a fair evaluation.</li>
-<li><strong>Migration:</strong> moving from QuickBooks, Sage, Dynamics GP, Dynamics NAV and spreadsheets without losing control of your numbers.</li>
+<li><strong>Migration:</strong> moving from QuickBooks, Sage, Dynamics GP, <a href="@/migration/dynamics-nav/">Dynamics NAV</a> and spreadsheets without losing control of your numbers.</li>
 <li><strong>Inventory and warehouse:</strong> costing, replenishment, landed cost, bins, picking and scanning.</li>
 <li><strong>Getting more from Business Central:</strong> reporting, automation, Microsoft’s twice-yearly updates and features worth switching on.</li>
 </ul>'''
@@ -464,7 +464,9 @@ MORE['development/'] = '''<h3>Common extension requests</h3>
 MORE['guides/erp-readiness-checklist/'] = '''<h3>Who should fill in each section</h3>
 <p>Finance and reporting goes to your controller or bookkeeper. Inventory, purchasing and sales go to the people who run purchasing and order entry. Warehouse and fulfillment goes to your warehouse lead. Data, integrations and technology goes to whoever manages IT or your current systems. The owner or general manager should answer the goals, budget and timeline sections, because those are the decisions that shape everything else.</p>'''
 
-MORE['guides/implementation-cost/'] = '''<h3>How to compare two quotes</h3>
+MORE['guides/implementation-cost/'] = '''<h3>Moving from Dynamics NAV?</h3>
+<p>NAV moves are priced mostly by how much custom code has to be replaced, rebuilt or retired. Our <a href="@/migration/dynamics-nav/">NAV to Business Central migration guide</a> covers the two paths, each step, typical timelines and cost ranges.</p>
+<h3>How to compare two quotes</h3>
 <p>Implementation quotes are only comparable when the scope is the same. Line them up against the same list: modules, companies, locations, number of trial data loads, integrations, custom reports, training sessions and post-go-live support. A cheaper quote often leaves out items the other includes, which come back later as change orders.</p>'''
 
 MORE['guides/implementation-timeline/'] = '''<h3>Phasing a larger project</h3>

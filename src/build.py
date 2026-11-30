@@ -198,10 +198,11 @@ def cta(title='Find out if Business Central fits your business', text='Pick a ti
     {right}
   </div></div></section>'''
 
-PHOTO_H = {'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-diorama': 1119, 'guide-nav-diorama': 1119}  # height of the 2000px version
+PHOTO_H = {'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119}  # height of the 2000px version
 
 def page_head(title, crumb, h1, lede, button=True, art=None, photo=None):
-    # photo = (name, alt, focus, phone focus[, desktop width]): images/<name>-{800,1200,2000}.webp behind the header text.
+    # photo = (name, alt, focus, phone focus[, desktop width[, video]]): images/<name>-{800,1200,2000}.webp behind the header text.
+    # video = 'name' plays video/<name>.mp4 over the still on wide screens only, and never with reduced motion (the still stays as poster/fallback).
     # A width over 100% (e.g. '135%') pushes the subject right, out from behind the heading, on wide screens.
     btn = f'<div class="hero-actions"><a class="btn btn-primary" {CTA_ATTR}>{CTA_LABEL}</a></div>' if button else ''
     if art:
@@ -214,10 +215,16 @@ def page_head(title, crumb, h1, lede, button=True, art=None, photo=None):
 <p class="lede">{lede}</p>{btn}
 </div><figure class="page-head-art{" is-blend" if wh else ""}"><img src="@/images/{src}" alt="{esc(alt)}" width="{aw}" height="{ah}" fetchpriority="high"></figure></div></div>'''
     if photo:
-        name, alt, pos, pos_s, img_w = (tuple(photo) + ('100%',))[:5]
+        name, alt, pos, pos_s, img_w, vid = (tuple(photo) + ('100%', None)[len(photo) - 4:])[:6]
         srcset = ', '.join(f'@/images/{name}-{w}.webp {w}w' for w in (800, 1200, 2000))
         bg = (f'<img class="photo-hero-img" src="@/images/{name}-1200.webp" srcset="{srcset}" sizes="100vw" '
               f'alt="{esc(alt)}" width="2000" height="{PHOTO_H[name]}" fetchpriority="high">')
+        if vid:
+            bg += (f'<video class="photo-hero-img photo-hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" '
+                   f'poster="@/images/{name}-1200.webp" data-src="@/video/{vid}.mp4"></video>'
+                   '<script>(function(v){if(matchMedia("(min-width:861px)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){'
+                   'v.src=v.dataset.src;v.addEventListener("playing",function(){v.classList.add("is-on")});v.play().catch(function(){})}})'
+                   '(document.currentScript.previousElementSibling)</script>')
         open_ = f'<div class="page-head photo-hero" style="--pos:{pos};--pos-s:{pos_s};--img-w:{img_w}">{bg}<div class="wrap stack">'
     else:
         open_ = '<div class="page-head"><div class="wrap stack">'
@@ -357,6 +364,7 @@ FAQ_HOME = [
     ('How much does Business Central cost?', 'Licenses are a monthly per-user subscription from Microsoft. Implementation is a one-time project quoted after a free discovery call. Our calculator estimates your license cost in a minute.', ('@/licensing/', 'Estimate your costs')),
     ('How long does implementation take?', 'A focused finance and inventory rollout usually takes a few months. Projects with manufacturing, advanced warehousing or several integrations take longer. You get a timeline after discovery.', ('@/implementation/', 'How implementation works')),
     ('Can Business Central replace QuickBooks?', 'Yes. Companies usually move when they need proper inventory, multiple companies or better reporting. We handle the data migration.', ('@/migration/quickbooks/', 'QuickBooks to Business Central')),
+    ('Can you move us from Dynamics NAV to Business Central?', 'Yes. Business Central is the modern version of NAV. Depending on your NAV version and custom code, we either upgrade your NAV database or set Business Central up fresh and migrate your data. Most NAV moves take three to six months.', ('@/migration/dynamics-nav/', 'Dynamics NAV to Business Central migration')),
     ('Can Business Central integrate with Shopify?', 'Yes. Business Central has a Shopify connector, and we build other integrations through its APIs.', ('@/integrations/shopify/', 'Shopify integration')),
     ('Are you a Microsoft partner?', CFG.get('partner_statement') or 'Q84 Digital is an independent Business Central consultancy. Microsoft licenses are billed by Microsoft or a Microsoft licensing partner. We help you choose the right plan, set it up and keep it right-sized as you grow.', ('@/licensing/', 'Licensing & pricing')),
     ('Do you only work with companies in Tacoma?', 'No. We have offices in Vancouver, BC and Tacoma, WA, work on site across the Vancouver and Seattle–Tacoma areas, and work remotely with companies anywhere in the US and Canada. Business Central is a cloud system, so most project work happens online either way.', ('@/business-central-partner-tacoma/', 'Business Central in Tacoma & Seattle')),
@@ -416,7 +424,7 @@ def add(path, nav, title, desc, body, schema=None, image=None, subnav=False):
 def slug(t):
     return re.sub(r'[^a-z0-9]+', '-', html.unescape(t).lower()).strip('-')
 
-NAV_SHORT = {'Choosing a partner': 'Partner', 'Business Central in Washington': 'Washington', 'Our Vancouver office': 'Office', 'Business Central in Canada': 'In Canada', 'What clients say': 'Reviews', 'Watch the overview': 'Overview', 'Choosing the right ERP': 'Is it enough?', 'Moving from QuickBooks?': 'From QuickBooks', 'Where you\u2019re coming from': 'Source systems', 'How Business Central helps': 'Features', 'Is it the right fit?': 'Fit', 'Marketing agencies': 'Agencies', 'Medical and aesthetic clinics': 'Clinics', 'Who we work with': 'Clients', 'Construction and restoration': 'Construction', 'Step by step': 'Steps',
+NAV_SHORT = {'Choosing a partner': 'Partner', 'Business Central in Washington': 'Washington', 'Our Vancouver office': 'Office', 'Business Central in Canada': 'In Canada', 'What clients say': 'Reviews', 'Watch the overview': 'Overview', 'Choosing the right ERP': 'Is it enough?', 'Moving from QuickBooks?': 'From QuickBooks', 'Where you\u2019re coming from': 'Source systems', 'How Business Central helps': 'Features', 'Is it the right fit?': 'Fit', 'Marketing agencies': 'Agencies', 'Medical and aesthetic clinics': 'Clinics', 'Who we work with': 'Clients', 'Construction and restoration': 'Construction', 'Step by step': 'Steps', 'Common problems': 'Problems', 'Path finder · Interactive tool': 'Quiz',
              'What moves where': 'Mapping', 'What changes': 'Mapping', 'Why companies move': 'Why move', 'Why now': 'Why now', 'Our process': 'Process', 'Two paths': 'Paths',
              'Warning signs': 'Signs', 'How we fix it': 'How we fix it', 'Root causes': 'Causes', 'Local partner': 'Local', 'Who we help': 'Industries', 'Service area': 'Service area',
              'What we do': 'Services', 'What we build': 'What we build', 'Our approach': 'Approach', 'What syncs': 'What syncs', 'Beyond the basics': 'More',
@@ -429,7 +437,7 @@ def with_subnav(body):
     def fix(m):
         attrs, inner = m.group(1), m.group(2)
         if 'promo-section' in attrs or 'cta-section' in attrs or 'data-nosubnav' in attrs: return m.group(0)
-        e = re.search(r'class="eyebrow">(.*?)<', inner)
+        e = re.search(r'class="eyebrow[^"]*">(.*?)<', inner)
         if not e: return m.group(0)
         idm = re.search(r'id="([^"]+)"', attrs)
         sid = idm.group(1) if idm else slug(e.group(1))
@@ -815,7 +823,7 @@ add('migration/', 'migration',
               'Move customers, vendors, items, open documents and balances into Business Central, then reconcile everything so your numbers match on day one.', art=('page-migration.webp', 'Illustration of boxes and folders moving from an old computer to a laptop and the cloud')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">Where you're coming from</span><h2>Systems we migrate from</h2>
-  <p class="lede">Every source system has its own quirks. QuickBooks stores items and customers differently from Business Central, Dynamics GP has its own migration tools, and Dynamics NAV often carries years of custom code. We plan the move around the system you actually have.</p></div>
+  <p class="lede">Every source system has its own quirks. QuickBooks stores items and customers differently from Business Central, Dynamics GP has its own migration tools, and <a href="@/migration/dynamics-nav/">Dynamics NAV</a> often carries years of custom code. We plan the move around the system you actually have.</p></div>
   <div class="fgrid">
     <a class="fitem" href="@/migration/quickbooks/">{icon('migrate')}<h3>QuickBooks</h3><p>QuickBooks Online and Desktop: customers, vendors, items, open items and balances.</p><span class="more">QuickBooks to Business Central \u2192</span></a>
     <a class="fitem" href="@/migration/dynamics-gp/">{icon('migrate')}<h3>Dynamics GP</h3><p>Microsoft’s GP-to-Business Central migration tools, plus the cleanup they don’t do.</p><span class="more">GP to Business Central \u2192</span></a>
@@ -941,53 +949,180 @@ add('migration/dynamics-gp/', 'mig-gp',
 {cta('Planning your move off Dynamics GP?', 'Book a free 30-minute call to talk through your GP setup, add-ons and timing.')}''', [faq_schema(FAQ_GP)])
 
 # DYNAMICS NAV
+NAV_DESC = 'Dynamics NAV to Business Central migration: upgrade vs re-implementation, step-by-step process, timelines, cost ranges, common problems and FAQs.'
 FAQ_NAV = [
-    ('Can we upgrade NAV directly to Business Central online?', 'Not in one step. NAV 2018 and earlier versions first need upgrading to a Business Central on-premises version, then Microsoft’s cloud migration moves the data online. Older NAV versions often get a fresh implementation with data migration instead, which can be quicker and cleaner.', None),
-    ('What happens to our NAV customizations?', 'Old C/AL code can’t run in Business Central online. Each customization is either replaced with a standard feature, replaced with an AppSource app, or rewritten as an AL extension. Many turn out to be unnecessary.', ('@/development/', 'AL development')),
-    ('Is NAV still supported?', 'Every version of Dynamics NAV is past mainstream support. NAV 2018, the last version, reaches the end of extended support on January 11, 2028. Check Microsoft’s lifecycle pages for your exact version.', None),
-    ('How much does moving from NAV to Business Central cost?', 'Most NAV moves are mid-sized projects, because the custom code has to be replaced, rebuilt or retired. The biggest cost drivers are your NAV version, the amount of custom code, add-ons, integrations and how much history you bring. We give a fixed quote after a short assessment.', ('@/guides/nav-to-business-central-cost/', 'NAV to Business Central cost guide')),
+    ('Can we upgrade NAV directly to Business Central online?', 'Not in one step. NAV databases first need upgrading to a Business Central on-premises version, sometimes through one or more intermediate versions, and then Microsoft’s cloud migration moves the data online. Older NAV versions often get a fresh implementation with data migration instead, which can be quicker and cleaner.', None),
+    ('How long does a NAV to Business Central migration take?', 'Most NAV moves take three to six months from assessment to go-live. A single company with little custom code can be live in about three months; several companies, manufacturing or heavy customization usually take six months or more and are often phased.', ('@/guides/implementation-timeline/', 'Business Central implementation timeline')),
+    ('How much does moving from NAV to Business Central cost?', f'Implementation services typically start at {cur("$35,000 to $50,000", "CA$35,000 to CA$50,000")} for a lightly customized, single-company NAV system, and run {cur("$50,000 to $100,000", "CA$50,000 to CA$100,000")} or more with warehousing, add-ons, integrations and heavier custom code. Business Central licenses are a separate monthly subscription. We give a fixed quote after a short assessment.', ('@/guides/nav-to-business-central-cost/', 'NAV to Business Central cost guide')),
+    ('What happens to our NAV customizations?', 'Old C/AL code can’t run in Business Central online. Each customization is either replaced with a standard feature, replaced with an AppSource app, rewritten as an AL extension, or retired. Many turn out to be unnecessary.', ('@/development/', 'AL development')),
+    ('Is NAV still supported?', 'Every version of Dynamics NAV is past mainstream support. NAV 2016 and earlier are fully out of support, NAV 2017 loses extended support on January 11, 2027, and NAV 2018, the last version, on January 11, 2028. Check Microsoft’s lifecycle pages for your exact version.', None),
+    ('Can we keep our NAV history?', 'Yes, in two ways. A technical upgrade brings your full history forward. A re-implementation brings master data, open items, balances and summary history, while NAV stays available read-only for looking up old documents. Most companies find two to three years of summary history is plenty.', None),
+    ('Will our users need retraining?', 'Some, but less than for a new system. Business Central grew out of NAV, so documents, journals and posting work the same way. The main changes are the browser-based interface, role centers and new features. Plan for role-based training sessions a few weeks before go-live.', None),
+    ('What about our NAV add-ons?', 'Each third-party add-on needs a decision: the vendor’s Business Central version, a different AppSource app, a standard Business Central feature, or a small extension. Many well-known NAV add-on vendors now sell Business Central apps. We list them all in the assessment, because they shape both cost and timeline.', None),
+    ('When is the best time to go live?', 'At the start of a month or quarter, outside your busy season and not in the same weeks as year-end close. Many companies plan backwards from that date and from their NAV version’s support end date.', None),
     ('Should we move to the cloud or stay on-premises?', 'Most companies choose Business Central online: Microsoft handles hosting, updates and backups. On-premises still exists for specific needs, and we’ll discuss the trade-offs with you.', None),
 ]
+NAV_STEPS = [
+    ('Assess', '1–2 weeks', 'We review your NAV version, modules, add-ons, integrations and reports, and run an object analysis that lists every modified or custom object.'),
+    ('Choose the path', '1 week', 'Technical upgrade or re-implementation, with the effort, cost and risk of each laid out in writing. You get a fixed scope for the path you choose.'),
+    ('Design', '2–4 weeks', 'Workshops on finance, sales, purchasing, inventory and any warehousing or manufacturing. We decide what stays, what changes and what Business Central now does as standard.'),
+    ('Rework custom code', '3–8 weeks', 'Each customization is replaced with a standard feature, an AppSource app or an AL extension, or retired. Add-ons and integrations are rebuilt or replaced in parallel.'),
+    ('Migrate data', '3–6 weeks', 'NAV data is cleaned and moved into a test company, with at least two trial loads reconciled against NAV before the final one.'),
+    ('Test', '2–4 weeks', 'Your team runs real orders, receipts, shipments and a mock month-end in Business Central, and signs off on balances and processes.'),
+    ('Train', '1–2 weeks', 'Role-based sessions for finance, sales, purchasing and warehouse users, using your own data.'),
+    ('Go live', '1 week + 30 days', 'Final data load at a period end, hands-on support in the first weeks and through the first month-end close. NAV stays read-only for lookups.'),
+]
+NAV_PROBLEMS = [
+    ('Custom code nobody understands', 'NAV customizations were often written years ago by developers who have moved on, with no documentation.', 'An object analysis at the start shows what each change does and who still uses it, so nothing is rewritten blindly.'),
+    ('Add-ons without a Business Central version', 'Some NAV add-on vendors never built a Business Central app, or charge differently for it.', 'List every add-on early and confirm the replacement before scope is fixed.'),
+    ('Dirty or bloated data', 'Duplicate customers, blocked items and decades of history slow migration and fill Business Central storage.', 'Clean up in NAV before the first trial load, and bring summary history rather than every transaction.'),
+    ('Integrations that talk to SQL directly', 'Many NAV integrations read and write the NAV database directly, which Business Central online doesn’t allow.', 'Rebuild them on Business Central’s APIs or use standard connectors for e-commerce, EDI and shipping.'),
+    ('Reports that don’t come across', 'Classic NAV reports and many custom reports don’t run in Business Central as they are.', 'Rebuild only the reports people actually use, and move the rest to Excel, financial reports or Power BI.'),
+    ('Copying NAV instead of improving it', 'A straight copy carries old workarounds into the new system, along with their cost.', 'Use the move to retire workarounds that Business Central now handles as standard.'),
+    ('Underestimating the team’s time', 'Key users still run the business while testing, so the project slips.', 'Agree on time for key users up front and schedule testing around busy periods.'),
+    ('Going live at the wrong time', 'Go-live lands in the busy season or in the same weeks as year-end close, overloading finance and the warehouse at once.', 'Plan backwards from the start of a month or quarter in a quieter period, with two weeks of buffer before go-live.'),
+]
+
+# "Upgrade or re-implement?" quiz: each answer scores toward a technical upgrade (+) or a re-implementation (-);
+# the reason text is shown in the result when that answer pushes the score one way.
+NAV_QUIZ = [
+    ('version', 'Which version of NAV are you on?', [
+        ('Dynamics NAV 2018', 3, 'NAV 2018 is the most direct starting point for a technical upgrade.'),
+        ('Dynamics NAV 2017', 2, 'NAV 2017 is recent enough for a technical upgrade.'),
+        ('Dynamics NAV 2016', 0, ''),
+        ('Dynamics NAV 2015', -2, 'NAV 2015 needs extra upgrade steps, which often costs more than starting clean.'),
+        ('NAV 2013 R2 or earlier', -4, 'Versions this old need several upgrade steps; a fresh start is usually quicker and cheaper.'),
+        ('Not sure', 0, '')]),
+    ('custom', 'How customized is your NAV system?', [
+        ('Lightly: a few small changes', 2, 'Few customizations means little code to rewrite as AL extensions.'),
+        ('Moderately: a handful of custom features', 0, ''),
+        ('Heavily: core processes depend on custom code', -2, 'Heavy custom code has to be rewritten either way; starting clean lets you retire much of it.'),
+        ('Not sure', 0, '')]),
+    ('fit', 'How well do your NAV processes fit the business today?', [
+        ('Well. We want to keep working the same way', 2, 'You’re happy with how NAV works, so carrying your setup forward makes sense.'),
+        ('Mostly, with some workarounds', 0, ''),
+        ('Poorly. Lots of workarounds we’d like to drop', -3, 'You want to change how you work, which a fresh setup does better than an upgrade.')]),
+    ('data', 'What shape is your NAV data in?', [
+        ('Clean and well maintained', 1, 'Clean data upgrades smoothly.'),
+        ('Some cleanup needed', 0, ''),
+        ('Messy: duplicates, old items, inconsistent setup', -2, 'Messy data is easier to clean on the way into a new setup than to carry forward.')]),
+    ('history', 'How much NAV history do you need in Business Central?', [
+        ('Full detailed history (audits, lot tracking, costing)', 2, 'You need full detailed history, which a technical upgrade brings across.'),
+        ('A few years of summary history', 0, ''),
+        ('Open items and balances are enough', -1, 'You only need open items and balances, so a fresh start loses nothing important.')]),
+    ('addons', 'What about third-party add-ons?', [
+        ('None, or all have Business Central versions', 1, 'Your add-ons already have Business Central versions.'),
+        ('Several, and some have no Business Central version', -1, 'Add-ons without a Business Central version need replacing, which favours a redesign.'),
+        ('Not sure', 0, '')]),
+]
+
+def nav_quiz_html():
+    qs = ''
+    for i, (key, q, opts) in enumerate(NAV_QUIZ, 1):
+        labels = ''.join(f'<label><input type="radio" name="{key}" value="{j}" data-u="{u}" data-why="{esc(w)}"{" data-unsure" if t == "Not sure" else ""}> {t}</label>' for j, (t, u, w) in enumerate(opts))
+        qs += f'<fieldset><legend><span class="quiz-n">{i}</span>{q}</legend><div class="choice">{labels}</div></fieldset>'
+    return f'''<section id="path-quiz" class="quiz-section"><div class="wrap"><div class="quiz-card">
+  <div class="quiz-head"><div class="stack" style="gap:12px"><span class="eyebrow quiz-badge">Path finder · Interactive tool</span><h2>Upgrade or re‑implement? Find your path in one minute</h2>
+    <p class="lede">Answer six quick questions about your NAV system and get an instant recommendation, with the reasons behind it. It’s a starting point, not a quote: a short assessment of your NAV objects confirms it.</p></div>
+    <ul class="quiz-facts"><li><strong>6</strong> questions</li><li><strong>1</strong> minute</li><li><strong>0</strong> sign-up</li></ul></div>
+  <form class="calc quiz" id="navQuiz" onsubmit="return false">
+    <div class="stack" style="gap:22px">{qs}</div>
+    <div class="calc-out quiz-out" aria-live="polite">
+      <div class="quiz-progress"><span id="nq-count">0</span> of {len(NAV_QUIZ)} answered</div>
+      <div id="nq-empty"><h3 style="margin:0">Your recommended path</h3><p class="sub" style="margin:6px 0 0">Answer the questions and your result appears here.</p></div>
+      <div id="nq-result" hidden>
+        <span class="sub" id="nq-kicker">Recommended path</span>
+        <div class="big" id="nq-title" style="font-size:2rem"></div>
+        <div class="quiz-meter" aria-hidden="true"><span id="nq-dot"></span></div>
+        <div class="quiz-scale" aria-hidden="true"><span>Re-implement</span><span>Upgrade</span></div>
+        <p id="nq-text" style="margin:0"></p>
+        <ul id="nq-why"></ul>
+        <p class="sub" id="nq-note" hidden style="margin:0">A few answers were “not sure”. An object analysis of your NAV database would firm this up.</p>
+        <a class="btn btn-primary" {CTA_ATTR} style="justify-self:start">Confirm it in a free 30-minute call</a>
+      </div>
+    </div>
+  </form>
+</div></div></section>'''
+
+def nav_steps_html():
+    return ''.join(f'<li><span class="eyebrow" style="display:block;margin-bottom:4px">{d}</span><h3>{t}</h3><p>{p}</p></li>' for t, d, p in NAV_STEPS)
+
 add('migration/dynamics-nav/', 'mig-nav',
-    'Dynamics NAV to Business Central Upgrade | Q84 Digital',
-    'Upgrade from Dynamics NAV to Business Central before NAV 2018 support ends in 2028: upgrade or re-implement, C/AL customizations, cost and cloud.',
-    page_head('Migration', '<a href="@/migration/">Migration</a> / Dynamics NAV', 'Dynamics NAV to Business Central upgrade',
-              'Business Central is the modern version of NAV. Getting there depends on your NAV version and how much custom code you carry. We’ll help you choose the right path.', art=('page-mig-nav.webp', 'Illustration of steps leading from an old monitor up to a modern laptop')) + f'''
+    'Dynamics NAV to Business Central Migration | Q84 Digital',
+    NAV_DESC,
+    page_head('Migration', '<a href="@/migration/">Migration</a> / Dynamics NAV', 'Dynamics NAV to Business Central migration',
+              'Business Central is the modern version of Dynamics NAV. This page covers how to get there: the two paths, each step, how long it takes, what it costs and the problems to plan for.',
+              photo=('nav-migration-papercut', 'Layered paper-cut illustration of old computers, tape reels and a dot-matrix printer on a hill, with people carrying boxes down a winding path to a modern glass office with a cloud, laptop, tablet and phone', '60% 25%', '62% 60%')) + f'''
+<section style="padding-top:32px"><div class="wrap prose">
+<p><strong>In short:</strong> moving from Dynamics NAV to Business Central means either a <strong>technical upgrade</strong>, which brings your NAV database, setup and history forward and rewrites customizations as AL extensions, or a <strong>re-implementation</strong>, which sets up Business Central fresh and migrates master data, open items and summary history. Most NAV migrations take <strong>three to six months</strong>, and implementation services typically start at {cur('$35,000 to $50,000', 'CA$35,000 to CA$50,000')}. The biggest factors in both time and cost are your NAV version and how much custom code you carry.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Support dates</span><h2>Is your NAV version still supported?</h2><p class="lede">Every Dynamics NAV version is past mainstream support. Extended support, which covers security fixes only, is ending version by version, and your version also shapes the best path to Business Central.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Version</th><th>Extended support</th><th>Usual path to Business Central</th></tr></thead>
+    <tbody>
+      <tr><td>Dynamics NAV 2018</td><td>Ends January 11, 2028</td><td>Technical upgrade or re-implementation, decided by an object analysis</td></tr>
+      <tr><td>Dynamics NAV 2017</td><td>Ends January 11, 2027</td><td>Technical upgrade or re-implementation, decided by an object analysis</td></tr>
+      <tr><td>Dynamics NAV 2016</td><td>Ended April 14, 2026</td><td>Usually re-implementation; upgrade if lightly customized</td></tr>
+      <tr><td>Dynamics NAV 2015</td><td>Ended January 14, 2025</td><td>Usually re-implementation</td></tr>
+      <tr><td>NAV 2013 R2 and earlier</td><td>Already ended</td><td>Re-implementation with data migration</td></tr>
+    </tbody></table></div>
+  <p class="shot-note" style="margin-top:12px">Dates from Microsoft’s fixed lifecycle policy for each version. Check Microsoft’s lifecycle pages for your exact version and any changes.</p>
+</div></section>
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">Two paths</span><h2>Upgrade or re-implement?</h2><p class="lede">There’s no single right answer. The choice depends on your version, your customizations and how well NAV still fits your business.</p></div>
   <div class="grid g2">
     <div class="card"><span class="tag">Technical upgrade</span><h3>Bring your data and setup forward</h3>
-      <ul class="checks"><li><div>Best for recent NAV versions with clean data</div></li><li><div>Keeps your history and setup largely as-is</div></li><li><div>Customizations rewritten as AL extensions</div></li><li><div>Several upgrade steps for older versions</div></li></ul></div>
+      <ul class="checks"><li><div>Best for NAV 2017 or 2018 with clean data</div></li><li><div>Keeps your full history and setup largely as-is</div></li><li><div>Customizations rewritten as AL extensions</div></li><li><div>Goes through Business Central on-premises, then Microsoft’s cloud migration</div></li></ul></div>
     <div class="card"><span class="tag">Re-implementation</span><h3>Start clean, bring the data you need</h3>
-      <ul class="checks"><li><div>Best for older versions or heavy customization</div></li><li><div>Uses standard Business Central features first</div></li><li><div>Open items, balances and summary history migrated</div></li><li><div>Often simpler to maintain afterwards</div></li></ul></div>
+      <ul class="checks"><li><div>Best for older versions or heavy customization</div></li><li><div>Uses standard Business Central features first</div></li><li><div>Master data, open items, balances and summary history migrated</div></li><li><div>Often simpler and cheaper to maintain afterwards</div></li></ul></div>
   </div>
 </div></section>
+{nav_quiz_html()}
 <section class="band"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Support dates</span><h2>Is your NAV version still supported?</h2><p class="lede">Every Dynamics NAV version is past mainstream support. Extended support, which covers security fixes only, is ending version by version.</p></div>
+  <div class="section-head"><span class="eyebrow">Step by step</span><h2>How a NAV to Business Central migration works</h2><p class="lede">These are the steps we follow on every NAV project. Durations are typical for a mid-sized move, and several steps overlap.</p></div>
+  <ol class="steps" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">{nav_steps_html()}</ol>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Timeline</span><h2>How long a NAV migration takes</h2><p class="lede">From the first assessment to go-live. Your NAV version, custom code and how quickly decisions get made matter more than the number of users.</p></div>
   <div class="table-wrap"><table>
-    <thead><tr><th>Version</th><th>Extended support</th><th>Status in late 2026</th></tr></thead>
+    <thead><tr><th>Your NAV system</th><th>Typical timeline</th></tr></thead>
     <tbody>
-      <tr><td>Dynamics NAV 2018</td><td>Ends January 11, 2028</td><td>Security fixes only</td></tr>
-      <tr><td>Dynamics NAV 2017</td><td>Ends January 11, 2027</td><td>Security fixes only, ending soon</td></tr>
-      <tr><td>Dynamics NAV 2016</td><td>Ended April 14, 2026</td><td>Out of support</td></tr>
-      <tr><td>Dynamics NAV 2015</td><td>Ended January 14, 2025</td><td>Out of support</td></tr>
-      <tr><td>NAV 2013 R2 and earlier</td><td>Already ended</td><td>Out of support</td></tr>
+      <tr><td>One company, finance and basic inventory, few customizations</td><td>About 3 months</td></tr>
+      <tr><td>Warehousing, a handful of add-ons and integrations, moderate custom code</td><td>4 to 6 months</td></tr>
+      <tr><td>Several companies, manufacturing, heavy custom code or many integrations</td><td>6 months or more, usually phased</td></tr>
     </tbody></table></div>
-  <p class="shot-note" style="margin-top:12px">Dates from Microsoft’s fixed lifecycle policy for each version. Check Microsoft’s lifecycle pages for your exact version and any changes.</p>
+  <p style="margin-top:16px"><a class="more" href="@/guides/implementation-timeline/">Business Central implementation timeline →</a></p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">What it costs</span><h2>What a NAV migration usually costs</h2><p class="lede">{cur('Implementation services in US dollars, before Business Central licenses and apps.', 'Implementation services in Canadian dollars, before Business Central licenses, apps and tax.')} The price depends far more on your custom code than on your number of users.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Your NAV system</th><th>Typical path</th><th>Typical cost</th></tr></thead>
+    <tbody>
+      <tr><td>One company, finance and basic inventory, few customizations</td><td>Re-implementation with data migration</td><td>{cur('$35,000 to $50,000', 'CA$35,000 to CA$50,000')}</td></tr>
+      <tr><td>Warehousing, a handful of add-ons and integrations, moderate custom code</td><td>Either path, after an object analysis</td><td>{cur('$50,000 to $100,000', 'CA$50,000 to CA$100,000')}</td></tr>
+      <tr><td>Several companies, manufacturing, heavy custom code or many integrations</td><td>Usually phased</td><td>{cur('$100,000 and up', 'CA$100,000 and up')}</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:16px"><a class="more" href="@/guides/nav-to-business-central-cost/">Full NAV to Business Central cost guide →</a></p>
 </div></section>
 <section><div class="wrap split">
-  <div class="stack"><span class="eyebrow">What it costs</span><h2>What a NAV move usually costs</h2><p class="lede">Most NAV moves are mid-sized projects, because years of custom code have to be replaced, rebuilt or retired. The price depends far more on that code than on your number of users.</p><p><a class="more" href="@/guides/nav-to-business-central-cost/">NAV to Business Central cost guide →</a></p></div>
-  {checks(['<strong>Custom code.</strong> The single biggest driver. An object analysis shows what can be retired or replaced with standard features.', '<strong>Your NAV version.</strong> Older versions need more upgrade steps, so they often get a fresh implementation instead.', '<strong>Add-ons and integrations.</strong> Each needs a Business Central version, an app or a rebuild.', '<strong>History.</strong> Open items and summary history keep the project lean; NAV stays read-only for lookups.'])}
-</div></section>
-<section class="band"><div class="wrap split">
   <div class="stack"><span class="eyebrow">Custom code</span><h2>What happens to your NAV customizations</h2><p class="lede">Years of NAV customizations are often the biggest part of the project. Many are no longer needed because Business Central now does the job as standard.</p><p><a class="more" href="@/blog/nav-customizations-business-central/">What happens to your NAV customizations →</a></p></div>
   {checks(['<strong>Replace with standard.</strong> Features that Business Central has added since your NAV version.', '<strong>Replace with an app.</strong> Proven AppSource apps for EDI, warehouse scanning, shipping and more.', '<strong>Rewrite as an extension.</strong> Genuinely unique processes rebuilt in AL, upgrade-safe.', '<strong>Retire.</strong> Reports and fields nobody uses anymore.'])}
 </div></section>
-<section><div class="wrap split">
-  <div class="stack"><span class="eyebrow">Our process</span><h2>From NAV to Business Central</h2></div>
-  {checks(['<strong>Assess.</strong> NAV version, modules, objects, customizations, add-ons and integrations.', '<strong>Choose the path.</strong> Upgrade or re-implement, with the cost and effort of each laid out.', '<strong>Rework custom code.</strong> Each customization replaced, rebuilt or retired.', '<strong>Migrate and test.</strong> Data moved into a test environment and checked by your team.', '<strong>Go live.</strong> Cutover at a period end with support for the first close.'])}
+<section class="band"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Common problems</span><h2>Common NAV migration problems and how to avoid them</h2><p class="lede">Most NAV projects that run late or over budget hit the same few problems. All of them are cheaper to deal with at the start than during testing.</p></div>
+  <div class="grid g2">{''.join(f'<div class="card"><h3>{a}</h3><p><strong>Why it happens:</strong> {b}</p><p style="margin-bottom:0"><strong>How to avoid it:</strong> {c}</p></div>' for a, b, c in NAV_PROBLEMS)}</div>
 </div></section>
-{faq_section(FAQ_NAV, 'NAV upgrade questions')}
+<section><div class="wrap">
+{worked('A manufacturer on NAV 2018 with three companies', 'A 45-user manufacturer runs a US and a Canadian company plus a holding company on NAV 2018, with production orders, about 60 modified objects, a shipping add-on and an EDI connection. NAV 2018 support ends in January 2028, and the on-premises server is due for replacement.',
+        [('Weeks 1–2: Assess', 'Object analysis sorts the 60 customizations: 30 replaced by standard Business Central features, 8 by AppSource apps, 14 rebuilt as AL extensions, 8 retired.'),
+         ('Week 3: Path', 'Technical upgrade, because NAV 2018 data is clean and the team wants its full production and costing history in Business Central.'),
+         ('Weeks 4–12: Build', 'Extensions written and tested; shipping and EDI moved to their vendors’ Business Central apps; reports rebuilt in Excel and Power BI.'),
+         ('Weeks 8–16: Upgrade and test', 'Two upgrade runs into Business Central on-premises and cloud migration to a sandbox; users test production, shipping and a mock month-end in all three companies.'),
+         ('Weeks 17–20: Go live', 'Final upgrade over a month-end weekend, then support through the first close and intercompany consolidation.')],
+        'Live on Business Central online in about five months, with the full NAV history, half as many customizations to maintain and no more server or upgrade projects.')}
+</div></section>
+{faq_section(FAQ_NAV, 'NAV to Business Central migration questions')}
 {MIG_RELATED('@/migration/dynamics-nav/')}
 {cta('Still running Dynamics NAV?', 'Book a free 30-minute call. We’ll look at your version and customizations and suggest the simplest path.')}''', [faq_schema(FAQ_NAV)])
 
@@ -1927,7 +2062,7 @@ POSTS = [
 <h2>When NetSuite is the better fit</h2>
 <ul><li>You have many subsidiaries in several countries and need consolidation from day one.</li><li>You want one vendor for ERP, ecommerce and CRM, and you’re comfortable with Oracle’s contract terms.</li><li>Your team doesn’t use Microsoft 365 and has no plans to.</li></ul>
 <h2>When Business Central is the better fit</h2>
-<ul><li>You want predictable monthly costs and published prices.</li><li>You need warehouse bins, picking and shipping without paying for extra modules.</li><li>Your team already lives in Outlook, Excel and Teams.</li><li>You want a choice of local partners and the option to change partner without changing software.</li><li>You’re on <a href="@/migration/quickbooks/">QuickBooks</a> or <a href="@/migration/dynamics-gp/">Dynamics GP</a> today and want a familiar path.</li></ul>
+<ul><li>You’re on Dynamics NAV or GP today and want to stay with Microsoft. See our guides to <a href="@/migration/dynamics-nav/">moving from NAV to Business Central</a> and <a href="@/migration/dynamics-gp/">moving from GP</a>.</li><li>You want predictable monthly costs and published prices.</li><li>You need warehouse bins, picking and shipping without paying for extra modules.</li><li>Your team already lives in Outlook, Excel and Teams.</li><li>You want a choice of local partners and the option to change partner without changing software.</li><li>You’re on <a href="@/migration/quickbooks/">QuickBooks</a> or <a href="@/migration/dynamics-gp/">Dynamics GP</a> today and want a familiar path.</li></ul>
 <blockquote>Compare the price in year three, with the warehouse features you actually need. That’s where the two systems really differ.</blockquote>
 <h2>Questions to ask both vendors</h2>
 <ol><li>What will we pay in year three, with our users and modules?</li><li>Which of our warehouse processes are in the base product, and which need modules or apps?</li><li>Can you demo our top five scenarios with our own items and customers?</li><li>Who will implement it, and how many similar distributors have they done?</li><li>What happens to our data and costs if we leave?</li></ol>

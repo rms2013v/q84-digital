@@ -86,6 +86,17 @@
     });
   });
 
+  // In-page section menu: fade an edge (and show an arrow) where tabs are scrolled out of view
+  [].forEach.call(document.querySelectorAll('.subnav-links'), function (box) {
+    function edges() {
+      var max = box.scrollWidth - box.clientWidth;
+      box.classList.toggle('more-left', box.scrollLeft > 2);
+      box.classList.toggle('more-right', box.scrollLeft < max - 2);
+    }
+    box.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+    edges();
+  });
   // In-page section menu: highlight the section in view
   var sub = document.querySelector('.subnav');
   if (sub && 'IntersectionObserver' in window) {
@@ -96,7 +107,8 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         links.forEach(function (a) { a.removeAttribute('aria-current'); });
-        var a = map[en.target.id]; if (a) { a.setAttribute('aria-current', 'true'); if (a.scrollIntoView && sub.scrollWidth > sub.clientWidth) sub.querySelector('.subnav-links').scrollLeft = a.offsetLeft - 16; }
+        var a = map[en.target.id], box = sub.querySelector('.subnav-links');
+        if (a) { a.setAttribute('aria-current', 'true'); if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); }
       });
     }, { rootMargin: '-35% 0px -60% 0px' });
     Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
@@ -655,4 +667,50 @@ document.addEventListener('click', function (e) {
     document.dispatchEvent(new Event('q84:currency'));
   });
   sync();
+})();
+
+/* NAV path quiz: sums each answer's score (+ upgrade, - re-implement) and explains the strongest reasons */
+(function () {
+  var f = document.getElementById('navQuiz');
+  if (!f) return;
+  var names = [];
+  [].forEach.call(f.querySelectorAll('fieldset input'), function (i) { if (names.indexOf(i.name) < 0) names.push(i.name); });
+  var $ = function (id) { return document.getElementById(id); };
+  var PATHS = {
+    up: ['Technical upgrade', 'Bring your NAV database, setup and history forward, and rewrite your customizations as AL extensions. It goes through Business Central on-premises, then Microsoft’s cloud migration.'],
+    re: ['Re-implementation', 'Set Business Central up fresh around how you work now, using standard features first, and migrate master data, open items and summary history. NAV stays read-only for lookups.'],
+    either: ['Either path could work', 'Your answers point both ways. An object analysis of your NAV database usually settles it: it shows how much custom code you carry and what each path would cost.']
+  };
+  function update() {
+    var score = 0, n = 0, unsure = 0, why = [];
+    names.forEach(function (nm) {
+      var c = f.querySelector('input[name="' + nm + '"]:checked');
+      if (!c) return;
+      n++;
+      var u = +c.dataset.u;
+      score += u;
+      if (c.hasAttribute('data-unsure')) unsure++;
+      if (c.dataset.why) why.push([u, c.dataset.why]);
+    });
+    $('nq-count').textContent = n;
+    var show = n >= 3;
+    $('nq-empty').hidden = show;
+    $('nq-result').hidden = !show;
+    if (!show) return;
+    var key = score >= 4 ? 'up' : score <= -3 ? 're' : 'either';
+    $('nq-kicker').textContent = n < names.length ? 'Early result: answer all ' + names.length + ' for a firmer one' : 'Recommended path';
+    $('nq-title').textContent = PATHS[key][0];
+    $('nq-text').textContent = PATHS[key][1];
+    // reasons that agree with the result first, strongest first; for "either", the strongest on each side
+    why.sort(function (a, b) { return Math.abs(b[0]) - Math.abs(a[0]); });
+    var pick = key === 'either' ? why : why.filter(function (w) { return key === 'up' ? w[0] > 0 : w[0] < 0; });
+    $('nq-why').innerHTML = '';
+    pick.slice(0, 3).forEach(function (w) { var li = document.createElement('li'); li.textContent = w[1]; $('nq-why').appendChild(li); });
+    $('nq-why').hidden = !pick.length;
+    $('nq-note').hidden = unsure < 2;
+    var pct = Math.max(4, Math.min(96, 50 + score * 4));
+    $('nq-dot').style.left = pct + '%';
+  }
+  f.addEventListener('change', update);
+  update();
 })();
