@@ -668,7 +668,7 @@ add('implementation/', 'implementation',
     'Business Central Implementation Partner | Q84 Digital',
     'A senior-led Business Central implementation partner: discovery, design, build, data migration, testing and go-live, delivered by the consultant who scopes it.',
     page_head('Implementation', 'Services / Implementation', 'Business Central implementation partner',
-              'A structured rollout that gets your team working in Business Central with clean data, tested processes and support after go-live.', art=('page-implementation.webp', 'Illustration of a laptop with a project plan, steps leading to a flag, a blueprint and a gear')) + f'''
+              'A structured rollout that gets your team working in Business Central with clean data, tested processes and support after go-live.', art=('paper-implementation.webp', 'Paper-cut illustration of a paper laptop showing a simple project plan, a stepping-stone path winding up to a small flag on a hill, a rolled blueprint and a gear, tiny paper people walking the path')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Common problems</span><h2>Why ERP projects go sideways</h2><p class="lede">Most failed implementations fail for the same few reasons. Our method is built to prevent each one.</p></div>
   {checks(['<strong>Vague scope.</strong> Nobody agrees on what “done” means, so the budget keeps moving.', '<strong>Dirty data.</strong> Old records are loaded as-is and cause problems from day one.', '<strong>Too much customization.</strong> Custom code replaces standard features and makes upgrades harder.', '<strong>Rushed testing.</strong> Real processes aren’t tested end to end before go-live.', '<strong>Untrained users.</strong> People go back to spreadsheets because nobody showed them how.'])}
@@ -702,7 +702,7 @@ add('licensing/', 'licensing',
     'Business Central Essentials vs Premium Pricing | Q84 Digital',
     'Business Central Essentials vs Premium: license prices, what each plan includes, Team Members licenses, and a cost calculator for your own users.',
     page_head('Licensing', 'Services / Licensing &amp; pricing', 'Business Central pricing: Essentials vs Premium',
-              'What you’ll pay Microsoft for licenses, what drives implementation cost, and a quick calculator for your own numbers.', button=False, art=('page-licensing.webp', 'Illustration of three license cards of increasing size, a key and a stack of coins')) + '''
+              'What you’ll pay Microsoft for licenses, what drives implementation cost, and a quick calculator for your own numbers.', button=False, art=('paper-licensing.webp', 'Paper-cut illustration of three paper license cards of increasing size standing like steps, a large golden paper key and a stack of gold coins')) + '''
 <section style="padding-top:32px" id="calculator"><div class="wrap">
   <div class="section-head"><span class="eyebrow">Cost estimator</span><h2>Estimate your Business Central costs</h2></div>
   <form class="calc" id="calc" onsubmit="return false">
@@ -820,7 +820,7 @@ add('migration/', 'migration',
     'Business Central Data Migration Services | Q84 Digital',
     'Move to Business Central with clean, reconciled data. Migration from QuickBooks, Dynamics GP, Dynamics NAV, Sage, other ERPs and spreadsheets.',
     page_head('Migration', 'Migration', 'Business Central data migration',
-              'Move customers, vendors, items, open documents and balances into Business Central, then reconcile everything so your numbers match on day one.', art=('page-migration.webp', 'Illustration of boxes and folders moving from an old computer to a laptop and the cloud')) + f'''
+              'Move customers, vendors, items, open documents and balances into Business Central, then reconcile everything so your numbers match on day one.', art=('paper-migration.webp', 'Paper-cut illustration of cardboard boxes and folders travelling along a winding paper path from an old beige CRT computer to a modern laptop, with a soft white paper cloud above')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">Where you're coming from</span><h2>Systems we migrate from</h2>
   <p class="lede">Every source system has its own quirks. QuickBooks stores items and customers differently from Business Central, Dynamics GP has its own migration tools, and <a href="@/migration/dynamics-nav/">Dynamics NAV</a> often carries years of custom code. We plan the move around the system you actually have.</p></div>
@@ -877,7 +877,7 @@ add('migration/quickbooks/', 'mig-quickbooks',
     'QuickBooks to Business Central Migration | Q84 Digital',
     'Move from QuickBooks Online or Desktop to Microsoft Dynamics 365 Business Central with clean data, real inventory and balances that reconcile to the cent.',
     page_head('Migration', '<a href="@/migration/">Migration</a> / QuickBooks', 'QuickBooks to Business Central migration',
-              'You’ve outgrown QuickBooks. We move your accounts, customers, vendors, items and balances into Business Central, then prove the numbers match.', art=('page-mig-quickbooks.webp', 'Illustration of an accounting ledger and calculator, boxes on a pallet and a laptop with an inventory list')) + f'''
+              'You’ve outgrown QuickBooks. We move your accounts, customers, vendors, items and balances into Business Central, then prove the numbers match.', art=('paper-mig-quickbooks.webp', 'Paper-cut illustration of an open ledger book and calculator, cardboard boxes on a wooden pallet, and a laptop showing an inventory list, joined by a small paper path')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Why companies move</span><h2>Signs you’ve outgrown QuickBooks</h2><p class="lede">QuickBooks is a good accounting system for a small company. It wasn’t built to run inventory, warehouses and several entities. For a closer look, read <a href="@/blog/signs-you-have-outgrown-quickbooks/">seven signs your distribution business has outgrown QuickBooks</a>.</p></div>
   {checks(['<strong>Inventory lives in spreadsheets.</strong> Stock and costs are tracked outside your books. <a href="@/migration/spreadsheets/">We move those too.</a>', '<strong>More than one location or company.</strong> Consolidation and inter-company work take days.', '<strong>Month-end takes a week.</strong> Reports are rebuilt in Excel every month.', '<strong>File size and speed.</strong> QuickBooks Desktop slows down or hits its limits.', '<strong>No real controls.</strong> Approvals, user permissions and audit trails are thin.'])}
@@ -921,7 +921,7 @@ add('migration/dynamics-gp/', 'mig-gp',
     'Migrate from Dynamics GP to Business Central | Q84 Digital',
     'Move from Dynamics GP to Business Central before GP support ends: Microsoft’s migration tools, segments to dimensions, history and add-on replacements.',
     page_head('Migration', '<a href="@/migration/">Migration</a> / Dynamics GP', 'Dynamics GP to Business Central migration',
-              'Microsoft is retiring Dynamics GP. Business Central is its natural successor, and Microsoft provides tools to move your data. We plan the move and handle what the tools don’t.', art=('page-mig-gp.webp', 'Illustration of an old server and filing cabinet sending folders to the cloud and a laptop')) + f'''
+              'Microsoft is retiring Dynamics GP. Business Central is its natural successor, and Microsoft provides tools to move your data. We plan the move and handle what the tools don’t.', art=('paper-mig-gp.webp', 'Paper-cut illustration of an old grey server and filing cabinet on a hill sending paper folders along glowing blue lines up to a white paper cloud and down to a laptop')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Why now</span><h2>Why GP customers are moving</h2><p class="lede">Microsoft has stopped selling Dynamics GP to new customers and has announced an end date for product support. Planning a move now means you choose the timing instead of the deadline choosing it for you.</p><p><a class="more" href="@/guides/dynamics-gp-end-of-support/">Dynamics GP end of support: dates and options →</a></p></div>
   {checks(['<strong>Support has an end date.</strong> Tax updates and technical support stop on December 31, 2029, and security patches stop after April 30, 2031.', '<strong>Fewer GP specialists.</strong> Finding consultants and add-on vendors gets harder each year.', '<strong>Cloud and Microsoft 365.</strong> Business Central runs in the cloud and works with Outlook, Excel and Teams.', '<strong>Microsoft’s migration path.</strong> Business Central includes tools built specifically to bring GP data across.'])}
@@ -1136,7 +1136,7 @@ add('migration/sage/', 'mig-sage',
     'Sage 50 & 100 to Business Central Migration | Q84 Digital',
     'Move from Sage 50 or Sage 100 to Microsoft Dynamics 365 Business Central: what maps where, how data is extracted, and how balances are reconciled.',
     page_head('Migration', '<a href="@/migration/">Migration</a> / Sage', 'Sage 50 and Sage 100 to Business Central',
-              'Moving from Sage 50 or Sage 100? We map your Sage data and modules to Business Central, clean it up and reconcile every balance before you switch.', art=('page-mig-sage.webp', 'Illustration of binders on a conveyor moving into a laptop')) + f'''
+              'Moving from Sage 50 or Sage 100? We map your Sage data and modules to Business Central, clean it up and reconcile every balance before you switch.', art=('paper-mig-sage.webp', 'Paper-cut illustration of binders riding along a paper conveyor belt into an open laptop')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Why companies move</span><h2>When Sage stops keeping up</h2></div>
   {checks(['<strong>Sage 50 limits.</strong> Inventory, multi-location stock and users outgrow a small-business system.', '<strong>Sage 100 on old servers.</strong> On-premises hardware, add-ons and upgrades to maintain.', '<strong>Disconnected tools.</strong> E-commerce, warehouse and reporting running beside Sage, not inside it.', '<strong>Microsoft 365.</strong> Teams wanting Outlook, Excel and Teams to work with their ERP.'])}
@@ -1168,7 +1168,7 @@ add('migration/spreadsheets/', 'mig-sheets',
     'Moving from Spreadsheets to Business Central | Q84 Digital',
     'Replace inventory, customer and order spreadsheets with Microsoft Dynamics 365 Business Central: cleaning Excel data, building master data and opening stock.',
     page_head('Migration', '<a href="@/migration/">Migration</a> / Spreadsheets', 'From spreadsheets to Business Central',
-              'When inventory, pricing and orders live in Excel, nobody trusts the numbers. We turn your spreadsheets into clean Business Central data.', art=('page-mig-sheets.webp', 'Illustration of a pile of printed spreadsheets and a calculator turning into a neat database')) + f'''
+              'When inventory, pricing and orders live in Excel, nobody trusts the numbers. We turn your spreadsheets into clean Business Central data.', art=('paper-mig-sheets.webp', 'Paper-cut illustration of a messy pile of printed spreadsheets and a calculator transforming along a short path into a neat stack of blue database cylinders')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">The problem</span><h2>Why spreadsheets stop working</h2></div>
   {checks(['<strong>Several versions of the truth.</strong> Each team keeps its own copy, and they never match.', '<strong>No audit trail.</strong> Nobody knows who changed a price or a stock level, or when.', '<strong>Manual re-entry.</strong> Orders and invoices are typed again into the accounting system.', '<strong>Errors that cost money.</strong> A wrong formula becomes a wrong order or a wrong margin.'])}
@@ -1201,7 +1201,7 @@ add('integrations/', 'integrations',
     'Business Central Integrations & Customization | Q84 Digital',
     'Connect Business Central to Shopify, EDI partners, carriers, CRM and Power BI, add warehouse scanning, and extend it with AL and Power Automate.',
     page_head('Integrations', 'Integrations', 'Business Central integrations and customization',
-              'Connect Business Central to the tools you already use, and extend it where standard features don’t cover your process.', art=('page-integrations.webp', 'Illustration of a central hub connected to a laptop, phone, shopping bag and delivery truck')) + f'''
+              'Connect Business Central to the tools you already use, and extend it where standard features don’t cover your process.', art=('paper-integrations.webp', 'Paper-cut illustration of a central glowing hub disc connected by blue paper ribbons to a laptop, a phone, a shopping bag and a delivery truck')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">What we build</span><h2>Connected systems, less manual entry</h2>
   <p class="lede">Every time someone retypes an order, a tracking number or a stock level, you pay for it in time and errors. Integrations remove those steps so data is entered once and flows where it is needed.</p></div>
@@ -1266,7 +1266,7 @@ add('integrations/shopify/', 'int-shopify',
     'Business Central Shopify Integration | Q84 Digital',
     'Connect Shopify to Business Central with Microsoft’s connector: products, stock, customers, orders, refunds and payouts, set up and tested.',
     page_head('Integrations', '<a href="@/integrations/">Integrations</a> / Shopify', 'Business Central Shopify integration',
-              'Web orders flow into Business Central, stock flows back to your store, and nobody retypes anything. We set up Microsoft’s Shopify connector around how you sell.', art=('page-shopify.webp', 'Illustration of a laptop order list and a phone store page syncing, with a shopping cart of boxes')) + f'''
+              'Web orders flow into Business Central, stock flows back to your store, and nobody retypes anything. We set up Microsoft’s Shopify connector around how you sell.', art=('paper-shopify.webp', 'Paper-cut illustration of a laptop showing an order list and a phone showing a store page, connected by a glowing loop, with a shopping cart full of boxes')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">What syncs</span><h2>What the Shopify connector handles</h2></div>
   <div class="table-wrap"><table>
@@ -1300,7 +1300,7 @@ add('integrations/edi/', 'int-edi',
     'Business Central EDI Integration | Q84 Digital',
     'Set up EDI with Microsoft Dynamics 365 Business Central: purchase orders, ship notices, invoices and inventory updates with retailers and trading partners.',
     page_head('Integrations', '<a href="@/integrations/">Integrations</a> / EDI', 'Business Central EDI integration',
-              'Retailers and large customers expect EDI. We connect Business Central to an EDI provider so orders come in, ship notices go out and invoices are accepted the first time.', art=('page-edi.webp', 'Illustration of documents travelling between a store and a warehouse')) + f'''
+              'Retailers and large customers expect EDI. We connect Business Central to an EDI provider so orders come in, ship notices go out and invoices are accepted the first time.', art=('paper-edi.webp', 'Paper-cut illustration of paper documents flying in an arc between a small store building and a warehouse building')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">Common documents</span><h2>EDI documents most distributors exchange</h2></div>
   <div class="table-wrap"><table>
@@ -1336,7 +1336,7 @@ add('integrations/power-bi/', 'int-powerbi',
     'Business Central Power BI Reporting Setup | Q84 Digital',
     'Power BI reporting for Business Central: Microsoft’s ready-made reports, custom dashboards, dimensions and multi-company reporting, set up properly.',
     page_head('Integrations', '<a href="@/integrations/">Integrations</a> / Power BI', 'Business Central Power BI reporting',
-              'Stop rebuilding reports in Excel every month. We set up Power BI on your Business Central data so the numbers your team needs are always one click away.', art=('page-power-bi.webp', 'Illustration of a monitor with a reporting dashboard, a bar chart and a pie chart')) + f'''
+              'Stop rebuilding reports in Excel every month. We set up Power BI on your Business Central data so the numbers your team needs are always one click away.', art=('paper-power-bi.webp', 'Paper-cut illustration of a monitor showing a dashboard of paper bar and pie charts, with a large paper bar chart and pie chart standing beside it')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">What we set up</span><h2>From ready-made reports to custom dashboards</h2></div>
   <div class="grid g3">
@@ -1373,7 +1373,7 @@ add('integrations/warehouse-insight/', 'int-wi',
     'Warehouse Insight WMS for Business Central | Q84 Digital',
     'Warehouse Insight mobile WMS and Order Ship Express parcel shipping for Business Central: scan, pick, pack and print carrier labels, set up by Q84 Digital.',
     page_head('Integrations', '<a href="@/integrations/">Integrations</a> / Warehouse Insight', 'Warehouse Insight mobile WMS for Business Central',
-              'A scanner-first warehouse app for Business Central. Your team receives, puts away, picks, ships and counts on handheld devices, and every scan updates Business Central straight away.', art=('page-warehouse-insight.webp', 'Illustration of a handheld scanner, a labeled parcel and a label printer printing a shipping label')) + f'''
+              'A scanner-first warehouse app for Business Central. Your team receives, puts away, picks, ships and counts on handheld devices, and every scan updates Business Central straight away.', art=('paper-warehouse-insight.webp', 'Paper-cut illustration of a handheld barcode scanner, a parcel with a label and a label printer printing a shipping label')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">What it is</span><h2>Business Central in your warehouse team’s hands</h2>
     <p class="lede">Warehouse Insight is an advanced warehouse management app for Microsoft Dynamics 365 Business Central. It runs on rugged handhelds and puts every everyday warehouse task on one simple home screen, with large buttons designed for scanning on the move.</p>
@@ -1431,7 +1431,7 @@ add('industries/ecommerce/', 'ecommerce',
     'Business Central for E-commerce Brands | Q84 Digital',
     'Business Central for e-commerce brands: Shopify and marketplace orders, multi-location stock, fulfillment, returns and payout reconciliation.',
     page_head('E-commerce', 'Industries / E-commerce', 'Business Central for e-commerce brands',
-              'Orders from every channel in one system, stock you can trust across warehouses and 3PLs, and payouts that reconcile without a spreadsheet.', art=('page-ecommerce.webp', 'Illustration of a phone with an online store, shopping bag, parcels and a delivery scooter')) + f'''
+              'Orders from every channel in one system, stock you can trust across warehouses and 3PLs, and payouts that reconcile without a spreadsheet.', art=('paper-ecommerce.webp', 'Paper-cut illustration of a phone showing an online store, a shopping bag, parcels and a small delivery scooter on a winding road')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Common challenges</span><h2>Where growing online brands get stuck</h2></div>
   {checks(['<strong>Overselling.</strong> Stock in the store doesn’t match the warehouse.', '<strong>Orders typed twice.</strong> Web orders re-entered for fulfillment and accounting.', '<strong>Payouts that don’t reconcile.</strong> Fees, refunds and reserves make bank matching painful.', '<strong>Margins you can’t see.</strong> Shipping, returns and channel fees never reach product margin.'])}
@@ -1473,7 +1473,7 @@ add('support/', 'support',
     'Business Central Support Services | Q84 Digital',
     'Business Central support from a senior consultant: health checks, troubleshooting, setup fixes, training and enhancements, billed hourly or monthly.',
     page_head('Support', 'Services / Support', 'Business Central support',
-              'Already using Business Central? Get help fixing issues, improving your setup and training your team, from a consultant who knows the system well.', art=('page-support.webp', 'Illustration of a headset beside a laptop showing a chat bubble and a check mark, with a wrench and a mug')) + f'''
+              'Already using Business Central? Get help fixing issues, improving your setup and training your team, from a consultant who knows the system well.', art=('paper-support.webp', 'Paper-cut illustration of a headset beside a laptop showing a chat bubble and a check mark, a wrench and a coffee mug')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">What we help with</span><h2>Support that goes beyond tickets</h2>
   <p class="lede">Most support requests are symptoms of something in the setup: a posting group pointing to the wrong account, a missing batch job or a process people work around. We fix the request and the cause behind it.</p></div>
@@ -1525,7 +1525,7 @@ add('industries/distribution/', 'distribution',
     'Business Central for wholesale distributors: multi-location inventory, purchasing, picking, shipping and landed costs, set up by a supply chain specialist.',
     page_head('Distribution', 'Industries / Wholesale distribution', 'Business Central for wholesale distributors',
               'Accurate stock, faster purchasing and a warehouse that ships the right order the first time.',
-              art=('page-distribution.webp', 'Illustration of warehouse racking with boxes and a forklift lifting a pallet')) + f'''
+              art=('paper-distribution.webp', 'Paper-cut illustration of warehouse racking full of boxes and a yellow forklift lifting a pallet, with a tiny paper worker')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Common challenges</span><h2>Where distributors lose time and margin</h2></div>
   {checks(['<strong>Inventory you can’t trust.</strong> System counts drift from what’s on the shelf.', '<strong>Manual purchasing.</strong> Buyers reorder from memory or spreadsheets.', '<strong>Picking errors.</strong> Wrong items or quantities shipped, and costly returns.', '<strong>Hidden costs.</strong> Freight and duty aren’t added to item costs, so margins look better than they are.'])}
@@ -1569,7 +1569,7 @@ add('industries/manufacturing/', 'manufacturing',
     'Business Central Premium for small and midsize manufacturers: bills of materials, production orders, material planning and product costing, with examples.',
     page_head('Manufacturing', 'Industries / Manufacturing', 'Business Central for manufacturers',
               'Plan production, control materials and know what each product really costs to make.',
-              art=('page-manufacturing.webp', 'Illustration of a machine and conveyor moving metal gears into a box, with a production chart on screen')) + f'''
+              art=('paper-manufacturing.webp', 'Paper-cut illustration of a machine and conveyor moving metal gears into a box, a screen showing a production chart, tiny paper workers')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Common challenges</span><h2>What holds growing manufacturers back</h2><p class="lede">Most small manufacturers start with accounting software and spreadsheets. That works until order volume grows and nobody can say what’s in production, what’s short or what a product really costs.</p></div>
   {checks(['<strong>No production visibility.</strong> Order status lives on the shop floor, not in the system.', '<strong>Costs worked out in spreadsheets.</strong> Material and labor costs are estimates.', '<strong>Material shortages.</strong> Components run out because demand isn’t planned.', '<strong>Disconnected systems.</strong> Production, stock and accounting don’t share data.'])}
@@ -1628,7 +1628,7 @@ add('industries/professional-services/', 'service-industries',
     'Business Central for professional services: project accounting, time, retainers and job costing for agencies, clinics, construction and restoration firms.',
     page_head('Professional services', 'Industries / Professional services', 'Business Central for professional services and project-based businesses',
               'From marketing agencies and clinics to construction and restoration crews: track every hour, job and procedure, bill every client and know what actually makes money.',
-              art=('page-services.webp', 'Illustration of a laptop with a project chart, an alarm clock, a hard hat and a clipboard with an invoice')) + f'''
+              art=('paper-services.webp', 'Paper-cut illustration of a laptop with a project chart, an alarm clock, a hard hat and a clipboard with an invoice')) + f'''
 <section data-nosubnav><div class="wrap split">
   <div class="stack"><span class="eyebrow">Challenges</span><h2>Where service businesses lose margin</h2><p class="lede">In a service business, what you sell is time, skills and parts. When those are tracked in separate spreadsheets and apps, hours go unbilled and nobody can say which jobs are profitable until it’s too late.</p></div>
   {checks(['<strong>Hours that never get billed.</strong> Time is entered late, on paper or not at all.', '<strong>Budgets tracked in spreadsheets.</strong> Overruns show up after the project is finished.', '<strong>Slow invoicing.</strong> Billing waits for someone to collect time, expenses and parts.', '<strong>Technicians working blind.</strong> No service history, contract terms or parts availability in the field.', '<strong>No profitability view.</strong> Margin by project, customer or contract is a guess.'])}
@@ -1902,7 +1902,7 @@ add('rescue/', 'rescue',
     'Business Central Rescue & Recovery Partner | Q84 Digital',
     'Business Central project stalled, over budget or live but not working? A senior consultant finds what went wrong and gets your system back on track.',
     page_head('Rescue', 'Services / Rescue &amp; recovery', 'Business Central rescue and recovery',
-              'Your Business Central project has stalled, run over budget, or gone live without working properly. We find out why and get it back on track.', art=('page-rescue.webp', 'Illustration of a laptop dashboard with a warning turning green, a life ring, a toolbox and a checklist')) + f'''
+              'Your Business Central project has stalled, run over budget, or gone live without working properly. We find out why and get it back on track.', art=('paper-rescue.webp', 'Paper-cut illustration of a laptop dashboard where a red warning light is turning green, a life ring, a toolbox and a checklist')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Warning signs</span><h2>Does this sound familiar?</h2><p class="lede">A struggling ERP rarely fails all at once. It shows up as workarounds, spreadsheets coming back and a team that stops trusting the numbers.</p></div>
   {checks(['<strong>The go-live date keeps moving.</strong> Months later, you’re still not live and the budget is gone.', '<strong>Live, but nobody trusts it.</strong> Inventory, receivables or margins don’t match reality.', '<strong>Month-end takes longer than before.</strong> Finance reconciles Business Central against spreadsheets.', '<strong>Your partner has gone quiet.</strong> Tickets sit unanswered, or the consultants you knew have left.', '<strong>Too much custom code.</strong> Every Microsoft update breaks something.'])}
@@ -1947,7 +1947,7 @@ add('development/', 'development',
     'Business Central Developer & AL Extensions | Q84 Digital',
     'Hire a Business Central developer for custom AL extensions, reports, APIs and integrations, built on Microsoft’s extension model so updates stay safe.',
     page_head('Development', 'Services / Development', 'Business Central development and AL extensions',
-              'Custom fields, pages, reports, business logic and integrations, built as AL extensions that survive Microsoft’s updates.', art=('page-development.webp', 'Illustration of a laptop showing code, puzzle pieces snapping together and a gear')) + f'''
+              'Custom fields, pages, reports, business logic and integrations, built as AL extensions that survive Microsoft’s updates.', art=('paper-development.webp', 'Paper-cut illustration of a laptop showing abstract code lines, blue puzzle pieces snapping together and a gear')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">What we build</span><h2>Custom work for Business Central</h2>
   <p class="lede">Every company has a few processes that standard Business Central doesn’t quite cover. We build those as clean extensions, and only after checking that standard features or an existing app can’t do the job.</p></div>
@@ -2310,7 +2310,7 @@ add('guides/implementation-cost/', 'guide-cost',
     'Business Central Implementation Cost (2026) | Q84 Digital',
     COST_DESC,
     guide_head('Implementation cost', 'How much does a Business Central implementation cost?',
-               'An honest breakdown of what you’ll pay, where the money goes and what makes projects bigger or smaller.', art=('page-guide-cost.webp', 'Illustration of a calculator printing a receipt, a stack of coins and a piggy bank')) + f'''
+               'An honest breakdown of what you’ll pay, where the money goes and what makes projects bigger or smaller.', art=('paper-guide-cost.webp', 'Paper-cut illustration of a calculator printing a long receipt, a stack of gold coins and a blue piggy bank')) + f'''
 <section style="padding-top:32px"><div class="wrap prose">
 <p><strong>The short answer:</strong> for small and midsize {cur('US', 'Canadian')} businesses, a <a href="@/business-central/">Business Central</a> implementation is a one-time project that typically starts at {cur('$35,000 to $50,000', 'CA$35,000 to CA$50,000')}, plus monthly Microsoft licenses. A focused finance and inventory rollout sits at the lower end. Multi-company, manufacturing or integration-heavy projects can reach six figures. The rest of this guide explains what drives those numbers.</p>
 <h2>The six parts of a Business Central budget</h2>
@@ -2369,7 +2369,7 @@ add('guides/implementation-timeline/', 'guide-timeline',
     'Business Central Implementation Timeline | Q84 Digital',
     TIME_DESC,
     guide_head('Implementation timeline', 'How long does a Business Central implementation take?',
-               'Typical timelines by project size, what happens week by week, and the decisions that keep a project on schedule.', art=('page-guide-timeline.webp', 'Illustration of a calendar, an hourglass and a timeline with milestones')) + f'''
+               'Typical timelines by project size, what happens week by week, and the decisions that keep a project on schedule.', art=('paper-guide-timeline.webp', 'Paper-cut illustration of a wall calendar, an hourglass and a winding timeline path with small milestone flags')) + f'''
 <section style="padding-top:32px"><div class="wrap prose">
 <p><strong>The short answer:</strong> a focused Business Central rollout for a small or midsize company usually takes two to three months. Adding warehousing, an ERP migration or integrations stretches it to three to six months. Multi-company or manufacturing projects often run six months or more, usually in phases.</p>
 </div></section>
@@ -2461,7 +2461,7 @@ compare_page('compare/netsuite/', 'cmp-netsuite', 'NetSuite',
 <h2>Day to day with Microsoft 365</h2>
 <p>For teams that live in Outlook, Excel and Teams, Business Central’s Microsoft 365 integration is a practical difference. Sales staff can create quotes from Outlook, finance can open almost any list in Excel and publish changes back, and colleagues can share a live customer or order card in a Teams chat.</p>
 <h2>Switching between them</h2>
-<p>Companies move in both directions. A move is a new implementation either way: master data, open transactions and balances are migrated, and detailed history usually stays in the old system for reference.</p>''', art=('page-cmp-netsuite.webp', 'Illustration of a balance scale weighing a laptop against a cloud'))
+<p>Companies move in both directions. A move is a new implementation either way: master data, open transactions and balances are migrated, and detailed history usually stays in the old system for reference.</p>''', art=('paper-cmp-netsuite.webp', 'Paper-cut illustration of a balance scale weighing a laptop against a white paper cloud'))
 
 compare_page('compare/sage-intacct/', 'cmp-intacct', 'Sage Intacct',
     'Business Central vs Sage Intacct Compared | Q84 Digital',
@@ -2483,7 +2483,7 @@ compare_page('compare/sage-intacct/', 'cmp-intacct', 'Sage Intacct',
 <h2>Multi-entity and consolidation</h2>
 <p>Both handle several companies. Sage Intacct is known for multi-entity accounting and dimension-based reporting. Business Central runs each entity as a company with consolidation and inter-company postings, which suits most small and midsize groups, and Power BI can report across companies when you need a combined view.</p>
 <h2>What it means for your team</h2>
-<p>With a finance-first system, operations teams often keep separate tools for inventory, orders or projects, and those need integrating. With a full ERP, more of the business works in one system, but setup covers more departments. Be clear about which teams the new system has to serve before comparing products.</p>''', art=('page-cmp-intacct.webp', 'Illustration of a balance scale weighing warehouse boxes and a forklift against an accounting ledger'))
+<p>With a finance-first system, operations teams often keep separate tools for inventory, orders or projects, and those need integrating. With a full ERP, more of the business works in one system, but setup covers more departments. Be clear about which teams the new system has to serve before comparing products.</p>''', art=('paper-cmp-intacct.webp', 'Paper-cut illustration of a balance scale weighing warehouse boxes and a small forklift against an accounting ledger book'))
 
 compare_page('compare/odoo/', 'cmp-odoo', 'Odoo',
     'Business Central vs Odoo Compared | Q84 Digital',
@@ -2505,7 +2505,7 @@ compare_page('compare/odoo/', 'cmp-odoo', 'Odoo',
 <h2>Breadth vs depth</h2>
 <p>Odoo’s strength is breadth: CRM, website, e-commerce, point of sale, HR and operations in one suite. Business Central focuses on finance and operations, and connects to Microsoft’s other products, such as Dynamics 365 Sales, Power BI and Microsoft 365, for the rest. Companies whose finance team and auditors need strong controls and US reporting usually lean towards Business Central; companies wanting one low-cost suite for everything often look at Odoo.</p>
 <h2>Customization and upgrades</h2>
-<p>Odoo is customized in Python and is very flexible, but custom modules often need rework when you move to a new major version. Business Central extensions are built on Microsoft’s extension model and are designed to keep working through Microsoft’s twice-yearly updates, which keeps long-term maintenance predictable.</p>''', art=('page-cmp-odoo.webp', 'Illustration of a balance scale weighing a single blue cube against many puzzle pieces'))
+<p>Odoo is customized in Python and is very flexible, but custom modules often need rework when you move to a new major version. Business Central extensions are built on Microsoft’s extension model and are designed to keep working through Microsoft’s twice-yearly updates, which keeps long-term maintenance predictable.</p>''', art=('paper-cmp-odoo.webp', 'Paper-cut illustration of a balance scale weighing a single solid blue cube against a pile of many small puzzle pieces'))
 
 # SITUATION GUIDES (src/pages_situations.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_situations.py')).read())
@@ -2515,7 +2515,7 @@ add('guides/', 'guides',
     'Business Central Guides & Comparisons | Q84 Digital',
     'Free Business Central guides: implementation cost and timeline, comparisons with NetSuite, Sage Intacct and Odoo, and an ERP readiness checklist.',
     page_head('Guides', 'Guides', 'Business Central guides',
-              'Practical guides, honest comparisons and free tools to help you plan, choose and implement Business Central.', button=False, art=('page-guides.webp', 'Illustration of an open guidebook, a stack of books and a light bulb')) + f'''
+              'Practical guides, honest comparisons and free tools to help you plan, choose and implement Business Central.', button=False, art=('paper-guides.webp', 'Paper-cut illustration of an open guidebook, a stack of books and a glowing light bulb')) + f'''
 <section style="padding-top:32px"><div class="wrap">
   <h2 class="sr-only">All guides and tools</h2>
   <div class="grid g3">
