@@ -2,9 +2,37 @@
   var CFG = window.Q84 || {};
 
   // Form service replies 200 with success "false" when it rejects a submission
+  // Web3Forms wants its access key and its own field names; FormSubmit takes the data as it is
+  function formBody(data) {
+    if (!CFG.web3formsKey) return data;
+    var b = { access_key: CFG.web3formsKey, from_name: 'Q84 Digital website', subject: data._subject || 'Website form', replyto: data.email };
+    Object.keys(data).forEach(function (k) { if (k !== '_subject' && k !== '_template' && k !== '_captcha') b[k] = data[k]; });
+    return b;
+  }
+  window.q84PostForm = function (data, ms) { return postForm(data, ms); };
   function sentOk(r) {
     if (!r.ok) throw new Error();
     return r.json().then(function (j) { if (String(j.success) === 'false') throw new Error(); });
+  }
+  // Send a form to the form service, but never wait forever: give up after `ms` and let the caller fall back
+  function postForm(data, ms) {
+    data = formBody(data);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 20000);
+    return Promise.race([
+      fetch(CFG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined }).then(sentOk),
+      new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, (ms || 20000) + 500); })
+    ]).then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  // When sending fails, show a message plus a ready-made email so the request isn't lost
+  function failWithEmail(statusEl, text, subject, body) {
+    statusEl.hidden = false;
+    statusEl.textContent = text + ' ';
+    var a = document.createElement('a');
+    a.href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    a.textContent = 'Send it by email instead';
+    statusEl.appendChild(a);
+    statusEl.appendChild(document.createTextNode(' (opens your email app with your details filled in).'));
   }
 
   // Header is clear at the top of the page and solid after scrolling
@@ -208,11 +236,7 @@
       if (CFG.formEndpoint) {
         submit.disabled = true;
         submit.textContent = 'Sending…';
-        fetch(CFG.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
-        }).then(sentOk).then(function () {
+        postForm(data).then(function () {
           form.hidden = true;
           document.getElementById('sent').hidden = false;
           if (window.gtag) gtag('event', 'generate_lead', { form: 'consultation' });
@@ -220,8 +244,8 @@
         }).catch(function () {
           submit.disabled = false;
           submit.textContent = 'Send message';
-          status.hidden = false;
-          status.textContent = 'Your request didn’t go through. Try again, or email ' + CFG.email + ' directly.';
+          failWithEmail(status, 'Sorry, your message didn’t go through.', 'Website message: ' + data.company,
+            'Name: ' + data.name + '\nCompany: ' + data.company + '\nEmail: ' + data.email + '\nLooking for: ' + data.topic + '\n\n' + data.message);
         });
       } else {
         // No form service connected yet: hand the message to the visitor's email app
@@ -502,8 +526,7 @@
       var submit = bookForm.querySelector('button[type="submit"]');
       if (CFG.formEndpoint) {
         submit.disabled = true; submit.textContent = 'Sending…';
-        fetch(CFG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-          .then(sentOk).then(function () {
+        postForm(data).then(function () {
             done('Thank you, ' + data.name.split(' ')[0] + '. We’ve received your request for a free ERP readiness assessment on ' + when + ' (your time). ' +
               'You’ll receive a calendar invitation at ' + data.email + ' within 24 hours. ' +
               'If you don’t see it, please check your spam folder or contact us at ' + CFG.email + '.');
@@ -512,8 +535,8 @@
           })
           .catch(function () {
             submit.disabled = false; submit.textContent = 'Request this time';
-            bStatus.hidden = false;
-            bStatus.textContent = 'Your request didn’t go through. Try again, or email ' + CFG.email + ' with your preferred time.';
+            failWithEmail(bStatus, 'Sorry, your request didn’t go through.', 'ERP assessment request: ' + data.company,
+              'Requested time: ' + pacific + ' (' + when + ' in ' + visitorTZ + ')\nName: ' + data.name + '\nCompany: ' + data.company + '\nEmail: ' + data.email + '\n\n' + data.notes);
           });
       } else {
         var body = 'Requested time: ' + pacific + ' (' + when + ' in ' + visitorTZ + ')\nName: ' + data.name +
@@ -659,8 +682,7 @@ document.addEventListener('click', function (e) {
     var fired = false;
     function once() { if (!fired) { fired = true; clearTimeout(t); finish(); } }
     var t = setTimeout(once, 6000);
-    fetch(CFG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(once, once);
+    (window.q84PostForm ? window.q84PostForm(data, 6000) : Promise.reject()).then(once, once);
   });
 })();
 

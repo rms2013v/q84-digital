@@ -2604,7 +2604,10 @@ def render(p):
     schema = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>\n' for s in p['schema'])
     noindex = '' if CFG.get('allow_indexing', True) else '<meta name="robots" content="noindex, nofollow">\n'
     verify = noindex + (f'<meta name="google-site-verification" content="{esc(CFG["gsc_verification"])}">\n' if CFG.get('gsc_verification') else '')
-    client = json.dumps({'email': EMAIL, 'formEndpoint': CFG.get('form_endpoint', ''), 'scheduler': CFG.get('scheduler', {})})
+    # Forms send to Web3Forms once its access key is set in site.json (the key is public by design); otherwise to form_endpoint
+    w3k = CFG.get('web3forms_key', '')
+    client = json.dumps({'email': EMAIL, 'formEndpoint': 'https://api.web3forms.com/submit' if w3k else CFG.get('form_endpoint', ''),
+                         'web3formsKey': w3k, 'scheduler': CFG.get('scheduler', {})})
     doc = f'''<!doctype html>
 <html lang="en">
 <head>
