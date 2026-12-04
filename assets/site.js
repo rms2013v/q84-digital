@@ -637,18 +637,24 @@ document.addEventListener('click', function (e) {
   if (!dlg || typeof dlg.showModal !== 'function') return;
   var form = document.getElementById('dlForm'), done = document.getElementById('dlDone');
   var email = document.getElementById('dl-email'), err = document.getElementById('dl-e-email');
-  var KEY = 'q84_checklist_email', pending = null;
-  function known() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  // Remember the visitor's details only to pre-fill the form next time; every download is still sent to the form inbox
+  var KEY = 'q84_checklist_details', pending = null;
+  function remembered() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } }
   function startDownload(href) {
     var a = document.createElement('a'); a.href = href; a.download = ''; document.body.appendChild(a); a.click(); a.remove();
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-download]');
-    if (!a || known()) return;
+    if (!a) return;
     e.preventDefault();
     pending = a.href;
+    var r = remembered();
+    if (r.email && !email.value) email.value = r.email;
+    if (r.name && !form.elements['name'].value) form.elements['name'].value = r.name;
+    if (r.company && !form.elements['company'].value) form.elements['company'].value = r.company;
     form.hidden = false; done.hidden = true; err.hidden = true;
-    dlg.showModal(); email.focus();
+    dlg.showModal();
+    (email.value ? form.querySelector('button[type="submit"]') : email).focus();
   });
   function close() { dlg.close(); }
   document.getElementById('dlClose').addEventListener('click', close);
@@ -670,7 +676,7 @@ document.addEventListener('click', function (e) {
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = 'Preparing your download\u2026';
     function finish() {
-      try { localStorage.setItem(KEY, v); } catch (x) {}
+      try { localStorage.setItem(KEY, JSON.stringify({ email: v, name: data.name, company: data.company })); localStorage.removeItem('q84_checklist_email'); } catch (x) {}
       btn.disabled = false; btn.textContent = 'Download the checklist';
       form.hidden = true; done.hidden = false;
       startDownload(pending || (CFG.checklistPdf || '/downloads/q84-erp-readiness-checklist.pdf'));
