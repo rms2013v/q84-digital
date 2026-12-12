@@ -710,7 +710,7 @@ add('implementation/', 'implementation',
     <tbody>
       <tr><td>1. Discovery</td><td>Workshops on finance, sales, purchasing, inventory, warehouse and reporting.</td><td>Current-state summary and requirements list</td></tr>
       <tr><td>2. Solution design</td><td>Each requirement mapped to standard features, an AppSource app or an extension.</td><td>Solution design, project plan and fixed scope</td></tr>
-      <tr><td>3. Build</td><td>Setups, posting groups and dimensions configured; approved extensions and integrations built.</td><td>Configured test environment</td></tr>
+      <tr><td>3. Build</td><td>Setups, posting groups and dimensions configured, approved extensions and integrations built.</td><td>Configured test environment</td></tr>
       <tr><td>4. Data migration</td><td>Master data and opening balances mapped, cleaned, loaded and reconciled.</td><td>Signed-off reconciliation</td></tr>
       <tr><td>5. Testing &amp; training</td><td>Your team runs real scenarios end to end. Role-based training.</td><td>Test sign-off and training guides</td></tr>
       <tr><td>6. Go-live &amp; support</td><td>Cutover plan, first period close and hands-on help.</td><td>Live system and support handover</td></tr>
@@ -921,7 +921,7 @@ add('migration/quickbooks/', 'mig-quickbooks',
       <tr><td>Classes and locations</td><td>Dimensions</td><td>Agree the reporting you want before mapping.</td></tr>
       <tr><td>Customers and vendors</td><td>Customers and vendors with posting groups</td><td>Duplicates and inactive records cleaned up first.</td></tr>
       <tr><td>Items (inventory, non-inventory, service)</td><td>Items, with costing method and units of measure</td><td>Stock by location usually comes from spreadsheets and a physical count.</td></tr>
-      <tr><td>Sales tax items</td><td>Tax areas, groups and jurisdictions</td><td>Set up per state; consider a tax engine if you ship to many states.</td></tr>
+      <tr><td>Sales tax items</td><td>Tax areas, groups and jurisdictions</td><td>Set up per state, consider a tax engine if you ship to many states.</td></tr>
       <tr><td>Open invoices and bills</td><td>Open customer and vendor ledger entries</td><td>Reconciled to QuickBooks aging reports.</td></tr>
       <tr><td>Trial balance</td><td>Opening balances</td><td>Matched to the cent at cutover.</td></tr>
     </tbody></table></div>
@@ -967,7 +967,7 @@ add('migration/dynamics-gp/', 'mig-gp',
       <tr><td>Checkbooks</td><td>Bank accounts</td><td>Bank reconciliation starts fresh at cutover.</td></tr>
       <tr><td>Historical transactions</td><td>Summary history plus an optional read-only snapshot</td><td>Choose how much detail you really need.</td></tr>
       <tr><td>SmartLists and Management Reporter</td><td>Lists, Excel, financial reports and Power BI</td><td>Rebuild the reports people actually use, not all of them.</td></tr>
-      <tr><td>Third-party add-ons</td><td>Standard features, AppSource apps or extensions</td><td>List every add-on early; this drives scope.</td></tr>
+      <tr><td>Third-party add-ons</td><td>Standard features, AppSource apps or extensions</td><td>List every add-on early, this drives scope.</td></tr>
     </tbody></table></div>
 </div></section>
 <section><div class="wrap split">
@@ -982,7 +982,7 @@ add('migration/dynamics-gp/', 'mig-gp',
 NAV_DESC = 'Dynamics NAV to Business Central migration: upgrade vs re-implementation, step-by-step process, timelines, cost ranges, common problems and FAQs.'
 FAQ_NAV = [
     ('Can we upgrade NAV directly to Business Central online?', 'Not in one step. NAV databases first need upgrading to a Business Central on-premises version, sometimes through one or more intermediate versions, and then Microsoft’s cloud migration moves the data online. Older NAV versions often get a fresh implementation with data migration instead, which can be quicker and cleaner.', None),
-    ('How long does a NAV to Business Central migration take?', 'Most NAV moves take three to six months from assessment to go-live. A single company with little custom code can be live in about three months; several companies, manufacturing or heavy customization usually take six months or more and are often phased.', ('@/guides/implementation-timeline/', 'Business Central implementation timeline')),
+    ('How long does a NAV to Business Central migration take?', 'Most NAV moves take three to six months from assessment to go-live. A single company with little custom code can be live in about three months, several companies, manufacturing or heavy customization usually take six months or more and are often phased.', ('@/guides/implementation-timeline/', 'Business Central implementation timeline')),
     ('How much does moving from NAV to Business Central cost?', f'Implementation services typically start at {cur("$35,000 to $50,000", "CA$35,000 to CA$50,000")} for a lightly customized, single-company NAV system, and run {cur("$50,000 to $100,000", "CA$50,000 to CA$100,000")} or more with warehousing, add-ons, integrations and heavier custom code. Business Central licenses are a separate monthly subscription. We give a fixed quote after a short assessment.', ('@/guides/nav-to-business-central-cost/', 'NAV to Business Central cost guide')),
     ('What happens to our NAV customizations?', 'Old C/AL code can’t run in Business Central online. Each customization is either replaced with a standard feature, replaced with an AppSource app, rewritten as an AL extension, or retired. Many turn out to be unnecessary.', ('@/development/', 'AL development')),
     ('Is NAV still supported?', 'Every version of Dynamics NAV is past mainstream support. NAV 2016 and earlier are fully out of support, NAV 2017 loses extended support on January 11, 2027, and NAV 2018, the last version, on January 11, 2028. Check Microsoft’s lifecycle pages for your exact version.', None),
@@ -1093,7 +1093,7 @@ add('migration/dynamics-nav/', 'mig-nav',
     <tbody>
       <tr><td>Dynamics NAV 2018</td><td>Ends January 11, 2028</td><td>Technical upgrade or re-implementation, decided by an object analysis</td></tr>
       <tr><td>Dynamics NAV 2017</td><td>Ends January 11, 2027</td><td>Technical upgrade or re-implementation, decided by an object analysis</td></tr>
-      <tr><td>Dynamics NAV 2016</td><td>Ended April 14, 2026</td><td>Usually re-implementation; upgrade if lightly customized</td></tr>
+      <tr><td>Dynamics NAV 2016</td><td>Ended April 14, 2026</td><td>Usually re-implementation, upgrade if lightly customized</td></tr>
       <tr><td>Dynamics NAV 2015</td><td>Ended January 14, 2025</td><td>Usually re-implementation</td></tr>
       <tr><td>NAV 2013 R2 and earlier</td><td>Already ended</td><td>Re-implementation with data migration</td></tr>
     </tbody></table></div>
@@ -1147,8 +1147,8 @@ add('migration/dynamics-nav/', 'mig-nav',
 {worked('A manufacturer on NAV 2018 with three companies', 'A 45-user manufacturer runs a US and a Canadian company plus a holding company on NAV 2018, with production orders, about 60 modified objects, a shipping add-on and an EDI connection. NAV 2018 support ends in January 2028, and the on-premises server is due for replacement.',
         [('Weeks 1–2: Assess', 'Object analysis sorts the 60 customizations: 30 replaced by standard Business Central features, 8 by AppSource apps, 14 rebuilt as AL extensions, 8 retired.'),
          ('Week 3: Path', 'Technical upgrade, because NAV 2018 data is clean and the team wants its full production and costing history in Business Central.'),
-         ('Weeks 4–12: Build', 'Extensions written and tested; shipping and EDI moved to their vendors’ Business Central apps; reports rebuilt in Excel and Power BI.'),
-         ('Weeks 8–16: Upgrade and test', 'Two upgrade runs into Business Central on-premises and cloud migration to a sandbox; users test production, shipping and a mock month-end in all three companies.'),
+         ('Weeks 4–12: Build', 'Extensions written and tested, shipping and EDI moved to their vendors’ Business Central apps, reports rebuilt in Excel and Power BI.'),
+         ('Weeks 8–16: Upgrade and test', 'Two upgrade runs into Business Central on-premises and cloud migration to a sandbox, users test production, shipping and a mock month-end in all three companies.'),
          ('Weeks 17–20: Go live', 'Final upgrade over a month-end weekend, then support through the first close and intercompany consolidation.')],
         'Live on Business Central online in about five months, with the full NAV history, half as many customizations to maintain and no more server or upgrade projects.')}
 </div></section>
@@ -1178,7 +1178,7 @@ add('migration/sage/', 'mig-sage',
     <tbody>
       <tr><td>Chart of accounts and departments</td><td>G/L accounts plus dimensions</td><td>Sub-account structures often become dimensions.</td></tr>
       <tr><td>Customers and vendors</td><td>Customers and vendors with posting groups</td><td>Duplicates and inactive records cleaned up first.</td></tr>
-      <tr><td>Inventory items</td><td>Items, units of measure and costing methods</td><td>Confirm costing method; changing it later is hard.</td></tr>
+      <tr><td>Inventory items</td><td>Items, units of measure and costing methods</td><td>Confirm costing method, changing it later is hard.</td></tr>
       <tr><td>Sage 100 sales and purchase orders</td><td>Open sales and purchase orders</td><td>Only open documents move.</td></tr>
       <tr><td>Sage 100 bills of materials and work orders</td><td>Production BOMs and production orders (Premium)</td><td>Routings are added if you track operations.</td></tr>
       <tr><td>Open invoices and bills</td><td>Open customer and vendor ledger entries</td><td>Reconciled to Sage aging reports.</td></tr>
@@ -1380,7 +1380,7 @@ add('integrations/power-bi/', 'int-powerbi',
   {checks(['<strong>Margin by customer, item and salesperson.</strong> Including landed costs and discounts.', '<strong>Inventory health.</strong> Stock value, slow movers, stockouts and days on hand by location.', '<strong>Cash and receivables.</strong> Aging, collections and cash forecast.', '<strong>Sales trends.</strong> This year against last year, by region, channel and product line.', '<strong>Job and project profitability.</strong> Budget against actual for service businesses.'])}
 </div></section>
 <section><div class="wrap split">
-  <div class="stack"><span class="eyebrow">Good reports start in Business Central</span><h2>Why setup matters</h2><p class="lede">Power BI can only slice data the way Business Central records it. Clean dimensions, item categories and customer groups make reports simple; messy ones make them impossible.</p></div>
+  <div class="stack"><span class="eyebrow">Good reports start in Business Central</span><h2>Why setup matters</h2><p class="lede">Power BI can only slice data the way Business Central records it. Clean dimensions, item categories and customer groups make reports simple, messy ones make them impossible.</p></div>
   {checks(['<strong>Dimensions.</strong> Department, location, channel or project recorded on every transaction.', '<strong>Categories.</strong> Item categories and customer groups that match how you report.', '<strong>Definitions.</strong> One agreed meaning for margin, revenue and on-time delivery.'])}
 </div></section>
 {faq_section(FAQ_PBI, 'Power BI questions')}
@@ -1392,7 +1392,7 @@ WI_SHOT = next((f for f in ('shot-warehouse-insight-app.webp', 'shot-warehouse-i
 WI_FIG = (f'<figure class="phone-shot"><img src="@/images/{WI_SHOT}" alt="Warehouse Insight mobile app home screen with item inquiry, bin inquiry, count, receive, put-away, move, pick, ship, consumption, output, assembly order, license plate and scratchpad" width="329" height="664" loading="lazy"><figcaption>The Warehouse Insight home screen on a handheld device.</figcaption></figure>'
           if WI_SHOT else '')
 FAQ_WI = [
-    ('Does Warehouse Insight replace Business Central’s warehouse features?', 'No. It works on top of them. Receipts, put-aways, picks, shipments and counts are still Business Central documents; Warehouse Insight gives your team a fast, scanner-first way to process them on the floor.', None),
+    ('Does Warehouse Insight replace Business Central’s warehouse features?', 'No. It works on top of them. Receipts, put-aways, picks, shipments and counts are still Business Central documents, Warehouse Insight gives your team a fast, scanner-first way to process them on the floor.', None),
     ('Which devices does it run on?', 'Rugged Android handhelds with built-in barcode scanners are the usual choice for warehouse work. We help you choose and test devices before you buy a fleet.', None),
     ('Does it support manufacturing?', 'Yes. The app includes consumption and output, so shop-floor staff can record materials used and finished goods produced against production orders, and assembly orders for kitting.', ('@/industries/manufacturing/', 'Business Central for manufacturing')),
     ('How is it licensed?', 'Warehouse Insight is an add-on app available through Microsoft AppSource, with its own subscription from the publisher, separate from your Business Central licenses. We include the cost in your estimate.', None),
@@ -1439,7 +1439,7 @@ add('integrations/warehouse-insight/', 'int-wi',
     <div class="card">{icon('migrate')}<h3>Return labels</h3><p>Create return labels from posted shipments or invoices, something standard Business Central doesn’t offer.</p></div>
     <div class="card">{icon('pie')}<h3>Freight charges and markups</h3><p>Add shipping charges to orders automatically, with optional markup rules per carrier for what you bill customers.</p></div>
   </div>
-  <div class="note" style="margin-top:24px">Order Ship Express has no license fee; you pay the carriers for postage through EasyPost. It is built for domestic parcel shipping in North America. For international shipping, more than three carriers, or LTL and full-truckload freight, Insight Works offers a separate, more advanced shipping app, and we can help you choose.</div>
+  <div class="note" style="margin-top:24px">Order Ship Express has no license fee, you pay the carriers for postage through EasyPost. It is built for domestic parcel shipping in North America. For international shipping, more than three carriers, or LTL and full-truckload freight, Insight Works offers a separate, more advanced shipping app, and we can help you choose.</div>
 </div></section>
 <section class="band"><div class="wrap split">
   <div class="stack"><span class="eyebrow">Our role</span><h2>How we set up Warehouse Insight</h2></div>
@@ -1454,7 +1454,7 @@ add('integrations/warehouse-insight/', 'int-wi',
 # E-COMMERCE INDUSTRY
 FAQ_ECOM = [
     ('Is Business Central a good fit for an e-commerce brand?', 'Yes, once you have real inventory, more than one sales channel or a warehouse to run. Smaller stores selling a few products through one channel may be fine with simpler tools for now.', None),
-    ('Can Business Central handle Amazon and other marketplaces?', 'Yes, through connector apps from Microsoft AppSource. Shopify has Microsoft’s own connector; other channels use specialist apps.', ('@/integrations/shopify/', 'Shopify integration')),
+    ('Can Business Central handle Amazon and other marketplaces?', 'Yes, through connector apps from Microsoft AppSource. Shopify has Microsoft’s own connector, other channels use specialist apps.', ('@/integrations/shopify/', 'Shopify integration')),
     ('Can we use a third-party warehouse?', 'Yes. Orders can be passed to a 3PL and shipment confirmations posted back, often over EDI or an API.', ('@/integrations/edi/', 'EDI integration')),
 ]
 add('industries/ecommerce/', 'ecommerce',
@@ -1648,7 +1648,7 @@ FAQ_SVC = [
     ('Do we need Business Central Premium for a service business?', 'Not always. Projects, resources, time sheets and project invoicing are in Essentials. Service orders, service items, service contracts and dispatching are part of Service Management, which needs the Premium license.', ('@/licensing/#calculator', 'Estimate your license cost')),
     ('Is Business Central a good fit for a marketing agency?', 'Yes, for agencies that want time, retainers, media costs and accounting in one system. Projects track each client and campaign, recurring billing handles retainers, and outside costs are re-billed with a markup. Agencies that need detailed creative workflow or proofing usually keep a separate project tool and connect it.', None),
     ('Can a medical or aesthetic clinic use Business Central?', 'Yes, for finance, deposits, consumables, purchasing and multi-clinic reporting. Patient health records should stay in your clinical or practice management system, which has the privacy controls health data requires. Business Central only needs the patient account and the invoice, and the two systems can be connected.', None),
-    ('Does Business Central work for construction and restoration companies?', 'Yes, for job costing, purchasing, subcontractor invoices, change orders and billing by job or insurance claim. Standard Business Central bills by milestone or percentage complete; if you need AIA-style progress billing with retainage, or a direct link to estimating software such as Xactimate, we add a proven extension from Microsoft AppSource or build the integration.', None),
+    ('Does Business Central work for construction and restoration companies?', 'Yes, for job costing, purchasing, subcontractor invoices, change orders and billing by job or insurance claim. Standard Business Central bills by milestone or percentage complete, if you need AIA-style progress billing with retainage, or a direct link to estimating software such as Xactimate, we add a proven extension from Microsoft AppSource or build the integration.', None),
     ('Can staff enter time without a full license?', 'Yes. Employees who only fill in time sheets and expenses can use the lower-cost Team Members license, in the browser or the Business Central mobile app.', None),
     ('How does Business Central handle work in progress on long projects?', 'Projects support several WIP methods, including cost value, sales value, percentage of completion and completed contract. You post WIP at month-end so revenue and costs land in the right period.', None),
     ('When do we need Dynamics 365 Field Service instead?', 'Business Central covers service orders, contracts and basic dispatching. If you schedule dozens of technicians a day, need route optimization or a full mobile technician app, Dynamics 365 Field Service fits better, and it integrates with Business Central for parts, pricing and invoicing.', None),
@@ -1702,7 +1702,7 @@ add('industries/professional-services/', 'service-industries',
   <ol class="steps">
     <li><h3>Quote</h3><p>Estimate labor, materials and expenses on the project’s planning lines.</p></li>
     <li><h3>Plan</h3><p>Assign people and dates, and order the parts the job needs.</p></li>
-    <li><h3>Deliver</h3><p>Staff record time and expenses; parts are consumed from stock.</p></li>
+    <li><h3>Deliver</h3><p>Staff record time and expenses, parts are consumed from stock.</p></li>
     <li><h3>Invoice</h3><p>Approved time and costs become an invoice, or a milestone is billed.</p></li>
     <li><h3>Review</h3><p>Compare budget with actual and see the margin on every job.</p></li>
   </ol>
@@ -2050,14 +2050,14 @@ POSTS = [
 <h2>How long can you wait?</h2>
 <p>There’s rarely a perfect moment to change systems, but there are bad ones. Avoid starting an ERP project right before your busiest season, and avoid going live in the middle of it. Most distributors plan to go live in a quieter month, which means starting the project three to six months earlier. If you can see the signs above today, the cost of waiting another year is usually more stockouts, more overstock and more hours lost to reconciling, at a time when the business is larger and the move is harder.</p>
 <h2>Making the case internally</h2>
-<p>Owners and finance leaders usually want the business case in numbers. Estimate the hours spent each month on retyping orders, reconciling inventory and rebuilding reports; the cost of stockouts and emergency freight; and the stock written off or discounted because nobody knew it was there. Even rough figures usually show that the workarounds already cost more than the system would. Pair that with the risks of staying put: key-person dependency on whoever maintains the spreadsheets, and growth that the current setup can’t support.</p>
+<p>Owners and finance leaders usually want the business case in numbers. Estimate the hours spent each month on retyping orders, reconciling inventory and rebuilding reports, the cost of stockouts and emergency freight, and the stock written off or discounted because nobody knew it was there. Even rough figures usually show that the workarounds already cost more than the system would. Pair that with the risks of staying put: key-person dependency on whoever maintains the spreadsheets, and growth that the current setup can’t support.</p>
 <h2>Who should be involved</h2>
-<p>An ERP decision isn’t only finance’s. Involve whoever runs purchasing, the warehouse and sales from the start; they will use the system every day and know where today’s workarounds are. A small selection team of three or four people, with one clear decision-maker, usually works better than a large committee.</p>
+<p>An ERP decision isn’t only finance’s. Involve whoever runs purchasing, the warehouse and sales from the start, they will use the system every day and know where today’s workarounds are. A small selection team of three or four people, with one clear decision-maker, usually works better than a large committee.</p>
 <h2>Common mistakes when leaving QuickBooks</h2>
-<ul><li><strong>Bringing all the history.</strong> Years of transactions slow the project and rarely get used. Bring open items, balances and summary history; keep QuickBooks for lookups.</li><li><strong>Copying the old chart of accounts.</strong> A move is the best chance to simplify it and use dimensions instead of dozens of similar accounts.</li><li><strong>Skipping the physical count.</strong> Opening stock should come from a count, not from the spreadsheet everyone already distrusts.</li><li><strong>Training too early.</strong> Train people in the last few weeks before go-live, on their own data, so it sticks.</li></ul>
+<ul><li><strong>Bringing all the history.</strong> Years of transactions slow the project and rarely get used. Bring open items, balances and summary history, keep QuickBooks for lookups.</li><li><strong>Copying the old chart of accounts.</strong> A move is the best chance to simplify it and use dimensions instead of dozens of similar accounts.</li><li><strong>Skipping the physical count.</strong> Opening stock should come from a count, not from the spreadsheet everyone already distrusts.</li><li><strong>Training too early.</strong> Train people in the last few weeks before go-live, on their own data, so it sticks.</li></ul>
 <h2>What to do next</h2>
 <p>Start by writing down what hurts most and what “better” would look like: accurate stock by location, faster month-end, fewer typed orders. Then look at systems built for distribution. Microsoft Dynamics 365 Business Central is a common next step for QuickBooks users because it adds real inventory, warehousing and purchasing while keeping finance familiar and working with Microsoft 365.</p>
-<p>Moving is less disruptive than most companies expect. Customers, vendors, items, open invoices and balances come across; the old transaction history usually stays in QuickBooks for reference. See <a href="@/migration/quickbooks/">how a QuickBooks to Business Central migration works</a>, or use our <a href="@/guides/erp-readiness-checklist/">free ERP readiness checklist</a> to get your team on the same page first.</p>'''),
+<p>Moving is less disruptive than most companies expect. Customers, vendors, items, open invoices and balances come across, the old transaction history usually stays in QuickBooks for reference. See <a href="@/migration/quickbooks/">how a QuickBooks to Business Central migration works</a>, or use our <a href="@/guides/erp-readiness-checklist/">free ERP readiness checklist</a> to get your team on the same page first.</p>'''),
     dict(slug='business-central-vs-netsuite',
          title='Business Central vs NetSuite for small distributors: an honest comparison',
          seo_title='Business Central vs NetSuite for Distributors (2027)',
@@ -2075,7 +2075,7 @@ POSTS = [
 <tr><td>Warehouse</td><td>Locations, bins, receiving, put-away, picking and shipping included in Essentials</td><td>Basic inventory included. Advanced inventory and WMS are paid modules</td></tr>
 <tr><td>Multi-company</td><td>Multiple companies, intercompany and consolidation included</td><td>Strong multi-subsidiary support with OneWorld (paid edition)</td></tr>
 <tr><td>Ecommerce</td><td>Built-in Shopify connector, apps for other platforms</td><td>Native ecommerce option and connectors</td></tr>
-<tr><td>Office tools</td><td>Works inside Outlook, Excel and Teams; Power BI for reporting</td><td>Own reporting and dashboards; Excel and Microsoft 365 via export or connectors</td></tr>
+<tr><td>Office tools</td><td>Works inside Outlook, Excel and Teams, Power BI for reporting</td><td>Own reporting and dashboards, Excel and Microsoft 365 via export or connectors</td></tr>
 <tr><td>Customization</td><td>Extensions in AL, plus Power Automate and Power Apps</td><td>SuiteScript, workflows and custom records</td></tr>
 <tr><td>Who implements</td><td>Microsoft partners of all sizes</td><td>Oracle NetSuite directly or partners</td></tr>
 </tbody></table></div>
@@ -2332,7 +2332,7 @@ GUIDE_LIST = [
 # COST GUIDE
 COST_DESC = 'What a Business Central implementation costs: licenses, implementation, data migration, integrations, apps and support, with typical ranges by project size.'
 FAQ_COST = [
-    ('Why don’t you publish a fixed price?', 'Because two companies with the same number of users can need very different projects. One may need finance and basic inventory; another needs warehousing, manufacturing and three integrations. We give a fixed quote after discovery, once we know which one you are.', None),
+    ('Why don’t you publish a fixed price?', 'Because two companies with the same number of users can need very different projects. One may need finance and basic inventory, another needs warehousing, manufacturing and three integrations. We give a fixed quote after discovery, once we know which one you are.', None),
     ('What’s the most common reason budgets grow?', 'Scope that wasn’t written down. Requirements that surface late, such as a forgotten integration or a report finance relies on, are the biggest driver of overruns.', None),
     ('Can we lower the cost by doing some work ourselves?', 'Yes. Teams that clean their own data, write their own test scripts and train their own users after a train-the-trainer session can reduce consulting time noticeably.', None),
 ]
@@ -2364,13 +2364,13 @@ add('guides/implementation-cost/', 'guide-cost',
   <div class="table-wrap"><table>
     <thead><tr><th>Project size</th><th>Typical scope</th><th>Typical implementation cost</th></tr></thead>
     <tbody>
-      <tr><td>Focused</td><td>Finance, sales, purchasing and basic inventory; one company; QuickBooks or spreadsheet migration</td><td>{cur('$35,000 to $50,000', CAD_RANGES[0])}</td></tr>
+      <tr><td>Focused</td><td>Finance, sales, purchasing and basic inventory, one company, QuickBooks or spreadsheet migration</td><td>{cur('$35,000 to $50,000', CAD_RANGES[0])}</td></tr>
       <tr><td>Standard</td><td>Adds warehouse processes, migration from another ERP, or one or two integrations</td><td>{cur('$50,000 to $100,000', CAD_RANGES[1])}</td></tr>
       <tr><td>Complex</td><td>Several companies, manufacturing, advanced warehousing or many integrations</td><td>{cur('$100,000 and up, often phased', CAD_RANGES[2])}</td></tr>
     </tbody></table></div>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Worked example</span><h2>License cost for a 20-person distributor</h2><p class="lede">Ten people post orders, invoices and journals; ten more mostly look things up and approve.</p></div>
+  <div class="section-head"><span class="eyebrow">Worked example</span><h2>License cost for a 20-person distributor</h2><p class="lede">Ten people post orders, invoices and journals, ten more mostly look things up and approve.</p></div>
   <div class="table-wrap"><table>
     <thead><tr><th>License</th><th>Users</th><th>Per month</th></tr></thead>
     <tbody>
@@ -2382,7 +2382,7 @@ add('guides/implementation-cost/', 'guide-cost',
 </div></section>
 <section class="band"><div class="wrap split">
   <div class="stack"><span class="eyebrow">Cost drivers</span><h2>What makes a project bigger</h2></div>
-  {checks(['<strong>Manufacturing.</strong> Bills of materials, routings and costing add design and testing time, and need Premium.', '<strong>Warehousing.</strong> Bins, directed picking and scanning add setup, devices and training.', '<strong>Several companies.</strong> Each entity needs setup; inter-company and consolidation add more.', '<strong>Integrations.</strong> Each connected system adds design, build and testing.', '<strong>Messy data.</strong> Cleaning duplicate customers and inconsistent items takes real time.', '<strong>Custom development.</strong> Every extension must be specified, built, tested and maintained.'])}
+  {checks(['<strong>Manufacturing.</strong> Bills of materials, routings and costing add design and testing time, and need Premium.', '<strong>Warehousing.</strong> Bins, directed picking and scanning add setup, devices and training.', '<strong>Several companies.</strong> Each entity needs setup, inter-company and consolidation add more.', '<strong>Integrations.</strong> Each connected system adds design, build and testing.', '<strong>Messy data.</strong> Cleaning duplicate customers and inconsistent items takes real time.', '<strong>Custom development.</strong> Every extension must be specified, built, tested and maintained.'])}
 </div></section>
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Keeping costs down</span><h2>How to spend less without cutting corners</h2></div>
@@ -2418,9 +2418,9 @@ add('guides/implementation-timeline/', 'guide-timeline',
     <thead><tr><th>Phase</th><th>Typical length</th><th>What happens</th></tr></thead>
     <tbody>
       <tr><td>Discovery</td><td>2 to 4 weeks</td><td>Workshops by area, current processes and requirements</td></tr>
-      <tr><td>Design</td><td>1 to 3 weeks</td><td>Requirements mapped to standard features, apps or extensions; fixed scope agreed</td></tr>
+      <tr><td>Design</td><td>1 to 3 weeks</td><td>Requirements mapped to standard features, apps or extensions, fixed scope agreed</td></tr>
       <tr><td>Build</td><td>4 to 10 weeks</td><td>Configuration, extensions and integrations, with data migration running alongside</td></tr>
-      <tr><td>Testing &amp; training</td><td>3 to 6 weeks</td><td>Your team runs real processes end to end; role-based training</td></tr>
+      <tr><td>Testing &amp; training</td><td>3 to 6 weeks</td><td>Your team runs real processes end to end, role-based training</td></tr>
       <tr><td>Go-live &amp; first close</td><td>2 to 4 weeks</td><td>Cutover, hands-on support and the first month-end in Business Central</td></tr>
     </tbody></table></div>
 </div></section>
@@ -2442,7 +2442,7 @@ def compare_page(path, nav, other, title, desc, lede, rows, bc_better, other_bet
     add(path, nav, title, desc,
         guide_head(f'Business Central vs {other}', f'Business Central vs {other}', lede, art=art, photo=photo) + f'''
 <section style="padding-top:32px"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Side by side</span><h2>How they compare</h2><p class="lede">A general comparison for small and midsize companies. Both products change often; check current details with each vendor. New to Business Central? Start with <a href="@/business-central/">what Business Central does</a>.</p></div>
+  <div class="section-head"><span class="eyebrow">Side by side</span><h2>How they compare</h2><p class="lede">A general comparison for small and midsize companies. Both products change often, check current details with each vendor. New to Business Central? Start with <a href="@/business-central/">what Business Central does</a>.</p></div>
   <div class="table-wrap"><table class="compare">
     <thead><tr><th></th><th>Business Central</th><th>{other}</th></tr></thead>
     <tbody>{tr}</tbody></table></div>
@@ -2478,7 +2478,7 @@ compare_page('compare/netsuite/', 'cmp-netsuite', 'NetSuite',
      ('Customization', 'AL extensions, Power Platform and AppSource apps', 'SuiteScript (JavaScript), SuiteFlow and SuiteApps'),
      ('Microsoft 365', 'Built in: Outlook, Excel, Teams, Power BI', 'Available through integrations'),
      ('Multi-entity', 'Several companies with consolidation and inter-company', 'Strong multi-subsidiary support in NetSuite OneWorld'),
-     ('E-commerce', 'Shopify connector built in; others via apps', 'SuiteCommerce and connectors')],
+     ('E-commerce', 'Shopify connector built in, others via apps', 'SuiteCommerce and connectors')],
     ['Your company runs on Microsoft 365 and wants Outlook, Excel and Teams to work with the ERP.', 'You want published per-user pricing and a choice of implementation partners.', 'You’re moving from QuickBooks, Dynamics GP or Dynamics NAV.', 'Inventory, warehousing and light manufacturing are central to the business.'],
     ['You run many subsidiaries across countries and need deep global consolidation from day one.', 'You prefer a single vendor for software and implementation.', 'You already use NetSuite add-ons or SuiteCommerce heavily.'],
     [('Is Business Central cheaper than NetSuite?', 'Often, especially on licenses, because Business Central has published per-user prices and Team Members licenses for light users. Implementation cost depends far more on scope than on the product. Get quotes for the same scope to compare fairly.', ('@/guides/implementation-cost/', 'Implementation cost')),
@@ -2500,7 +2500,7 @@ compare_page('compare/sage-intacct/', 'cmp-intacct', 'Sage Intacct',
     'Sage Intacct is a finance-first cloud accounting system. Business Central is a full ERP. The right choice depends on how much of your business is inventory and operations.',
     [('Focus', 'Full ERP: finance, inventory, warehousing, manufacturing, projects', 'Financial management first, with optional modules'),
      ('Vendor', 'Microsoft', 'Sage'),
-     ('Inventory &amp; warehousing', 'Built in, including bins, picking and shipping', 'Inventory module available; lighter on warehousing'),
+     ('Inventory &amp; warehousing', 'Built in, including bins, picking and shipping', 'Inventory module available, lighter on warehousing'),
      ('Manufacturing', 'Built into Premium', 'Usually through partner solutions'),
      ('Multi-entity', 'Several companies with consolidation', 'A known strength, with dimensions and consolidation'),
      ('Pricing', 'Published per-user prices', 'Quoted per customer'),
@@ -2523,18 +2523,18 @@ compare_page('compare/odoo/', 'cmp-odoo', 'Odoo',
     [('Model', 'Commercial cloud ERP from Microsoft', 'Open-source Community edition plus a paid Enterprise edition'),
      ('Scope', 'Finance, inventory, warehousing, manufacturing, projects', 'Very broad: ERP plus CRM, website, POS, e-commerce and more'),
      ('Accounting depth', 'Strong US accounting, controls and audit trail', 'Capable, with depth varying by country and version'),
-     ('Customization', 'AL extensions and Power Platform', 'Python modules; very flexible'),
-     ('Upgrades', 'Microsoft updates twice a year; extensions stay compatible', 'Version upgrades can require reworking custom modules'),
+     ('Customization', 'AL extensions and Power Platform', 'Python modules, very flexible'),
+     ('Upgrades', 'Microsoft updates twice a year, extensions stay compatible', 'Version upgrades can require reworking custom modules'),
      ('Ecosystem', 'Microsoft 365, Power BI, AppSource', 'Odoo Apps store and community modules'),
-     ('Pricing', 'Published per-user prices', 'Published per-user pricing for Enterprise; Community is free')],
+     ('Pricing', 'Published per-user prices', 'Published per-user pricing for Enterprise, Community is free')],
     ['Accounting controls, audit trail and reporting matter to your finance team and auditors.', 'You want Microsoft 365 and Power BI working with your ERP.', 'You’re growing past 20 or 30 users and want a large partner ecosystem in the US.', 'You’re replacing QuickBooks, Dynamics GP or Dynamics NAV.'],
     ['Budget is the deciding factor and your needs are simple.', 'You want one suite for website, POS, CRM and operations.', 'You have in-house Python developers and want full control of the code.'],
     [('Is Odoo cheaper than Business Central?', 'Licenses can be cheaper, especially with the Community edition. Total cost depends on implementation and custom development, which can close the gap. Compare quotes for the same scope.', ('@/guides/implementation-cost/', 'Implementation cost')),
      ('Can Odoo and Business Central work together?', 'Possible, but rarely worth it. Running two systems for the same processes usually means duplicate data and reconciliation work.', None)],
     [CMP_REL['netsuite'], CMP_REL['intacct'], CMP_REL['cost']], extra='''<h2>Community vs Enterprise</h2>
-<p>Odoo comes in two editions. Community is free and open source; Enterprise is paid per user and adds apps and features, including full accounting, plus hosting options and upgrade support. When you compare costs, compare Odoo Enterprise with the apps you actually need, not the free edition.</p>
+<p>Odoo comes in two editions. Community is free and open source, Enterprise is paid per user and adds apps and features, including full accounting, plus hosting options and upgrade support. When you compare costs, compare Odoo Enterprise with the apps you actually need, not the free edition.</p>
 <h2>Breadth vs depth</h2>
-<p>Odoo’s strength is breadth: CRM, website, e-commerce, point of sale, HR and operations in one suite. Business Central focuses on finance and operations, and connects to Microsoft’s other products, such as Dynamics 365 Sales, Power BI and Microsoft 365, for the rest. Companies whose finance team and auditors need strong controls and US reporting usually lean towards Business Central; companies wanting one low-cost suite for everything often look at Odoo.</p>
+<p>Odoo’s strength is breadth: CRM, website, e-commerce, point of sale, HR and operations in one suite. Business Central focuses on finance and operations, and connects to Microsoft’s other products, such as Dynamics 365 Sales, Power BI and Microsoft 365, for the rest. Companies whose finance team and auditors need strong controls and US reporting usually lean towards Business Central, companies wanting one low-cost suite for everything often look at Odoo.</p>
 <h2>Customization and upgrades</h2>
 <p>Odoo is customized in Python and is very flexible, but custom modules often need rework when you move to a new major version. Business Central extensions are built on Microsoft’s extension model and are designed to keep working through Microsoft’s twice-yearly updates, which keeps long-term maintenance predictable.</p>''', photo=('pc-cmp-odoo', 'Layered paper-cut illustration: a person choosing between a wobbly tower of mismatched small building blocks and one complete neat paper office building connected by a ribbon road to a warehouse', '62% 30%', '74% 60%'))
 

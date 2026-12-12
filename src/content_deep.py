@@ -19,7 +19,7 @@ DEEP['implementation/'] = ('What a well-run Business Central implementation look
 <h3>Testing that actually finds problems</h3>
 <p>Testing a few screens is not enough. Before go-live your team should run complete business scenarios end to end: a customer order from quote to cash, a purchase from requisition to vendor payment, a stock count, a return, and a month-end close. Each scenario uses migrated data, not demo data, so data problems surface while there is still time to fix them.</p>
 <h3>Cutover and the first month</h3>
-<p>Go-live is usually timed for the start of a month. The final data load happens over a weekend: closing balances, open documents and a physical stock count. The first two weeks are the most intensive; we stay close to the team while they post real transactions, then support the first month-end close in Business Central. After that, the project moves into ongoing <a href="@/support/">support</a> at whatever level you need.</p>
+<p>Go-live is usually timed for the start of a month. The final data load happens over a weekend: closing balances, open documents and a physical stock count. The first two weeks are the most intensive, we stay close to the team while they post real transactions, then support the first month-end close in Business Central. After that, the project moves into ongoing <a href="@/support/">support</a> at whatever level you need.</p>
 <h3>Signs a partner is a good fit</h3>
 <ul>
 <li>They ask about your processes before they talk about features.</li>
@@ -34,7 +34,7 @@ DEEP['business-central/'] = ('How Business Central works day to day', '''
 <h3>Who Business Central is built for</h3>
 <p>It typically suits companies with roughly 10 to a few hundred employees, from distributors and manufacturers to professional services firms. Companies usually move to it from QuickBooks, Sage or older Microsoft products such as <a href="@/migration/dynamics-gp/">Dynamics GP</a> and <a href="@/migration/dynamics-nav/">Dynamics NAV</a>, when spreadsheets and disconnected tools start costing more than they save.</p>
 <h3>Role centers instead of menus</h3>
-<p>Each user opens Business Central to a role center: a home page built for their job. An accountant sees cash, receivables and payables; a warehouse manager sees open picks and shipments; a buyer sees items below their reorder point. Every number can be drilled into to see the entries behind it.</p>
+<p>Each user opens Business Central to a role center: a home page built for their job. An accountant sees cash, receivables and payables, a warehouse manager sees open picks and shipments, a buyer sees items below their reorder point. Every number can be drilled into to see the entries behind it.</p>
 <h3>Microsoft 365 built in</h3>
 <p>Business Central is designed to work with the tools most companies already use. Sales staff can work with customers and quotes from Outlook, finance can open almost any list in Excel and publish changes back, and colleagues can share a live record in a Teams conversation. Reports can be built in Power BI on live data.</p>
 <h3>Updates without upgrade projects</h3>
@@ -139,7 +139,7 @@ DEEP['migration/'] = ('Common data problems we find, and how we fix them', '''
 
 DEEP['migration/quickbooks/'] = ('Planning a QuickBooks to Business Central move', '''
 <h3>QuickBooks Online vs QuickBooks Desktop</h3>
-<p>The destination is the same, but the starting point differs. QuickBooks Online data is extracted through exports and its reports; QuickBooks Desktop data comes from exports and the company file’s reports, and older Desktop files often carry more years of inactive records. Either way, we work from reports you can reconcile against: the trial balance, A/R and A/P aging, and an inventory valuation if you track stock in QuickBooks.</p>
+<p>The destination is the same, but the starting point differs. QuickBooks Online data is extracted through exports and its reports, QuickBooks Desktop data comes from exports and the company file’s reports, and older Desktop files often carry more years of inactive records. Either way, we work from reports you can reconcile against: the trial balance, A/R and A/P aging, and an inventory valuation if you track stock in QuickBooks.</p>
 <h3>Things QuickBooks users notice first in Business Central</h3>
 <ul>
 <li><strong>Posting groups.</strong> Instead of choosing an account on every transaction, customers, vendors and items carry posting groups that decide the accounts automatically. This is what keeps the books consistent as volume grows.</li>
@@ -259,7 +259,7 @@ DEEP['integrations/shopify/'] = ('Setting up the Shopify connector well', '''
 <ul>
 <li><strong>Which locations feed Shopify stock.</strong> You may not want every warehouse, or stock reserved for wholesale customers, to show as available online.</li>
 <li><strong>How orders import.</strong> Automatically as sales orders, as invoices for prepaid orders, or into a review step first.</li>
-<li><strong>Customer handling.</strong> One generic web customer or a Business Central customer per buyer. Individual customers give better reporting; a generic customer keeps the customer list small.</li>
+<li><strong>Customer handling.</strong> One generic web customer or a Business Central customer per buyer. Individual customers give better reporting, a generic customer keeps the customer list small.</li>
 <li><strong>Taxes and shipping charges.</strong> How Shopify’s tax and shipping lines map to Business Central accounts.</li>
 </ul>
 <h3>Payouts and fees</h3>
@@ -363,7 +363,7 @@ DEEP['guides/erp-readiness-checklist/'] = ('How to run an ERP readiness review w
 <p>The checklist works best as a team exercise rather than something one person fills in alone. A simple way to run it:</p>
 <ol>
 <li><strong>Assign sections.</strong> Give each area of the checklist to the person who runs it: finance, sales, purchasing, warehouse, IT.</li>
-<li><strong>Answer honestly.</strong> Mark each question Yes, Partly or No. “Partly” is the most useful answer; it shows where decisions are still open.</li>
+<li><strong>Answer honestly.</strong> Mark each question Yes, Partly or No. “Partly” is the most useful answer, it shows where decisions are still open.</li>
 <li><strong>Meet for an hour.</strong> Go through the No and Partly answers together and agree an owner for each.</li>
 <li><strong>Pick your top five.</strong> Write down the five questions that matter most to your business and bring them to your first conversation with any ERP partner.</li>
 </ol>
@@ -393,7 +393,7 @@ DEEP['compare/sage-intacct/'] = ('Questions to settle before choosing between Bu
 <h3>Five-year cost for the same scope</h3>
 <p>Compare licenses, implementation, integrations and support over five years, for the same users and processes. A finance-first system plus separate operational tools can cost more in total than one ERP, or less, depending on how much of your business is operational.</p>
 <h3>Growth over the next five years</h3>
-<p>Consider where the business is heading. Adding inventory, a warehouse or light manufacturing later is straightforward in a full ERP; in a finance-first system it usually means adding and integrating another product.</p>
+<p>Consider where the business is heading. Adding inventory, a warehouse or light manufacturing later is straightforward in a full ERP, in a finance-first system it usually means adding and integrating another product.</p>
 ''')
 
 DEEP['compare/odoo/'] = ('Questions to settle before choosing between Business Central and Odoo', '''
@@ -486,7 +486,7 @@ MORE['guides/implementation-timeline/'] = '''<h3>Phasing a larger project</h3>
 </ul>'''
 
 MORE['industries/distribution/'] = '''<h3>Reporting distributors rely on</h3>
-<p>Margin by customer, item and salesperson; inventory turns and days on hand by location; slow-moving and dead stock; fill rate and backorders; and vendor performance on lead times. Most are available in Business Central and Excel from day one, and <a href="@/integrations/power-bi/">Power BI</a> adds trend dashboards for leadership.</p>'''
+<p>Margin by customer, item and salesperson, inventory turns and days on hand by location, slow-moving and dead stock, fill rate and backorders, and vendor performance on lead times. Most are available in Business Central and Excel from day one, and <a href="@/integrations/power-bi/">Power BI</a> adds trend dashboards for leadership.</p>'''
 
 MORE['industries/ecommerce/'] = '''<h3>When to make the move</h3>
 <p>Common triggers are a second sales channel or warehouse, a 3PL, wholesale customers alongside online sales, or finance spending days each month reconciling payouts. If two or more of those apply, an ERP usually pays for itself in time saved and stock mistakes avoided.</p>'''
@@ -519,13 +519,13 @@ MORE['migration/'] = '''<h3>Cutover weekend</h3>
 <p>Final cutover usually happens over a weekend at a month or quarter end. The old system is closed for new transactions on Friday, final balances and open documents are extracted, a physical stock count is taken, and everything is loaded and reconciled in Business Central. Your finance lead signs off the numbers before trading starts on Monday.</p>'''
 
 MORE['migration/dynamics-gp/'] = '''<h3>What GP users notice first in Business Central</h3>
-<p>Business Central runs in a browser instead of a desktop client, uses posting groups to decide accounts automatically, and replaces GP batches with documents and journals that post directly. Finance teams usually adapt quickly; the bigger change is often for operations users, who get more inventory and warehouse capability than GP offered.</p>'''
+<p>Business Central runs in a browser instead of a desktop client, uses posting groups to decide accounts automatically, and replaces GP batches with documents and journals that post directly. Finance teams usually adapt quickly, the bigger change is often for operations users, who get more inventory and warehouse capability than GP offered.</p>'''
 
 MORE['migration/dynamics-nav/'] = '''<h3>On-premises or online?</h3>
 <p>Business Central online removes servers, backups and upgrade projects, and is the right choice for most companies. On-premises Business Central still exists for specific needs, such as strict data residency or heavy local integrations, but it brings back the upgrade and hosting work that moving off NAV usually aims to remove.</p>'''
 
 MORE['migration/sage/'] = '''<h3>Running Sage and Business Central in parallel</h3>
-<p>Most companies don’t run both systems side by side for long; it doubles the data entry. Instead, Sage stays available for lookups after go-live, and the first Business Central month-end is reconciled closely against expected results. If your auditor or lender requires it, a parallel close for one period can be planned into the timeline.</p>'''
+<p>Most companies don’t run both systems side by side for long, it doubles the data entry. Instead, Sage stays available for lookups after go-live, and the first Business Central month-end is reconciled closely against expected results. If your auditor or lender requires it, a parallel close for one period can be planned into the timeline.</p>'''
 
 MORE['migration/spreadsheets/'] = '''<h3>Typical spreadsheets we replace</h3>
 <ul>
@@ -591,7 +591,7 @@ MORE2['integrations/warehouse-mobile/'] = '''<h3>Training the warehouse team</h3
 <li>Rolling out every process at once instead of one at a time.</li>
 </ul>'''
 
-MORE2['migration/dynamics-nav/'] = '''<p>Your NAV data, setup knowledge and process experience aren’t wasted. Most of it carries straight into Business Central; what changes is the technology underneath.</p>'''
+MORE2['migration/dynamics-nav/'] = '''<p>Your NAV data, setup knowledge and process experience aren’t wasted. Most of it carries straight into Business Central, what changes is the technology underneath.</p>'''
 
 MORE2['migration/'] = '''<p>Every migration ends with a signed reconciliation, so you know exactly which numbers came across and that they match.</p>'''
 
@@ -620,7 +620,7 @@ for _k, _v in MORE2.items():
 # Final top-up for pages still a little under their target length
 MORE3 = {
 'blog/': '''<p>New articles are added regularly. Each one links to the guides and service pages where you can go deeper.</p>''',
-'compare/netsuite/': '''<p>Both are capable systems; the right one is the one that fits how your business runs.</p>''',
+'compare/netsuite/': '''<p>Both are capable systems, the right one is the one that fits how your business runs.</p>''',
 'compare/odoo/': '''<p>Whichever you choose, a clear scope and an experienced partner matter more than the logo on the login screen. Ask for references from companies of your size.</p>''',
 'compare/sage-intacct/': '''<p>A short paid discovery with each shortlisted vendor, focused on your hardest processes, is often the best money you spend in the whole selection.</p>''',
 'guides/erp-readiness-checklist/': '''<p>If you’d like help working through it, bring your answers to a free assessment and we’ll go through the gaps with you.</p>''',
@@ -630,7 +630,7 @@ MORE3 = {
 'industries/distribution/': '''<h3>Drop shipments and special orders</h3>
 <p>For items you don’t stock, Business Central links the sales order to a purchase order so the vendor ships straight to your customer, or orders goods in specifically for one customer. Both keep margin and delivery visible on the original sales order.</p>''',
 'industries/ecommerce/': '''<p>Getting the item and stock setup right in Business Central first makes every channel connection simpler afterwards.</p>''',
-'integrations/edi/': '''<p>Keep a simple log of chargebacks by reason after go-live; it shows exactly where the EDI or warehouse process needs tightening.</p>''',
+'integrations/edi/': '''<p>Keep a simple log of chargebacks by reason after go-live, it shows exactly where the EDI or warehouse process needs tightening.</p>''',
 'integrations/power-bi/': '''<h3>Sharing reports safely</h3>
 <p>Decide early who should see what. Leadership dashboards with margins and salaries shouldn’t be shared as widely as operational reports. Power BI workspaces and row-level security let you show each team only the data it needs, for example restricting sales reps to their own customers.</p>''',
 'integrations/shopify/': '''<p>After go-live, review the connector settings when you add a new store, location, product type or payment method, since each can need a small configuration change.</p>''',

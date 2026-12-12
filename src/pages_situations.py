@@ -98,11 +98,11 @@ add(NAV_COST_PATH, 'guide-nav-cost',
   <div class="table-wrap"><table>
     <thead><tr><th>Driver</th><th>Why it matters</th><th>How to keep it down</th></tr></thead>
     <tbody>
-      <tr><td>Custom code</td><td>Old C/AL code can’t run in Business Central online; each customization must be replaced, rebuilt as an AL extension or retired.</td><td>Retire what nobody uses and take standard features where they now exist.</td></tr>
+      <tr><td>Custom code</td><td>Old C/AL code can’t run in Business Central online, each customization must be replaced, rebuilt as an AL extension or retired.</td><td>Retire what nobody uses and take standard features where they now exist.</td></tr>
       <tr><td>NAV version</td><td>Older versions need more upgrade steps, which is why they often get a fresh implementation instead.</td><td>Let the version decide the path, not habit.</td></tr>
-      <tr><td>Add-ons</td><td>Each third-party NAV add-on needs a Business Central version, an AppSource replacement or a rebuild.</td><td>List them all early; many vendors offer a Business Central app.</td></tr>
+      <tr><td>Add-ons</td><td>Each third-party NAV add-on needs a Business Central version, an AppSource replacement or a rebuild.</td><td>List them all early, many vendors offer a Business Central app.</td></tr>
       <tr><td>Integrations</td><td>Connections to e-commerce, EDI, shipping or banks need rebuilding on Business Central’s APIs.</td><td>Use standard connectors where they exist.</td></tr>
-      <tr><td>Data and history</td><td>Every year of detailed history adds mapping and checking.</td><td>Bring open items, balances and summary history; keep NAV read-only for lookups.</td></tr>
+      <tr><td>Data and history</td><td>Every year of detailed history adds mapping and checking.</td><td>Bring open items, balances and summary history, keep NAV read-only for lookups.</td></tr>
       <tr><td>Companies and users</td><td>Each company needs setup, testing and training.</td><td>Phase companies or processes if needed.</td></tr>
     </tbody></table></div>
 </div></section>
@@ -117,14 +117,14 @@ add(NAV_COST_PATH, 'guide-nav-cost',
 {worked('A 30-user distributor on NAV 2016', 'One company, two warehouses, about 40 modified objects, an EDI add-on and a web shop integration. NAV 2016 is out of support and the server needs replacing.',
         [('Assessment', 'Object analysis sorts the 40 customizations: 22 replaced by standard Business Central features, 6 by AppSource apps, 8 rebuilt as AL extensions, 4 retired.'),
          ('Path', 'Re-implementation, because two upgrade steps plus rewriting the code would cost more than starting clean.'),
-         ('Build', 'Business Central online set up around current processes; EDI and web shop reconnected through supported apps.'),
+         ('Build', 'Business Central online set up around current processes, EDI and web shop reconnected through supported apps.'),
          ('Data', 'Customers, vendors, items, open entries, balances and two years of summary history, with two trial loads.'),
-         ('Go-live', 'Cutover at a month end; NAV kept read-only for lookups.')],
+         ('Go-live', 'Cutover at a month end, NAV kept read-only for lookups.')],
         'A mid-range project, with far less custom code to maintain and no more server or upgrade projects.')}
 </div></section>
 <section class="band"><div class="wrap split">
   <div class="stack"><span class="eyebrow">Keeping costs down</span><h2>How to spend less on leaving NAV</h2></div>
-  {checks(['<strong>Start with an object analysis.</strong> Knowing what each customization does is the cheapest way to cut scope.', '<strong>Retire aggressively.</strong> Reports, fields and code nobody uses shouldn’t move.', '<strong>Prefer apps to custom code.</strong> Proven AppSource apps cost less to maintain than your own extensions.', '<strong>Clean data first.</strong> Delete duplicates and inactive records in NAV before migration starts.', '<strong>Phase it.</strong> Finance and inventory first; warehousing and integrations next.'])}
+  {checks(['<strong>Start with an object analysis.</strong> Knowing what each customization does is the cheapest way to cut scope.', '<strong>Retire aggressively.</strong> Reports, fields and code nobody uses shouldn’t move.', '<strong>Prefer apps to custom code.</strong> Proven AppSource apps cost less to maintain than your own extensions.', '<strong>Clean data first.</strong> Delete duplicates and inactive records in NAV before migration starts.', '<strong>Phase it.</strong> Finance and inventory first, warehousing and integrations next.'])}
 </div></section>
 {faq_section(FAQ_NAV_COST, 'NAV upgrade cost questions')}
 {related('Keep reading', [('@/migration/dynamics-nav/', 'NAV to Business Central migration', 'Steps, timelines, common problems and what happens to your code.'), ('@/guides/implementation-cost/', 'Implementation cost', 'The full Business Central budget, line by line.'), ('@/development/', 'AL extensions', 'Rebuilding the customizations you keep.')])}
