@@ -766,3 +766,15 @@ section[id],[id].band,.sched{scroll-margin-top:calc(env(safe-area-inset-top,0px)
 .quiz-card .quiz>.stack{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,28px)}
 @media (max-width:860px){.quiz-head{grid-template-columns:1fr;align-items:start}.quiz-facts li{min-width:0;flex:1}}
 @media (prefers-reduced-motion:reduce){.quiz-badge::before{animation:none}}
+/* header cards with real images: framed screenshot, and photo with a floating Business Central screen */
+.page-head-art.art-frame{background:#fff;padding:0;overflow:hidden;aspect-ratio:800/595;display:grid;grid-template-rows:auto 1fr}
+.art-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#EEF2F8;border-bottom:1px solid #DFE6F0}
+.art-bar i{width:10px;height:10px;border-radius:50%;background:#F87171}.art-bar i+i{background:#FBBF24}.art-bar i+i+i{background:#34D399}
+.art-bar span{margin-left:8px;font:600 .72rem/1 var(--body,system-ui);color:#5D6B82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-head-art.art-frame img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:left top;border-radius:0}
+.page-head-art.art-shot{overflow:visible}
+.art-card{position:absolute;right:-22px;bottom:-26px;width:62%;background:#fff;border-radius:12px;border:1px solid #DFE6F0;box-shadow:0 18px 40px rgba(13,26,51,.35);overflow:hidden}
+.art-card span{display:block;padding:7px 10px;font:700 .66rem/1.2 var(--body,system-ui);color:#12213D;background:#EEF2F8}
+.art-card img{display:block;width:100%;height:auto;max-height:180px;object-fit:cover;object-position:left top;border-radius:0}
+.art-shot-phone .art-card{width:30%;right:-14px;bottom:-30px}.art-shot-phone .art-card img{max-height:none}
+@media (max-width:860px){.art-card{right:-10px;bottom:-18px;width:58%}.art-shot-phone .art-card{width:32%}}

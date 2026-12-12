@@ -8,155 +8,155 @@
   "hash": "616c1ee631cc2853"
  },
  "blog/": {
-  "date": "2026-11-30",
-  "hash": "1ebc412949ea6c0c"
+  "date": "2026-12-12",
+  "hash": "ee8e32569bf1c821"
  },
  "blog/business-central-vs-netsuite/": {
-  "date": "2026-11-30",
-  "hash": "0b3f411e2904879a"
+  "date": "2026-12-12",
+  "hash": "2767b5421e3854a3"
  },
  "blog/nav-customizations-business-central/": {
-  "date": "2026-11-27",
-  "hash": "1a6311e56c40f02c"
+  "date": "2026-12-12",
+  "hash": "4afa62e1823ab1ef"
  },
  "blog/signs-you-have-outgrown-quickbooks/": {
-  "date": "2026-11-21",
-  "hash": "24e383574189dccf"
+  "date": "2026-12-12",
+  "hash": "c9651db4391619ab"
  },
  "business-central-partner-tacoma/": {
-  "date": "2026-12-07",
+  "date": "2026-12-12",
   "hash": "799cf9e03ef0d53f"
  },
  "business-central-partner-vancouver/": {
-  "date": "2026-12-07",
+  "date": "2026-12-12",
   "hash": "de95b4a292535fd0"
  },
  "business-central/": {
-  "date": "2026-11-30",
-  "hash": "684d400a5d19c6d4"
+  "date": "2026-12-12",
+  "hash": "b14e79d435bd5683"
  },
  "compare/netsuite/": {
-  "date": "2026-11-30",
-  "hash": "b1c744172c4fe05f"
+  "date": "2026-12-12",
+  "hash": "9a8caee59d5e0074"
  },
  "compare/odoo/": {
-  "date": "2026-11-30",
-  "hash": "80ae3a0a7b218be3"
+  "date": "2026-12-12",
+  "hash": "fe1f9e2044aa68bd"
  },
  "compare/sage-intacct/": {
-  "date": "2026-11-30",
-  "hash": "3402ae73952670b6"
+  "date": "2026-12-12",
+  "hash": "037a3b178657907b"
  },
  "contact/": {
   "date": "2026-12-07",
   "hash": "bcaf02ed26ac99d9"
  },
  "development/": {
-  "date": "2026-11-30",
-  "hash": "74762afcd21576f3"
+  "date": "2026-12-12",
+  "hash": "7ebdfa9bd8e7fba6"
  },
  "guides/": {
-  "date": "2026-11-30",
-  "hash": "f2c912ea668ad7d3"
+  "date": "2026-12-12",
+  "hash": "6b854932788dcc66"
  },
  "guides/dynamics-gp-end-of-support/": {
-  "date": "2026-11-30",
-  "hash": "f89ec9b105c4aaa5"
+  "date": "2026-12-12",
+  "hash": "6a0a47e8848d1d09"
  },
  "guides/erp-readiness-checklist/": {
   "date": "2026-11-17",
   "hash": "8f96f8c3843c6e6f"
  },
  "guides/implementation-cost/": {
-  "date": "2026-11-30",
-  "hash": "feaa6ebb9650c451"
+  "date": "2026-12-12",
+  "hash": "2cde2a2b02fe607b"
  },
  "guides/implementation-timeline/": {
-  "date": "2026-11-30",
-  "hash": "d8f4f932e15ec618"
+  "date": "2026-12-12",
+  "hash": "920e59e4ac248f22"
  },
  "guides/nav-to-business-central-cost/": {
-  "date": "2026-11-30",
-  "hash": "a490106d5cd4a44a"
+  "date": "2026-12-12",
+  "hash": "c2f9ecea7589616f"
  },
  "implementation/": {
-  "date": "2026-11-30",
-  "hash": "fe9f7a7193795765"
+  "date": "2026-12-12",
+  "hash": "94e1307d2d1edd00"
  },
  "industries/distribution/": {
   "date": "2026-12-12",
-  "hash": "6ce2995f61084bf3"
+  "hash": "0c3a1e0b77ed81db"
  },
  "industries/ecommerce/": {
-  "date": "2026-11-30",
-  "hash": "c746a90fe5f12f42"
+  "date": "2026-12-12",
+  "hash": "7001182b56ae43f8"
  },
  "industries/manufacturing/": {
-  "date": "2026-11-30",
-  "hash": "753a2e98e89f82e1"
+  "date": "2026-12-12",
+  "hash": "bdaf8331cdda39cf"
  },
  "industries/professional-services/": {
-  "date": "2026-11-30",
-  "hash": "0ca807d18be6ced0"
+  "date": "2026-12-12",
+  "hash": "492eaceb0d56d2db"
  },
  "integrations/": {
-  "date": "2026-11-30",
-  "hash": "152ef1941061b5e4"
+  "date": "2026-12-12",
+  "hash": "9e919520d960f11e"
  },
  "integrations/edi/": {
-  "date": "2026-11-30",
-  "hash": "8ea016aaf25a011a"
+  "date": "2026-12-12",
+  "hash": "fe969ca5de918f1c"
  },
  "integrations/power-bi/": {
-  "date": "2026-11-30",
-  "hash": "e948a455fa91b8fb"
+  "date": "2026-12-12",
+  "hash": "d10488825fc047dd"
  },
  "integrations/shopify/": {
-  "date": "2026-11-30",
-  "hash": "fc5102c85276deb0"
+  "date": "2026-12-12",
+  "hash": "4a041d2307571f3b"
  },
  "integrations/warehouse-insight/": {
-  "date": "2026-11-30",
-  "hash": "7417471be27e309d"
+  "date": "2026-12-12",
+  "hash": "da98dd56dd9a1b62"
  },
  "licensing/": {
-  "date": "2026-11-30",
-  "hash": "6eda50e1e6316daf"
+  "date": "2026-12-12",
+  "hash": "f57d29c4c755005f"
  },
  "migration/": {
-  "date": "2026-11-30",
-  "hash": "5ae78be1be69ddd1"
+  "date": "2026-12-12",
+  "hash": "c57a163e49cf9533"
  },
  "migration/dynamics-gp/": {
-  "date": "2026-11-30",
-  "hash": "321ab5dc2802a2ce"
+  "date": "2026-12-12",
+  "hash": "cccddf61c4b412e7"
  },
  "migration/dynamics-nav/": {
-  "date": "2026-11-30",
-  "hash": "d2b29988b3d5ed51"
+  "date": "2026-12-12",
+  "hash": "d7a5cbb374d55047"
  },
  "migration/quickbooks/": {
-  "date": "2026-11-30",
-  "hash": "8a17a3a4ce3b9fde"
+  "date": "2026-12-12",
+  "hash": "b87833895bfa53ca"
  },
  "migration/sage/": {
-  "date": "2026-11-30",
-  "hash": "9d434ab25b2b4448"
+  "date": "2026-12-12",
+  "hash": "ed92db8898282339"
  },
  "migration/spreadsheets/": {
-  "date": "2026-11-30",
-  "hash": "dbc73977e9cfa570"
+  "date": "2026-12-12",
+  "hash": "2992ca77b09f2735"
  },
  "privacy/": {
   "date": "2026-11-17",
   "hash": "e635820dee42d021"
  },
  "rescue/": {
-  "date": "2026-11-30",
-  "hash": "1d879799c3ff4a89"
+  "date": "2026-12-12",
+  "hash": "af6d6f684e94cfa6"
  },
  "support/": {
-  "date": "2026-11-30",
-  "hash": "1f5ae5fce066aaba"
+  "date": "2026-12-12",
+  "hash": "ae5f1d761031e2cf"
  }
 }
