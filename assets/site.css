@@ -221,7 +221,7 @@ textarea{min-height:120px;resize:vertical}
 /* Footer */
 footer{border-top:1px solid var(--line);padding-block:48px 32px;margin-top:40px;color:var(--muted);font-size:.9rem}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-.foot h4{margin:0 0 10px;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink)}
+.foot h3,.foot h4{margin:0 0 10px;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink)}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .foot a{color:var(--muted);text-decoration:none}
 .foot a:hover{color:var(--accent)}

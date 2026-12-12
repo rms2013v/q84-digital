@@ -175,10 +175,10 @@ def footer():
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:4px"><li style="user-select:all">{esc(EMAIL)}</li>{phone}<li><a href="@/business-central-partner-vancouver/">555 Burrard St, Vancouver, BC V7X 1M8</a></li><li><a href="@/business-central-partner-tacoma/">1102 A St Ste 300, Tacoma, WA 98402</a></li></ul>
         {social_links()}
       </div>
-      <div><h4>Services</h4><ul><li><a href="@/implementation/">Implementation</a></li><li><a href="@/rescue/">Rescue &amp; recovery</a></li><li><a href="@/development/">Development</a></li><li><a href="@/support/">Support</a></li><li><a href="@/licensing/">Licensing &amp; pricing</a></li><li><a href="@/integrations/">Integrations</a></li></ul></div>
-      <div><h4>Migration</h4><ul><li><a href="@/migration/quickbooks/">From QuickBooks</a></li><li><a href="@/migration/dynamics-gp/">From Dynamics GP</a></li><li><a href="@/migration/dynamics-nav/">From Dynamics NAV</a></li><li><a href="@/migration/sage/">From Sage</a></li><li><a href="@/migration/spreadsheets/">From spreadsheets</a></li></ul></div>
-      <div><h4>Industries</h4><ul><li><a href="@/industries/distribution/">Distribution</a></li><li><a href="@/industries/manufacturing/">Manufacturing</a></li><li><a href="@/industries/ecommerce/">E-commerce</a></li><li><a href="@/industries/professional-services/">Professional services</a></li><li><a href="@/business-central-partner-vancouver/">Vancouver &amp; Lower Mainland</a></li><li><a href="@/business-central-partner-tacoma/">Tacoma &amp; Seattle</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="@/about/">About</a></li><li><a href="@/guides/">Guides</a></li><li><a href="@/blog/">Blog</a></li><li><a href="@/contact/">Contact</a></li><li><a href="@/privacy/">Privacy</a></li></ul></div>
+      <div><h3>Services</h3><ul><li><a href="@/implementation/">Implementation</a></li><li><a href="@/rescue/">Rescue &amp; recovery</a></li><li><a href="@/development/">Development</a></li><li><a href="@/support/">Support</a></li><li><a href="@/licensing/">Licensing &amp; pricing</a></li><li><a href="@/integrations/">Integrations</a></li></ul></div>
+      <div><h3>Migration</h3><ul><li><a href="@/migration/quickbooks/">From QuickBooks</a></li><li><a href="@/migration/dynamics-gp/">From Dynamics GP</a></li><li><a href="@/migration/dynamics-nav/">From Dynamics NAV</a></li><li><a href="@/migration/sage/">From Sage</a></li><li><a href="@/migration/spreadsheets/">From spreadsheets</a></li></ul></div>
+      <div><h3>Industries</h3><ul><li><a href="@/industries/distribution/">Distribution</a></li><li><a href="@/industries/manufacturing/">Manufacturing</a></li><li><a href="@/industries/ecommerce/">E-commerce</a></li><li><a href="@/industries/professional-services/">Professional services</a></li><li><a href="@/business-central-partner-vancouver/">Vancouver &amp; Lower Mainland</a></li><li><a href="@/business-central-partner-tacoma/">Tacoma &amp; Seattle</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="@/about/">About</a></li><li><a href="@/guides/">Guides</a></li><li><a href="@/blog/">Blog</a></li><li><a href="@/contact/">Contact</a></li><li><a href="@/privacy/">Privacy</a></li></ul></div>
     </div>
     <div class="legal"><span>© {date.today().year} Q84 Digital. {legal}All rights reserved.</span><span>Microsoft, Dynamics 365 and Business Central are trademarks of the Microsoft group of companies.</span></div>
   </div>
@@ -1527,7 +1527,7 @@ add('industries/distribution/', 'distribution',
               'Accurate stock, faster purchasing and a warehouse that ships the right order the first time.',
               art=('paper-distribution.webp', 'Paper-cut illustration of warehouse racking full of boxes and a yellow forklift lifting a pallet, with a tiny paper worker')) + f'''
 <section><div class="wrap split">
-  <div class="stack"><span class="eyebrow">Common challenges</span><h2>Where distributors lose time and margin</h2></div>
+  <div class="stack"><span class="eyebrow">Common challenges</span><h2>Where distributors lose time and margin</h2><p class="lede">Most of these problems show up when a growing distributor still runs on entry-level accounting. Read the <a href="@/blog/signs-you-have-outgrown-quickbooks/">seven signs your distribution business has outgrown QuickBooks</a>.</p></div>
   {checks(['<strong>Inventory you can’t trust.</strong> System counts drift from what’s on the shelf.', '<strong>Manual purchasing.</strong> Buyers reorder from memory or spreadsheets.', '<strong>Picking errors.</strong> Wrong items or quantities shipped, and costly returns.', '<strong>Hidden costs.</strong> Freight and duty aren’t added to item costs, so margins look better than they are.'])}
 </div></section>
 <section class="band"><div class="wrap">
@@ -2706,6 +2706,40 @@ for p in PAGES:
         p['body'] = alternate_bands(add_deep(p['body'], *DEEP[p['path']], nosub=p['path'] in DEEP_NO_SUBNAV))
 for p in PAGES:
     if p['path'] in SUBNAV_PAGES: p['subnav'] = True
+
+# Service structured data for the pages that sell a service; ContactPage for /contact/
+SERVICE_TYPES = {
+    'implementation/': 'Microsoft Dynamics 365 Business Central implementation',
+    'rescue/': 'Business Central project rescue and recovery',
+    'support/': 'Business Central support and optimization',
+    'development/': 'Business Central AL extension development',
+    'licensing/': 'Business Central licensing advice',
+    'migration/': 'ERP data migration to Business Central',
+    'migration/quickbooks/': 'QuickBooks to Business Central migration',
+    'migration/dynamics-gp/': 'Dynamics GP to Business Central migration',
+    'migration/dynamics-nav/': 'Dynamics NAV to Business Central migration',
+    'migration/sage/': 'Sage to Business Central migration',
+    'migration/spreadsheets/': 'Spreadsheet to Business Central migration',
+    'integrations/': 'Business Central integration',
+    'integrations/shopify/': 'Shopify and Business Central integration',
+    'integrations/edi/': 'EDI integration for Business Central',
+    'integrations/power-bi/': 'Power BI reporting for Business Central',
+    'integrations/warehouse-insight/': 'Warehouse scanning and shipping for Business Central',
+    'industries/distribution/': 'Business Central for distributors',
+    'industries/manufacturing/': 'Business Central for manufacturers',
+    'industries/ecommerce/': 'Business Central for e-commerce brands',
+    'industries/professional-services/': 'Business Central for professional services firms',
+}
+for p in PAGES:
+    if p['path'] in SERVICE_TYPES:
+        p['schema'] = list(p['schema']) + [{"@context": "https://schema.org", "@type": "Service", "@id": URL + p['path'] + "#service",
+            "name": p['title'].split(' | ')[0], "serviceType": SERVICE_TYPES[p['path']], "description": p['desc'],
+            "url": URL + p['path'], "provider": {"@id": URL + "#organization"},
+            "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Canada"}],
+            "category": "ERP consulting"}]
+    elif p['path'] == 'contact/':
+        p['schema'] = list(p['schema']) + [{"@context": "https://schema.org", "@type": "ContactPage", "@id": URL + "contact/#webpage",
+            "name": p['title'].split(' | ')[0], "url": URL + "contact/", "description": p['desc'], "about": {"@id": URL + "#organization"}}]
 for p in PAGES:
     out = os.path.join(ROOT, p['path'], 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -2750,7 +2784,31 @@ for old, new in REDIRECTS.items():
 ''')
 
 # sitemap + robots
-urls = ''.join(f'<url><loc>{URL}{p["path"]}</loc><lastmod>{TODAY}</lastmod></url>' for p in PAGES)
+# lastmod = the day a page's main content last really changed (not the build date). src/lastmod.json keeps a
+# fingerprint of each page's <main> (dates and asset versions ignored); the date only moves when that changes.
+_MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
+def _fingerprint(h):
+    m = re.search(r'<main[^>]*>.*</main>', h, re.S)
+    s = m.group(0) if m else h
+    s = re.sub(r'\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?', '', s)
+    s = re.sub(r'(%s) \d{1,2}, \d{4}' % _MONTHS, '', s)
+    s = re.sub(r'\?v=[0-9a-f]+', '', s)
+    s = re.sub(r'\s+', ' ', s)
+    return hashlib.sha1(s.encode()).hexdigest()[:16]
+_LM_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lastmod.json')
+try: _lm = json.load(open(_LM_FILE))
+except (OSError, ValueError): _lm = {}
+LASTMOD = {}
+for p in PAGES:
+    f = os.path.join(ROOT, p['path'], 'index.html'); h = open(f).read(); fp = _fingerprint(h)
+    old = _lm.get(p['path']) or {}
+    LASTMOD[p['path']] = old.get('date') if old.get('hash') == fp and old.get('date') else TODAY
+    _lm[p['path']] = {'hash': fp, 'date': LASTMOD[p['path']]}
+    # Article/Page "dateModified" in the structured data follows the same real date
+    h2 = h.replace(f'"dateModified": "{TODAY}"', f'"dateModified": "{LASTMOD[p["path"]]}"')
+    if h2 != h: open(f, 'w').write(h2)
+json.dump({k: _lm[k] for k in sorted(_lm) if k in LASTMOD}, open(_LM_FILE, 'w'), indent=1, sort_keys=True)
+urls = ''.join(f'<url><loc>{URL}{p["path"]}</loc><lastmod>{LASTMOD[p["path"]]}</lastmod></url>' for p in PAGES)
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 rule = 'Allow: /' if CFG.get('allow_indexing', True) else 'Disallow: /'
