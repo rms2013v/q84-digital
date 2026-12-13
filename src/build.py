@@ -107,16 +107,22 @@ NAV = [
         ('service-industries', 'Professional services', '@/industries/professional-services/'),
     ]),
     ('guides', 'Resources', None, [
-        ('guides', 'All guides', '@/guides/'),
-        ('guide-cost', 'Implementation cost', '@/guides/implementation-cost/'),
-        ('guide-timeline', 'Implementation timeline', '@/guides/implementation-timeline/'),
-        ('guide-gp-eos', 'Dynamics GP end of support', '@/guides/dynamics-gp-end-of-support/'),
-        ('guide-nav-cost', 'NAV to Business Central cost', '@/guides/nav-to-business-central-cost/'),
-        ('cmp-netsuite', 'Business Central vs NetSuite', '@/compare/netsuite/'),
-        ('cmp-intacct', 'Business Central vs Sage Intacct', '@/compare/sage-intacct/'),
-        ('cmp-odoo', 'Business Central vs Odoo', '@/compare/odoo/'),
-        ('checklist', 'ERP readiness checklist', '@/guides/erp-readiness-checklist/'),
-        ('blog', 'Blog', '@/blog/'),
+        ('Guides', [
+            ('guide-cost', 'Implementation cost', '@/guides/implementation-cost/'),
+            ('guide-timeline', 'Implementation timeline', '@/guides/implementation-timeline/'),
+            ('guide-gp-eos', 'Dynamics GP end of support', '@/guides/dynamics-gp-end-of-support/'),
+            ('guide-nav-cost', 'NAV to Business Central cost', '@/guides/nav-to-business-central-cost/'),
+            ('checklist', 'ERP readiness checklist', '@/guides/erp-readiness-checklist/'),
+            ('blog', 'Blog', '@/blog/'),
+        ]),
+        ('Comparisons', [
+            ('cmp-netsuite', 'Business Central vs NetSuite', '@/compare/netsuite/'),
+            ('cmp-intacct', 'Business Central vs Sage Intacct', '@/compare/sage-intacct/'),
+            ('cmp-odoo', 'Business Central vs Odoo', '@/compare/odoo/'),
+        ]),
+        ('Questionnaires', [
+            ('q-wms', 'D365 SCM warehouse management', '@/questionnaires/d365-scm-warehouse-management/'),
+        ]),
     ]),
     ('about', 'About', '@/about/', None),
 ]
@@ -132,7 +138,7 @@ def header(current):
             def links(cs):
                 return ''.join(f'<a href="{h}"{cur_attr if k == current else ""}>{esc(l)}</a>' for k, l, h in cs)
             inner = ''.join(f'<div class="dd-group"><p class="dd-head">{g}</p>{links(cs)}</div>' for g, cs in children) if grouped else links(children)
-            items.append(f'<details class="dd{" dd-wide" if grouped else ""}{" current" if is_cur else ""}"><summary>{label}</summary><div class="dd-menu">{inner}</div></details>')
+            items.append(f'<details class="dd{" dd-wide" if grouped else ""}{" dd-end" if key == 'guides' else ""}{" current" if is_cur else ""}"><summary>{label}</summary><div class="dd-menu">{inner}</div></details>')
         else:
             cur = ' aria-current="page"' if key == current else ''
             items.append(f'<a href="{href}"{cur}>{label}</a>')
@@ -178,7 +184,7 @@ def footer():
       <div><h3>Services</h3><ul><li><a href="@/implementation/">Implementation</a></li><li><a href="@/rescue/">Rescue &amp; recovery</a></li><li><a href="@/development/">Development</a></li><li><a href="@/support/">Support</a></li><li><a href="@/licensing/">Licensing &amp; pricing</a></li><li><a href="@/integrations/">Integrations</a></li></ul></div>
       <div><h3>Migration</h3><ul><li><a href="@/migration/quickbooks/">From QuickBooks</a></li><li><a href="@/migration/dynamics-gp/">From Dynamics GP</a></li><li><a href="@/migration/dynamics-nav/">From Dynamics NAV</a></li><li><a href="@/migration/sage/">From Sage</a></li><li><a href="@/migration/spreadsheets/">From spreadsheets</a></li></ul></div>
       <div><h3>Industries</h3><ul><li><a href="@/industries/distribution/">Distribution</a></li><li><a href="@/industries/manufacturing/">Manufacturing</a></li><li><a href="@/industries/ecommerce/">E-commerce</a></li><li><a href="@/industries/professional-services/">Professional services</a></li><li><a href="@/business-central-partner-vancouver/">Vancouver &amp; Lower Mainland</a></li><li><a href="@/business-central-partner-tacoma/">Tacoma &amp; Seattle</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="@/about/">About</a></li><li><a href="@/guides/">Guides</a></li><li><a href="@/blog/">Blog</a></li><li><a href="@/contact/">Contact</a></li><li><a href="@/privacy/">Privacy</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="@/about/">About</a></li><li><a href="@/blog/">Blog</a></li><li><a href="@/contact/">Contact</a></li><li><a href="@/privacy/">Privacy</a></li></ul></div>
     </div>
     <div class="legal"><span>© {date.today().year} Q84 Digital. {legal}All rights reserved.</span><span>Microsoft, Dynamics 365 and Business Central are trademarks of the Microsoft group of companies.</span></div>
   </div>
@@ -198,7 +204,7 @@ def cta(title='Find out if Business Central fits your business', text='Pick a ti
     {right}
   </div></div></section>'''
 
-PHOTO_H = {'real-vancouver': 1000, 'real-tacoma': 855, 'real-nav-hero': 1333, 'real-gp-hero': 1333, 'real-navcost-hero': 1334, 'real-bc-hero': 1334, 'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119, 'business-central-papercut': 1119, 'pc-cmp-intacct': 1125, 'pc-cmp-netsuite': 1125, 'pc-cmp-odoo': 1125, 'pc-data-migration': 1125, 'pc-development': 1125, 'pc-distribution': 1125, 'pc-ecommerce': 1125, 'pc-edi': 1125, 'pc-guide-cost': 1125, 'pc-guide-timeline': 1125, 'pc-guides': 1125, 'pc-implementation': 1125, 'pc-integrations': 1125, 'pc-licensing': 1125, 'pc-manufacturing': 1125, 'pc-mig-gp': 1125, 'pc-mig-quickbooks': 1125, 'pc-mig-sage': 1125, 'pc-power-bi': 1125, 'pc-rescue': 1125, 'pc-services': 1125, 'pc-shopify': 1125, 'pc-spreadsheets': 1125, 'pc-support': 1125, 'pc-tacoma': 1125, 'pc-vancouver': 1125, 'pc-warehouse-insight': 1125}  # height of the 2000px version
+PHOTO_H = {'real-vancouver': 1000, 'real-tacoma': 855, 'real-nav-hero': 1333, 'real-gp-hero': 1333, 'real-navcost-hero': 1334, 'real-bc-hero': 1334, 'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'pc-q-wms': 1125, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119, 'business-central-papercut': 1119, 'pc-cmp-intacct': 1125, 'pc-cmp-netsuite': 1125, 'pc-cmp-odoo': 1125, 'pc-data-migration': 1125, 'pc-development': 1125, 'pc-distribution': 1125, 'pc-ecommerce': 1125, 'pc-edi': 1125, 'pc-guide-cost': 1125, 'pc-guide-timeline': 1125, 'pc-guides': 1125, 'pc-implementation': 1125, 'pc-integrations': 1125, 'pc-licensing': 1125, 'pc-manufacturing': 1125, 'pc-mig-gp': 1125, 'pc-mig-quickbooks': 1125, 'pc-mig-sage': 1125, 'pc-power-bi': 1125, 'pc-rescue': 1125, 'pc-services': 1125, 'pc-shopify': 1125, 'pc-spreadsheets': 1125, 'pc-support': 1125, 'pc-tacoma': 1125, 'pc-vancouver': 1125, 'pc-warehouse-insight': 1125}  # height of the 2000px version
 
 # Header cards: a real photo, a photo with a real Business Central screen floating over it, or a framed screenshot
 SHOT_SIZE = {'dashboard.png': (1600, 428), 'inventory.png': (1600, 539), 'sales-order.png': (1600, 1010),
@@ -2284,7 +2290,7 @@ CL_SCHEMA = {"@context": "https://schema.org", "@type": "DigitalDocument", "name
 add('guides/erp-readiness-checklist/', 'checklist',
     'ERP Readiness Checklist for Business Central | Q84 Digital',
     'Download a free, fillable ERP Readiness Checklist. 52 questions across 9 areas help distributors and manufacturers prepare for a Business Central project.',
-    page_head('Guides', '<a href="@/guides/">Guides</a> / ERP readiness checklist', 'Free ERP Readiness Checklist',
+    page_head('Guides', 'ERP readiness checklist', 'Free ERP Readiness Checklist',
               'Find the gaps before you choose an ERP. 52 practical questions across 9 areas, written for distributors and manufacturers considering Microsoft Dynamics 365 Business Central.', button=False) + f'''
 <section style="padding-top:32px"><div class="wrap split cl-hero">
   <div class="stack">
@@ -2313,7 +2319,7 @@ add('guides/erp-readiness-checklist/', 'checklist',
 
 # GUIDES & COMPARISONS
 def guide_head(crumb, h1, lede, updated=TODAY, art=None, photo=None):
-    return page_head('Guides', f'<a href="@/guides/">Guides</a> / {crumb}', h1, lede, button=False, art=art, photo=photo)
+    return page_head('Guides', crumb, h1, lede, button=False, art=art, photo=photo)
 
 def article_schema(path, headline, desc):
     return {"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc,
@@ -2364,7 +2370,7 @@ add('guides/implementation-cost/', 'guide-cost',
   <div class="table-wrap"><table>
     <thead><tr><th>Project size</th><th>Typical scope</th><th>Typical implementation cost</th></tr></thead>
     <tbody>
-      <tr><td>Focused</td><td>Finance, sales, purchasing and basic inventory, one company, QuickBooks or spreadsheet migration</td><td>{cur('$35,000 to $50,000', CAD_RANGES[0])}</td></tr>
+      <tr><td>Focused</td><td>Finance, sales, purchasing and basic inventory, one company; QuickBooks or spreadsheet migration</td><td>{cur('$35,000 to $50,000', CAD_RANGES[0])}</td></tr>
       <tr><td>Standard</td><td>Adds warehouse processes, migration from another ERP, or one or two integrations</td><td>{cur('$50,000 to $100,000', CAD_RANGES[1])}</td></tr>
       <tr><td>Complex</td><td>Several companies, manufacturing, advanced warehousing or many integrations</td><td>{cur('$100,000 and up, often phased', CAD_RANGES[2])}</td></tr>
     </tbody></table></div>
@@ -2542,28 +2548,17 @@ compare_page('compare/odoo/', 'cmp-odoo', 'Odoo',
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_situations.py')).read())
 
 # GUIDES HUB
-add('guides/', 'guides',
-    'Business Central Guides & Comparisons | Q84 Digital',
-    'Free Business Central guides: implementation cost and timeline, comparisons with NetSuite, Sage Intacct and Odoo, and an ERP readiness checklist.',
-    page_head('Guides', 'Guides', 'Business Central guides',
-              'Practical guides, honest comparisons and free tools to help you plan, choose and implement Business Central.', button=False, photo=('pc-guides', 'Layered paper-cut illustration: a giant open paper book whose pages unfold into a winding path through hills, with signposts and lanterns leading to a modern office with a cloud', '62% 30%', '74% 60%')) + f'''
-<section style="padding-top:32px"><div class="wrap">
-  <h2 class="sr-only">All guides and tools</h2>
-  <div class="grid g3">
-    <a class="card resource-card" href="{CHECKLIST_URL}">
-      <img src="@/images/erp-checklist-cover.webp" alt="" width="640" height="828" loading="lazy">
-      <span class="tag">Checklist · PDF</span><h3>ERP Readiness Checklist</h3>
-      <p>52 questions across 9 areas to find the gaps before you choose an ERP. Fillable, 6 pages.</p>
-      <span class="more">See what’s inside →</span></a>
-    {''.join(f'<a class="card resource-card" href="{h}"><span class="resource-art">{icon("chart" if t != "Comparison" else "link")}</span><span class="tag">{t}</span><h3>{n}</h3><p>{d}</p><span class="more">Read →</span></a>' for h, t, n, d in GUIDE_LIST)}
-    <a class="card resource-card" href="@/blog/">
-      <span class="resource-art">{icon('ledger')}</span>
-      <span class="tag">Articles</span><h3>Business Central blog</h3>
-      <p>Practical articles on ERP selection, inventory, warehousing and Business Central.</p>
-      <span class="more">Read the blog →</span></a>
-  </div>
-</div></section>
-{cta()}''')
+
+# QUESTIONNAIRES
+WMS_Q_PATH = 'questionnaires/d365-scm-warehouse-management/'
+WMS_Q_TOOL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wms_questionnaire.html'), encoding='utf-8').read()
+WMS_Q_PHOTO = ('pc-q-wms', 'Layered paper-cut illustration of a warehouse with racks, a forklift and loading docks, and a team planning the floor layout at a table with blueprints and a checklist', '62% 30%', '74% 60%')
+add(WMS_Q_PATH, 'q-wms',
+    'D365 SCM Warehouse Management Questionnaire | Q84 Digital',
+    'Interactive design questionnaire for a new warehouse in Dynamics 365 Supply Chain Management: see the configuration impact of each answer, blockers, approvals, a build plan and a decision record.',
+    page_head('Questionnaires', 'D365 SCM warehouse management', 'D365 SCM Warehouse Management Questionnaire',
+              'A guided design workbook for a new warehouse in Dynamics 365 Supply Chain Management. Each answer shows its configuration consequence, raises blockers and approvals, moves the build plan forward and lands in a decision record you can paste into your design document.', button=False, photo=WMS_Q_PHOTO) + WMS_Q_TOOL + f'''
+{cta('Planning a warehouse in Dynamics 365?', 'Talk to a senior consultant about your warehouse design, from layout and locations to waves, mobile devices and integrations.')}''')
 
 
 # PRIVACY
@@ -2737,6 +2732,25 @@ for p in PAGES:
 for p in PAGES:
     if p['path'] in SUBNAV_PAGES: p['subnav'] = True
 
+# Resource hub tiles: show each target page's own header image instead of an icon.
+def _page_image(path):
+    pg = next((x for x in PAGES if x['path'] == path), None)
+    if not pg: return None
+    m = re.search(r'class="photo-hero-img" src="@/images/([a-z0-9-]+)-1200\.webp"', pg['body'])
+    if m: return (f'@/images/{m.group(1)}-800.webp', 800, round(PHOTO_H[m.group(1)] * 800 / 2000))
+    m = re.search(r'<img class="post-card-img" src="(@/images/[^"]+)"[^>]*width="(\d+)" height="(\d+)"', pg['body'])
+    if m: return (m.group(1), int(m.group(2)), int(m.group(3)))
+    return None
+def _tile_art(m):
+    href, card = m.group(1), m.group(0)
+    img = _page_image(href.replace('@/', '').split('#')[0])
+    if not img: return card
+    src, w, h = img
+    return re.sub(r'<span class="resource-art">.*?</span>', f'<img class="resource-photo" src="{src}" alt="" width="{w}" height="{h}" loading="lazy">', card, count=1, flags=re.S)
+for p in PAGES:
+    if p['path'] in ('guides/', 'questionnaires/'):
+        p['body'] = re.sub(r'<a class="card resource-card" href="([^"]+)">.*?</a>', _tile_art, p['body'], flags=re.S)
+
 # Service structured data for the pages that sell a service; ContactPage for /contact/
 SERVICE_TYPES = {
     'implementation/': 'Microsoft Dynamics 365 Business Central implementation',
@@ -2803,7 +2817,7 @@ html404 = render(nf).replace(f'<link rel="canonical" href="{URL}404.html">\n', '
 open(os.path.join(ROOT, '404.html'), 'w').write(html404)
 
 # Old URLs renamed before launch: GitHub Pages has no server redirects, so leave a small page that forwards
-REDIRECTS = {'integrations/warehouse-mobile/': 'integrations/warehouse-insight/', 'industries/services/': 'industries/professional-services/', 'data-migration/': 'migration/', 'resources/': 'guides/', 'resources/erp-readiness-checklist/': 'guides/erp-readiness-checklist/'}
+REDIRECTS = {'integrations/warehouse-mobile/': 'integrations/warehouse-insight/', 'industries/services/': 'industries/professional-services/', 'data-migration/': 'migration/', 'resources/': '', 'guides/': '', 'questionnaires/': 'questionnaires/d365-scm-warehouse-management/', 'resources/erp-readiness-checklist/': 'guides/erp-readiness-checklist/'}
 for old, new in REDIRECTS.items():
     os.makedirs(os.path.join(ROOT, old), exist_ok=True)
     open(os.path.join(ROOT, old, 'index.html'), 'w').write(f'''<!doctype html>

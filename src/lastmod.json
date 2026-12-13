@@ -8,8 +8,8 @@
   "hash": "616c1ee631cc2853"
  },
  "blog/": {
-  "date": "2026-12-12",
-  "hash": "ee8e32569bf1c821"
+  "date": "2026-12-13",
+  "hash": "a5acdd86465c8f3c"
  },
  "blog/business-central-vs-netsuite/": {
   "date": "2026-12-12",
@@ -36,16 +36,16 @@
   "hash": "64620ee9d74ffa25"
  },
  "compare/netsuite/": {
-  "date": "2026-12-12",
-  "hash": "93538a4a18d77e5f"
+  "date": "2026-12-13",
+  "hash": "b1c9e814731d3b5d"
  },
  "compare/odoo/": {
-  "date": "2026-12-12",
-  "hash": "375c0b4f825351c3"
+  "date": "2026-12-13",
+  "hash": "9b47ef33fb0c28ea"
  },
  "compare/sage-intacct/": {
-  "date": "2026-12-12",
-  "hash": "ae7a4eb989748dac"
+  "date": "2026-12-13",
+  "hash": "cd12ba2dddaa6c71"
  },
  "contact/": {
   "date": "2026-12-07",
@@ -55,29 +55,25 @@
   "date": "2026-12-12",
   "hash": "7ebdfa9bd8e7fba6"
  },
- "guides/": {
-  "date": "2026-12-12",
-  "hash": "6b854932788dcc66"
- },
  "guides/dynamics-gp-end-of-support/": {
-  "date": "2026-12-12",
-  "hash": "6a0a47e8848d1d09"
+  "date": "2026-12-13",
+  "hash": "998cb33478b1b821"
  },
  "guides/erp-readiness-checklist/": {
-  "date": "2026-12-12",
-  "hash": "99be3b9a72c49ed0"
+  "date": "2026-12-13",
+  "hash": "301fab6ff8522c1d"
  },
  "guides/implementation-cost/": {
-  "date": "2026-12-12",
-  "hash": "e1fbfc84918f2a19"
+  "date": "2026-12-13",
+  "hash": "0f8bae66a0348982"
  },
  "guides/implementation-timeline/": {
-  "date": "2026-12-12",
-  "hash": "3d4c40773983d0c4"
+  "date": "2026-12-13",
+  "hash": "bbea51337916d820"
  },
  "guides/nav-to-business-central-cost/": {
-  "date": "2026-12-12",
-  "hash": "14664c7e97bd6104"
+  "date": "2026-12-13",
+  "hash": "a513cac1bf1e092e"
  },
  "implementation/": {
   "date": "2026-12-12",
@@ -150,6 +146,10 @@
  "privacy/": {
   "date": "2026-11-17",
   "hash": "e635820dee42d021"
+ },
+ "questionnaires/d365-scm-warehouse-management/": {
+  "date": "2026-12-13",
+  "hash": "9e956f2e91f3318b"
  },
  "rescue/": {
   "date": "2026-12-12",

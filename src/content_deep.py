@@ -422,7 +422,7 @@ DEEP['guides/'] = ('How to use these guides', '''
 
 DEEP['blog/'] = ('What we write about', '''
 <p>The Q84 Digital blog covers the practical side of running a growing business on Microsoft Dynamics 365 Business Central: choosing an ERP, moving off QuickBooks and older systems, inventory and warehouse operations, and getting more from Business Central once you’re live. Articles draw on <a href="@/about/">our team’s</a> more than 15 years of Microsoft Dynamics and supply chain work.</p>
-<p>Looking for something more structured? Our <a href="@/guides/">guides</a> cover implementation cost and timeline, honest comparisons with NetSuite, Sage Intacct and Odoo, and a free ERP readiness checklist.</p>
+<p>Looking for something more structured? Our <a href="@/guides/implementation-cost/">guides</a> cover implementation cost and timeline, honest comparisons with NetSuite, Sage Intacct and Odoo, and a free ERP readiness checklist.</p>
 ''')
 
 # Second round: more depth appended to the same in-depth sections

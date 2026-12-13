@@ -778,3 +778,4 @@ section[id],[id].band,.sched{scroll-margin-top:calc(env(safe-area-inset-top,0px)
 .art-card img{display:block;width:100%;height:auto;max-height:180px;object-fit:cover;object-position:left top;border-radius:0}
 .art-shot-phone .art-card{width:30%;right:-14px;bottom:-30px}.art-shot-phone .art-card img{max-height:none}
 @media (max-width:860px){.art-card{right:-10px;bottom:-18px;width:58%}.art-shot-phone .art-card{width:32%}}
+.resource-card img.resource-photo{object-position:62% 40%;border:0;background:var(--accent-soft)}
