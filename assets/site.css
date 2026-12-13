@@ -779,3 +779,5 @@ section[id],[id].band,.sched{scroll-margin-top:calc(env(safe-area-inset-top,0px)
 .art-shot-phone .art-card{width:30%;right:-14px;bottom:-30px}.art-shot-phone .art-card img{max-height:none}
 @media (max-width:860px){.art-card{right:-10px;bottom:-18px;width:58%}.art-shot-phone .art-card{width:32%}}
 .resource-card img.resource-photo{object-position:62% 40%;border:0;background:var(--accent-soft)}
+/* Wide menus size to their content, so long labels or larger browser text never spill past the edge */
+@media (min-width:1181px){body>header .dd-wide>.dd-menu,body>header .dd-wide.dd-end>.dd-menu{width:max-content;max-width:calc(100vw - 32px);grid-template-columns:repeat(3,minmax(0,max-content))}}
