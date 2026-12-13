@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D365 SCM Warehouse Management Questionnaire</title>
+<meta name="author" content="Q84 Digital">
+<meta name="description" content="Design questionnaire for a new warehouse in Microsoft Dynamics 365 Supply Chain Management">
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(/assets/fonts/poppins-500-latin.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600 700;src:url(/assets/fonts/poppins-600-latin.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:300 800;src:url(/assets/fonts/open-sans-latin.woff2) format("woff2")}
+@page{size:Letter;margin:16mm 15mm 16mm 15mm;
+  @bottom-left{content:"Q84 Digital · D365 SCM Warehouse Management Questionnaire";font:7.5pt "Open Sans",sans-serif;color:#64748b}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt "Open Sans",sans-serif;color:#64748b}}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+:root{--ink:#12213d;--mut:#4b5563;--line:#d7deea;--blue:#2563eb;--deep:#1e3a8a;--soft:#eef2fb;--mint:#dbe6fe;--red:#b3261e}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:var(--ink);font:9.5pt/1.45 "Open Sans",sans-serif}
+h1,h2,h3{font-family:Poppins,sans-serif;font-weight:600;margin:0;line-height:1.15}
+p{margin:0}
+/* field placeholders: each link becomes a fillable PDF field in make_wms_pdf.py */
+.f{display:block;border:1px solid #b8c3d6;border-radius:3px;background:#fff;text-decoration:none;color:transparent;font-size:1px;line-height:1}
+.f.cb{width:11px;height:11px;margin-top:2px;flex:none}
+.f.tx{height:20px;width:100%}
+.f.ta{height:44px;width:100%}
+
+/* cover */
+.cover{page:cover;height:279.4mm;width:215.9mm;position:relative;overflow:hidden;background:#0f1e3d;color:#fff;break-after:page}
+.cover img{position:absolute;inset:0;width:100%;height:58%;object-fit:cover;object-position:68% 40%}
+.cover .fade{position:absolute;left:0;right:0;top:38%;height:22%;background:linear-gradient(rgba(15,30,61,0),#0f1e3d)}
+.cover .brand{position:absolute;top:14mm;left:16mm;display:flex;align-items:center;gap:8px;font:600 12pt Poppins,sans-serif}
+.cover .brand img{position:static;width:30px;height:30px;border-radius:7px;background:#fff;padding:3px}
+.cover .brand small{display:block;font:600 6.5pt "Open Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.cover .txt{position:absolute;left:16mm;right:16mm;top:56%}
+.cover .kick{font:600 8.5pt "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#93b4ff}
+.cover h1{font-size:30pt;margin:8px 0 10px;max-width:150mm}
+.cover .lede{font-size:10.5pt;color:#cdd8ee;max-width:150mm}
+.cover .meta{margin-top:12mm;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;max-width:170mm}
+.cover .meta span{display:block;font-size:7.5pt;letter-spacing:.05em;text-transform:uppercase;color:#93b4ff;margin-bottom:3px}
+.cover .foot{position:absolute;left:16mm;right:16mm;bottom:12mm;font-size:8pt;color:#9fb0cf;display:flex;justify-content:space-between}
+
+/* intro */
+.intro{break-after:page}
+.intro h2{font-size:15pt;margin:0 0 8px}
+.intro h3{font-size:10.5pt;margin:0 0 4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--soft);border-radius:8px;padding:10px 12px}
+.how{margin:0;padding:0;list-style:none;counter-reset:h;display:grid;gap:6px}
+.how li{display:grid;grid-template-columns:18px 1fr;gap:8px;counter-increment:h;color:var(--mut)}
+.how li::before{content:counter(h);width:18px;height:18px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font:600 8pt/15px Poppins,sans-serif;text-align:center}
+.how b{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:8.5pt;color:var(--mut);margin-top:6px}
+.pill{display:inline-block;font:600 7pt "Open Sans",sans-serif;border-radius:3px;padding:0 5px;white-space:nowrap;vertical-align:1px}
+.pb{background:var(--red);color:#fff}.pa{background:var(--mint);color:#1e3a8a}.pw{border:1px solid var(--ink);padding:0 4px}
+.gates{background:#12213d;color:#eef2fb;border-radius:10px;padding:12px 14px;margin-top:12px}
+.gates h2{font-size:12pt;margin-bottom:4px}
+.gates>p{color:#b7c3dc;font-size:8.5pt;margin-bottom:8px}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gg div{border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:6px 8px;font-size:8.5pt}
+.gg b{color:#93b4ff;font-family:Poppins,sans-serif;margin-right:4px}
+.warn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.warn div{background:#eef2fb;color:#12213d;border-radius:6px;padding:8px 10px;font-size:8.5pt}
+
+/* sections */
+.sec{break-before:page}
+.sh{display:grid;grid-template-columns:22mm 1fr;gap:8px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+.sh .n{font:600 30pt/0.9 Poppins,sans-serif;color:var(--blue)}
+.sh h2{font-size:14pt}
+.sh p{color:var(--mut);font-size:9pt;margin-top:2px}
+.q{break-inside:avoid;padding:8px 0 9px;border-bottom:1px solid var(--line)}
+.q h3{font:600 10pt/1.3 "Open Sans",sans-serif;display:flex;gap:8px;align-items:baseline}
+.q h3 .num{font-family:Poppins,sans-serif;color:var(--blue);font-size:9pt;flex:none}
+.q h3 .pick{margin-left:auto;font:400 7.5pt "Open Sans",sans-serif;color:var(--mut);white-space:nowrap}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin:6px 0 0}
+.opt{display:grid;grid-template-columns:13px 1fr;gap:6px;align-items:start;break-inside:avoid}
+.opt b{font-weight:600}
+.opt span.d{display:block;color:var(--mut);font-size:8pt;line-height:1.35}
+.imp{font-size:8pt;color:var(--mut);margin-top:6px;background:var(--soft);border-radius:4px;padding:4px 7px}
+.imp strong{color:var(--ink)}
+.notes{margin-top:6px}
+.notes .nl{display:block;font-size:7.5pt;color:var(--mut);margin-bottom:2px}
+
+/* plan + sign-off */
+.plan,.sign{break-before:page}
+.plan h2,.sign h2{font-size:15pt;margin-bottom:4px}
+.plan>p,.sign>p{color:var(--mut);margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:8.5pt}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}
+th{font-size:7.5pt;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+td.n{font:600 10pt Poppins,sans-serif;color:var(--blue);width:22px}
+td small{display:block;color:var(--mut);font-size:7.5pt}
+td .st{display:flex;gap:8px;white-space:nowrap;font-size:8pt}
+td .st .sti{display:flex;gap:3px;align-items:flex-start}
+td .st .f.cb{margin-top:1px}
+.sign table td{height:32px}
+.cta{margin-top:14px;background:#12213d;color:#fff;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.cta h3{font-size:11pt}
+.cta p{color:#cdd8ee;font-size:8.5pt}
+.cta a{color:#fff;font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<section class="cover">
+  <img src="/images/pc-q-wms-1200.webp" alt="">
+  <div class="fade"></div>
+  <div class="brand"><img src="/images/logo.png" alt=""><div>Q84 Digital<small>Dynamics 365 implementation partner</small></div></div>
+  <div class="txt">
+    <div class="kick">Design workshop questionnaire</div>
+    <h1>D365 SCM Warehouse Management Questionnaire</h1>
+    <p class="lede">A guided design workbook for a new warehouse in Dynamics 365 Supply Chain Management. Tick the answers that fit, record the rationale and owner, clear blockers and approvals, then follow the build plan.</p>
+    <div class="meta">
+      <div><span>Company / legal entity</span><a class="f tx" href="https://f.q84/tx/meta_company">&#8203;</a></div>
+      <div><span>Warehouse and site</span><a class="f tx" href="https://f.q84/tx/meta_warehouse">&#8203;</a></div>
+      <div><span>Workshop date</span><a class="f tx" href="https://f.q84/tx/meta_date">&#8203;</a></div>
+      <div><span>Facilitator</span><a class="f tx" href="https://f.q84/tx/meta_facilitator">&#8203;</a></div>
+    </div>
+  </div>
+  <div class="foot"><span>q84digital.com</span><span>Vancouver, BC · Tacoma, WA</span></div>
+</section>
+
+<section class="intro">
+  <h2>Before you start</h2>
+  <div class="cols">
+    <div class="box"><h3>Who it's for</h3>
+      <p><b>Warehouse and operations leads</b> make the business calls on layout, receiving, picking, counting and exceptions. <b>D365 SCM consultants and architects</b> run the workshops and turn answers into a configuration plan. <b>Finance, IT and security owners</b> approve posting, tax, integrations, access and segregation of duties. <b>Project managers</b> track open decisions, blockers and sign-offs before cutover.</p></div>
+    <div class="box"><h3>How to use it</h3>
+      <ol class="how">
+        <li><div><b>Work section by section</b> with the owners in the room.</div></li>
+        <li><div><b>Tick the answer that fits.</b> Read the note under it so everyone understands what it sets up in SCM.</div></li>
+        <li><div><b>Record why.</b> Write the rationale, decision owner and evidence in the box under each question.</div></li>
+        <li><div><b>Clear the flags.</b> Resolve blockers first, then route each "Needs approval" item to its owner.</div></li>
+        <li><div><b>Hand off the result.</b> Follow the build plan, then collect sign-offs on the last page.</div></li>
+      </ol></div>
+  </div>
+  <div class="legend"><span><span class="pill pb">Blocker</span> stop until resolved</span><span><span class="pill pa">Needs approval</span> route to the named owner</span><span><span class="pill pw">Watch</span> extra testing or risk</span></div>
+  <div class="gates">
+    <h2>Stop for explicit owner approval at these seven gates</h2>
+    <p>Answers that fall under a gate are marked "Needs approval". The answer choices are common patterns, not universal defaults: confirm field names, features, licensing, localization and behavior in the target SCM version, and never copy demo values into production.</p>
+    <div class="gg" id="gg"></div>
+    <div class="warn">
+      <div><b>WMS cannot be turned off later.</b> The implementation guide warns that Use warehouse management processes cannot be disabled after inventory transactions have been processed in the warehouse. Validate in non-production before the first production transaction.</div>
+      <div><b>A saved warehouse record is not readiness.</b> Readiness is declared by Warehouse Operations with Finance, IT/Integration, Security and Product/Inventory owners, with sign-offs and open exceptions recorded.</div>
+    </div>
+  </div>
+</section>
+
+<div id="secs"></div>
+
+<section class="plan">
+  <h2>Dependency-ordered configuration plan</h2>
+  <p>Work through the steps in order. A step is ready when the sections that feed it are answered and have no open blockers.</p>
+  <table><thead><tr><th></th><th>Step</th><th>Fed by</th><th>Status</th><th style="width:30%">Owner and notes</th></tr></thead><tbody id="plan"></tbody></table>
+</section>
+
+<section class="sign">
+  <h2>Readiness sign-off</h2>
+  <p>Readiness is declared by Warehouse Operations with each owner below. Record open exceptions before signing.</p>
+  <table><thead><tr><th style="width:24%">Area</th><th>Name</th><th style="width:16%">Date</th><th style="width:30%">Open exceptions</th></tr></thead><tbody id="sign"></tbody></table>
+  <div class="cta"><div><h3>Planning a warehouse in Dynamics 365?</h3><p>Talk to a senior consultant about your warehouse design, from layout and locations to waves, mobile devices and integrations.</p></div><a href="https://q84digital.com/contact/">q84digital.com/contact</a></div>
+</section>
+
+<script>
+/*DATA*/
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FL={b:['pb','Blocker'],a:['pa','Needs approval'],w:['pw','Watch']};
+const F=(t,n)=>`<a class="f ${t}" href="https://f.q84/${t}/${n}">\u200b</a>`;
+const pill=f=>f?` <span class="pill ${FL[f][0]}">${FL[f][1]}</span>`:'';
+document.getElementById('gg').innerHTML=G.map((g,i)=>`<div><b>${i+1}</b>${esc(g)}</div>`).join('');
+document.getElementById('secs').innerHTML=S.map((s,si)=>`<section class="sec"><div class="sh"><div class="n">${si+1}</div><div><h2>${esc(s[2])}</h2><p>${esc(s[3])}</p></div></div>`+
+ s[4].map((r,qi)=>{const id=s[0]+'_'+qi,opts=r[1].split('~').map(x=>x.split('|'));
+  return `<div class="q"><h3><span class="num">${si+1}.${qi+1}</span><span>${esc(r[0])}</span><span class="pick">${r[3]?'Tick all that apply':'Tick one'}</span></h3>
+  <div class="opts">${opts.map((o,oi)=>`<div class="opt">${F('cb',id+'_'+oi)}<div><b>${esc(o[0])}</b>${pill(o[2])}<span class="d">${esc(o[1]||'')}</span></div></div>`).join('')}</div>
+  <p class="imp"><strong>Configuration impact.</strong> ${esc(r[2])}</p>
+  <div class="notes"><span class="nl">Rationale, owner, evidence</span>${F('ta','notes_'+id)}</div></div>`}).join('')+`</section>`).join('');
+const secName=k=>S.find(s=>s[0]===k)[1];
+document.getElementById('plan').innerHTML=P.map((p,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(p[0])}</b><small>${esc(p[1])}</small></td><td>${p[2].length?p[2].map(secName).join(', '):'Decision record'}</td>
+<td><div class="st">${['Not started','In progress','Done'].map((t,j)=>`<span class="sti">${F('cb','plan_'+i+'_'+j)}${t}</span>`).join('')}</div></td><td>${F('tx','plan_'+i+'_owner')}</td></tr>`).join('');
+document.getElementById('sign').innerHTML=['Warehouse Operations','Finance','Tax','IT / Integration','Security','Product / Inventory','Quality'].map((a,i)=>`<tr><td><b>${a}</b></td><td>${F('tx','sign_'+i+'_name')}</td><td>${F('tx','sign_'+i+'_date')}</td><td>${F('tx','sign_'+i+'_exc')}</td></tr>`).join('');
+document.title='D365 SCM Warehouse Management Questionnaire';
+</script>
+</body>
+</html>

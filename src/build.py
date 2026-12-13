@@ -2552,12 +2552,23 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_situat
 # QUESTIONNAIRES
 WMS_Q_PATH = 'questionnaires/d365-scm-warehouse-management/'
 WMS_Q_TOOL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wms_questionnaire.html'), encoding='utf-8').read()
+WMS_Q_PDF = '@/downloads/q84-d365-scm-warehouse-questionnaire.pdf'
+WMS_Q_DL = (f'href="{WMS_Q_PDF}" download data-download="d365-scm-warehouse-questionnaire" '
+            'data-gate-title="Get the D365 SCM Warehouse Management Questionnaire" '
+            'data-gate-hint="Tell us who you are and the fillable PDF downloads right away. We may follow up once to see if you have questions. No newsletters." '
+            'data-gate-button="Download the questionnaire" data-gate-require="name,company"')
+WMS_Q_PROMO = f'''<section class="promo-section wq-dl"><div class="wrap"><div class="promo">
+  <a class="promo-cover" {WMS_Q_DL} tabindex="-1" aria-hidden="true"><img src="@/images/wms-questionnaire-cover.webp" alt="" width="640" height="828" loading="lazy"></a>
+  <div class="promo-copy"><span class="eyebrow">Free download</span><h2>Prefer to work offline? Download the fillable PDF</h2><p>The same 81 questions in 13 sections, with every answer's configuration note, the approval gates, the build plan and a readiness sign-off page. Tick answers and type notes right in the PDF, or print it for the workshop.</p>
+    <div class="hero-actions"><a class="btn btn-primary" {WMS_Q_DL}>Download the questionnaire (PDF)</a></div>
+    <p class="hint">Free fillable PDF, 35 pages. Enter your name, email and company to download.</p></div>
+</div></div></section>'''
 WMS_Q_PHOTO = ('pc-q-wms', 'Layered paper-cut illustration of a warehouse with racks, a forklift and loading docks, and a team planning the floor layout at a table with blueprints and a checklist', '62% 30%', '74% 60%')
 add(WMS_Q_PATH, 'q-wms',
     'D365 SCM Warehouse Management Questionnaire | Q84 Digital',
     'Interactive design questionnaire for a new warehouse in Dynamics 365 Supply Chain Management: see the configuration impact of each answer, blockers, approvals, a build plan and a decision record.',
     page_head('Questionnaires', 'D365 SCM warehouse management', 'D365 SCM Warehouse Management Questionnaire',
-              'A guided design workbook for a new warehouse in Dynamics 365 Supply Chain Management. Each answer shows its configuration consequence, raises blockers and approvals, moves the build plan forward and lands in a decision record you can paste into your design document.', button=False, photo=WMS_Q_PHOTO) + WMS_Q_TOOL + f'''
+              'A guided design workbook for a new warehouse in Dynamics 365 Supply Chain Management. Each answer shows its configuration consequence, raises blockers and approvals, moves the build plan forward and lands in a decision record you can paste into your design document.', button=False, photo=WMS_Q_PHOTO) + WMS_Q_PROMO + WMS_Q_TOOL + f'''
 {cta('Planning a warehouse in Dynamics 365?', 'Talk to a senior consultant about your warehouse design, from layout and locations to waves, mobile devices and integrations.')}''')
 
 
@@ -2669,17 +2680,17 @@ def render(p):
   <form id="dlForm" novalidate>
     <button class="dl-close" type="button" id="dlClose" aria-label="Close">×</button>
     <h2 id="dlGateTitle">Get the ERP Readiness Checklist</h2>
-    <p class="hint">Enter your email and the PDF downloads right away. We may follow up once to see if you have questions. No newsletters.</p>
+    <p class="hint" id="dlGateHint">Enter your email and the PDF downloads right away. We may follow up once to see if you have questions. No newsletters.</p>
     <div class="field"><label for="dl-email">Business email</label><input id="dl-email" name="email" type="email" autocomplete="email" required><span class="err" id="dl-e-email" hidden>Enter an email address like name@company.com.</span></div>
     <div class="row">
-      <div class="field"><label for="dl-name">First name <span class="hint">(optional)</span></label><input id="dl-name" name="name" autocomplete="given-name"></div>
-      <div class="field"><label for="dl-company">Company <span class="hint">(optional)</span></label><input id="dl-company" name="company" autocomplete="organization"></div>
+      <div class="field"><label for="dl-name">First name <span class="hint" data-opt>(optional)</span></label><input id="dl-name" name="name" autocomplete="given-name"><span class="err" id="dl-e-name" hidden>Enter your first name.</span></div>
+      <div class="field"><label for="dl-company">Company <span class="hint" data-opt>(optional)</span></label><input id="dl-company" name="company" autocomplete="organization"><span class="err" id="dl-e-company" hidden>Enter your company name.</span></div>
     </div>
     <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="dl-gotcha">Leave this empty</label><input id="dl-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-    <div><button class="btn btn-primary" type="submit">Download the checklist</button></div>
+    <div><button class="btn btn-primary" type="submit" id="dlSubmit">Download the checklist</button></div>
     <p class="hint">See our <a href="@/privacy/">privacy policy</a>.</p>
   </form>
-  <div class="dl-done" id="dlDone" hidden role="status"><h2>Your download has started</h2><p>If it didn’t, <a href="@/downloads/q84-erp-readiness-checklist.pdf" download>download the checklist here</a>.</p><button class="btn btn-ghost" type="button" id="dlDoneClose">Close</button></div>
+  <div class="dl-done" id="dlDone" hidden role="status"><h2>Your download has started</h2><p>If it didn’t, <a id="dlDoneLink" href="@/downloads/q84-erp-readiness-checklist.pdf" download>download the file here</a>.</p><button class="btn btn-ghost" type="button" id="dlDoneClose">Close</button></div>
 </dialog>
 
 <script src="@/assets/site.js?v={JS_V}" defer></script>

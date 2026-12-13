@@ -630,58 +630,92 @@ document.addEventListener('click', function (e) {
   if (a && window.gtag) gtag('event', 'file_download', { file_name: a.getAttribute('data-download'), link_url: a.href });
 });
 
-/* Checklist download: ask for an email first, send it to the form inbox, then download */
+/* Gated downloads: ask for contact details first, send them to the form inbox, then download.
+   Each link sets its own wording and required fields:
+   data-download="id"  data-gate-title  data-gate-hint  data-gate-button  data-gate-require="name,company" */
 (function () {
   var CFG = window.Q84 || {};
   var dlg = document.getElementById('dlGate');
   if (!dlg || typeof dlg.showModal !== 'function') return;
   var form = document.getElementById('dlForm'), done = document.getElementById('dlDone');
   var email = document.getElementById('dl-email'), err = document.getElementById('dl-e-email');
+  var title = document.getElementById('dlGateTitle'), hint = document.getElementById('dlGateHint');
+  var submit = document.getElementById('dlSubmit'), doneLink = document.getElementById('dlDoneLink');
+  var DEF = { title: title.textContent, hint: hint.textContent, button: submit.textContent };
   // Remember the visitor's details only to pre-fill the form next time; every download is still sent to the form inbox
-  var KEY = 'q84_checklist_details', pending = null;
+  var KEY = 'q84_checklist_details', cur = null;
   function remembered() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } }
   function startDownload(href) {
     var a = document.createElement('a'); a.href = href; a.download = ''; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function field(n) { return form.elements[n]; }
+  function setRequired(list) {
+    ['name', 'company'].forEach(function (n) {
+      var req = list.indexOf(n) >= 0, f = field(n);
+      f.required = req;
+      f.closest('.field').querySelector('[data-opt]').hidden = req;
+      document.getElementById('dl-e-' + n).hidden = true;
+    });
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-download]');
     if (!a) return;
     e.preventDefault();
-    pending = a.href;
+    var d = a.dataset;
+    cur = { href: a.href, id: d.download, title: d.gateTitle || DEF.title, button: d.gateButton || DEF.button,
+            require: (d.gateRequire || '').split(',').filter(Boolean) };
+    title.textContent = cur.title; hint.textContent = d.gateHint || DEF.hint; submit.textContent = cur.button;
+    doneLink.href = cur.href;
+    setRequired(cur.require);
     var r = remembered();
     if (r.email && !email.value) email.value = r.email;
-    if (r.name && !form.elements['name'].value) form.elements['name'].value = r.name;
-    if (r.company && !form.elements['company'].value) form.elements['company'].value = r.company;
+    if (r.name && !field('name').value) field('name').value = r.name;
+    if (r.company && !field('company').value) field('company').value = r.company;
     form.hidden = false; done.hidden = true; err.hidden = true;
     dlg.showModal();
-    (email.value ? form.querySelector('button[type="submit"]') : email).focus();
+    var first = !email.value ? email : cur.require.map(field).filter(function (f) { return !f.value.trim(); })[0];
+    (first || submit).focus();
   });
   function close() { dlg.close(); }
   document.getElementById('dlClose').addEventListener('click', close);
   document.getElementById('dlDoneClose').addEventListener('click', close);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  // Clear a field's error as soon as the visitor fixes it
+  form.addEventListener('input', function (e) {
+    var n = e.target.name, m = n === 'email' ? err : document.getElementById('dl-e-' + n);
+    if (m && e.target.value.trim()) m.hidden = true;
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var v = email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.hidden = false; email.focus(); return; }
-    err.hidden = true;
-    if (form.elements['_gotcha'].value) return;
+    if (!cur) return;
+    var v = email.value.trim(), bad = null;
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    err.hidden = okEmail; if (!okEmail) bad = email;
+    cur.require.forEach(function (n) {
+      var empty = !field(n).value.trim();
+      document.getElementById('dl-e-' + n).hidden = !empty;
+      if (empty && !bad) bad = field(n);
+    });
+    if (bad) { bad.focus(); return; }
+    if (field('_gotcha').value) return;
+    var name = field('name').value.trim(), company = field('company').value.trim();
+    var checklist = cur.id === 'erp-readiness-checklist';
+    var label = cur.title.replace(/^Get (the )?/, '');
     var data = {
-      type: 'checklist_download', email: v,
-      name: form.elements['name'].value.trim(), company: form.elements['company'].value.trim(),
-      page: location.pathname,
-      _subject: 'Checklist download: ' + v + (form.elements['company'].value.trim() ? ' (' + form.elements['company'].value.trim() + ')' : ''),
+      type: checklist ? 'checklist_download' : 'download_' + cur.id, file: label, email: v,
+      name: name, company: company, page: location.pathname,
+      _subject: (checklist ? 'Checklist download: ' : 'Download (' + label + '): ') + v + (company ? ' (' + company + ')' : ''),
       _template: 'table'
     };
-    var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true; btn.textContent = 'Preparing your download\u2026';
+    submit.disabled = true; submit.textContent = 'Preparing your download…';
+    var dl = cur;
     function finish() {
-      try { localStorage.setItem(KEY, JSON.stringify({ email: v, name: data.name, company: data.company })); localStorage.removeItem('q84_checklist_email'); } catch (x) {}
-      btn.disabled = false; btn.textContent = 'Download the checklist';
+      try { localStorage.setItem(KEY, JSON.stringify({ email: v, name: name, company: company })); localStorage.removeItem('q84_checklist_email'); } catch (x) {}
+      submit.disabled = false; submit.textContent = dl.button;
       form.hidden = true; done.hidden = false;
-      startDownload(pending || (CFG.checklistPdf || '/downloads/q84-erp-readiness-checklist.pdf'));
-      if (window.gtag) gtag('event', 'generate_lead', { form: 'checklist_download' });
-      if (window.clarity) clarity('event', 'checklist_download');
+      startDownload(dl.href || CFG.checklistPdf || '/downloads/q84-erp-readiness-checklist.pdf');
+      if (window.gtag) gtag('event', 'generate_lead', { form: checklist ? 'checklist_download' : 'download_' + dl.id });
+      if (window.clarity) clarity('event', checklist ? 'checklist_download' : 'download_' + dl.id);
     }
     if (!CFG.formEndpoint) { finish(); return; }
     // Never block the download if the form service is slow or down
