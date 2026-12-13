@@ -2880,7 +2880,7 @@ llms = (f'# Q84 Digital\n\n> Q84 Digital is a Microsoft partner that implements,
         + _llms_section('Migration', ('migration/',))
         + _llms_section('Integrations', ('integrations/',))
         + _llms_section('Industries', ('industries/',))
-        + _llms_section('Guides and comparisons', ('guides/', 'compare/'))
+        + _llms_section('Guides, comparisons and questionnaires', ('guides/', 'compare/', 'questionnaires/'))
         + _llms_section('Blog', ('blog/',))
         + _llms_section('Company', ('about/', 'contact/', 'business-central-partner-')))
 open(os.path.join(ROOT, 'llms.txt'), 'w').write(llms)

@@ -37,7 +37,7 @@ Contact: hello@q84digital.com, (888) 340-1231
 - [Business Central for Manufacturers](https://q84digital.com/industries/manufacturing/): Business Central Premium for small and midsize manufacturers: bills of materials, production orders, material planning and product costing, with examples.
 - [Business Central for Professional Services](https://q84digital.com/industries/professional-services/): Business Central for professional services: project accounting, time, retainers and job costing for agencies, clinics, construction and restoration firms.
 
-## Guides and comparisons
+## Guides, comparisons and questionnaires
 
 - [ERP Readiness Checklist for Business Central](https://q84digital.com/guides/erp-readiness-checklist/): Download a free, fillable ERP Readiness Checklist. 52 questions across 9 areas help distributors and manufacturers prepare for a Business Central project.
 - [Business Central Implementation Cost (2026)](https://q84digital.com/guides/implementation-cost/): What a Business Central implementation costs: licenses, implementation, data migration, integrations, apps and support, with typical ranges by project size.
@@ -47,6 +47,7 @@ Contact: hello@q84digital.com, (888) 340-1231
 - [Business Central vs Odoo Compared](https://q84digital.com/compare/odoo/): Microsoft Dynamics 365 Business Central vs Odoo for small and midsize companies: accounting depth, apps, customization, pricing, partners and when each fits.
 - [Dynamics GP End of Support: Dates & Options](https://q84digital.com/guides/dynamics-gp-end-of-support/): Dynamics GP support ends December 31, 2029, with security patches to April 2031. What stops, what keeps working, and how to plan your move.
 - [NAV to Business Central Upgrade Cost](https://q84digital.com/guides/nav-to-business-central-cost/): What moving from Dynamics NAV to Business Central costs: upgrade vs re-implementation, what drives the price, typical ranges and how to keep it down.
+- [D365 SCM Warehouse Management Questionnaire](https://q84digital.com/questionnaires/d365-scm-warehouse-management/): Interactive design questionnaire for a new warehouse in Dynamics 365 Supply Chain Management: see the configuration impact of each answer, blockers, approvals, a build plan and a decision record.
 
 ## Blog
 
