@@ -3,8 +3,8 @@
 .wq *{box-sizing:border-box;min-width:0}
 .wq h2,.wq h3{font-family:var(--display);font-weight:700;line-height:1.12;letter-spacing:-.01em;margin:0;color:inherit}
 .wq [id]{scroll-margin-top:calc(var(--nav-h) + 24px)}
-.wq .wb{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wq .in{max-width:1240px;margin:0 auto}
+.wq .wb{padding-block:clamp(28px,4vw,56px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wq .in{max-width:calc(var(--wrap) - 32px);margin:0 auto}
 .wq .scroll{overflow-x:auto}.wq .scroll a{flex:none}
 .wq a{color:inherit}.wq button{font:inherit;color:inherit;cursor:pointer}
 .wq :focus-visible{outline:2px solid var(--mi);outline-offset:2px}
@@ -12,8 +12,8 @@
 .wq .pb{background:var(--red);color:#fff}.wq .pa{background:var(--mint);color:#1e3a8a}.wq .pw{border:1px solid var(--qink);padding:0 6px}
 @media (prefers-reduced-motion:reduce){.wq *,.wq *::before,.wq *::after{animation:none!important;transition:none!important}}
 
-.wq .wq-top{background:var(--soft);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-.wq .wq-top>div{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wq .wq-top{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax);max-width:var(--wrap);margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,3vw,40px)}
+.wq .wq-top>.hl{padding:clamp(28px,4vw,56px) 0}
 .wq .hl{display:flex;flex-direction:column;gap:32px}
 .wq .hl h2{font-size:20px;margin-bottom:12px}
 .wq .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
@@ -30,8 +30,8 @@
 .wq .facts b{display:block;font:700 clamp(28px,3.4vw,40px)/1 var(--display)}
 .wq .facts span{font-size:13px;color:var(--mut)}
 .wq #fb.on{color:var(--red)}
-.wq .hr{background:var(--field);margin:clamp(16px,3vw,40px) max(5vw,16px) clamp(16px,3vw,40px) 0;border-radius:20px;box-shadow:var(--sh)}
-@media(max-width:860px){.wq .hr{margin:0 16px 24px}}
+.wq .hr{background:var(--field);margin:clamp(16px,3vw,40px) 0;padding:clamp(20px,3vw,32px);border-radius:20px;box-shadow:var(--sh)}
+@media(max-width:860px){.wq .hr{margin:0 0 24px}}
 .wq .hr h2{font-size:22px;margin-bottom:6px}
 .wq .wsub{font-size:14px;margin:0 0 16px;opacity:.85}
 .wq .plan{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}

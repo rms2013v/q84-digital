@@ -120,9 +120,6 @@ NAV = [
             ('cmp-intacct', 'Business Central vs Sage Intacct', '@/compare/sage-intacct/'),
             ('cmp-odoo', 'Business Central vs Odoo', '@/compare/odoo/'),
         ]),
-        ('Questionnaires', [
-            ('q-wms', 'D365 SCM warehouse management', '@/questionnaires/d365-scm-warehouse-management/'),
-        ]),
     ]),
     ('about', 'About', '@/about/', None),
 ]
@@ -2014,6 +2011,20 @@ add('development/', 'development',
 {cta('Need something Business Central doesn’t do out of the box?', 'Describe the process. We’ll tell you whether it needs custom work, an app or just the right setup.')}''', [faq_schema(FAQ_DEV)])
 
 
+# QUESTIONNAIRES
+WMS_Q_TOOL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wms_questionnaire.html'), encoding='utf-8').read()
+WMS_Q_PDF = '@/downloads/q84-d365-scm-warehouse-questionnaire.pdf'
+WMS_Q_DL = (f'href="{WMS_Q_PDF}" download data-download="d365-scm-warehouse-questionnaire" '
+            'data-gate-title="Get the D365 SCM Warehouse Management Questionnaire" '
+            'data-gate-hint="Tell us who you are and the fillable PDF downloads right away. We may follow up once to see if you have questions. No newsletters." '
+            'data-gate-button="Download the questionnaire" data-gate-require="name,company"')
+WMS_Q_PROMO = f'''<section class="promo-section wq-dl"><div class="wrap"><div class="promo">
+  <a class="promo-cover" {WMS_Q_DL} tabindex="-1" aria-hidden="true"><img src="@/images/wms-questionnaire-cover.webp" alt="" width="640" height="828" loading="lazy"></a>
+  <div class="promo-copy"><span class="eyebrow">Free download</span><h2>Prefer to work offline? Download the fillable PDF</h2><p>The same 81 questions in 14 sections, with every answer's configuration note, the approval gates, the build plan and a readiness sign-off page. Tick answers and type notes right in the PDF, or print it for the workshop.</p>
+    <div class="hero-actions"><a class="btn btn-primary" {WMS_Q_DL}>Download the questionnaire (PDF)</a></div>
+    <p class="hint">Free fillable PDF, 34 pages. Enter your name, email and company to download.</p></div>
+</div></div></section>'''
+
 # BLOG
 # Each post: slug, title, date (YYYY-MM-DD), summary, tag, body (HTML), placeholder (True = shows a draft notice)
 POSTS = [
@@ -2163,6 +2174,17 @@ POSTS = [
 <p>It varies, but most NAV systems end up with far fewer custom pieces in Business Central than they had in NAV. Standard features and apps cover much of what was once custom code.</p>
 <h3>Who should write our extensions?</h3>
 <p>A partner with AL development experience. See how we approach <a href="@/development/">Business Central development</a>, or start with a free assessment of your NAV system.</p>'''),
+    dict(slug='d365-scm-warehouse-management-questionnaire',
+         title='D365 SCM Warehouse Management Questionnaire',
+         seo_title='D365 SCM Warehouse Management Questionnaire | Q84 Digital',
+         date='2026-12-14', tag='Warehouse management',
+         image='blog-wms-questionnaire.jpg', image_alt='Layered paper-cut illustration of a warehouse with racks, a forklift and loading docks, and a team planning the floor layout at a table with blueprints and a checklist',
+         summary='An interactive design questionnaire for a new warehouse in Dynamics 365 Supply Chain Management: 81 questions in 14 sections, with the configuration impact of each answer, blockers, approvals, a build plan and a decision record.',
+         promo=False, after=lambda: WMS_Q_PROMO + WMS_Q_TOOL,
+         cta=('Planning a warehouse in Dynamics 365?', 'Talk to a senior consultant about your warehouse design, from layout and locations to waves, mobile devices and integrations.'),
+         body='''<p>This questionnaire works as a quick refresher for seasoned D365 SCM professionals and a solid starting point for junior consultants.</p>
+<p>This questionnaire contains the business questions I work through before touching configuration. Each question lists the common answers, what each answer means in SCM, and the configuration impact. Answers flagged <strong>Blocker</strong> stop the build until resolved. Answers flagged <strong>Needs approval</strong> require a named owner to sign off.</p>
+<p>It has 81 questions in 14 topic sections, which feed a 9-step build plan. Work through it below, on its own or live in a design workshop. Prefer paper? Download the same questions as a fillable PDF.</p>'''),
 ]
 
 def fmt_date(d):
@@ -2191,7 +2213,7 @@ for p in POSTS:
               "author": {"@id": URL + "#organization"}, "publisher": {"@id": URL + "#organization"},
               "mainEntityOfPage": URL + f"blog/{p['slug']}/"}
     add(f"blog/{p['slug']}/", 'blog', p.get('seo_title') or f"{p['title']} | Q84 Digital", p['summary'],
-        f'''<article class="post"><div class="wrap post-wrap">
+        f'''<article class="post"><div class="wrap post-wrap{' post-wide' if p.get('after') else ''}">
   <nav class="crumb" aria-label="Breadcrumb"><a href="@/">Home</a> / <a href="@/blog/">Blog</a></nav>
   <span class="tag post-tag">{esc(p['tag'])}</span>
   <h1>{esc(p['title'])}</h1>
@@ -2199,10 +2221,10 @@ for p in POSTS:
   {f'<figure class="post-hero"><img src="@/images/{p["image"]}" alt="{esc(p["image_alt"])}" width="1600" height="904" fetchpriority="high"></figure>' if p.get('image') else ''}
   {notice}
   <div class="post-body">{p['body']}</div>
-  <p style="margin-top:32px"><a class="more" href="@/blog/">\u2190 All articles</a></p>
-</div></article>
-{checklist_promo()}
-{cta()}''', [schema])
+  {'' if p.get('after') else '<p style="margin-top:32px"><a class="more" href="@/blog/">← All articles</a></p>'}
+</div></article>{p['after']() if p.get('after') else ''}
+{checklist_promo() if p.get('promo', True) else ''}
+{cta(*p.get('cta', ()))}''', [schema])
 
 # CONTACT
 phone_card = f'<div class="card"><span class="tag">Phone</span><p class="mono" style="color:var(--ink)"><a href="tel:{PHONE_TEL}" style="color:inherit">{esc(CFG["phone"])}</a></p></div>' if CFG.get('phone') else ''
@@ -2547,30 +2569,6 @@ compare_page('compare/odoo/', 'cmp-odoo', 'Odoo',
 # SITUATION GUIDES (src/pages_situations.py)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages_situations.py')).read())
 
-# GUIDES HUB
-
-# QUESTIONNAIRES
-WMS_Q_PATH = 'questionnaires/d365-scm-warehouse-management/'
-WMS_Q_TOOL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wms_questionnaire.html'), encoding='utf-8').read()
-WMS_Q_PDF = '@/downloads/q84-d365-scm-warehouse-questionnaire.pdf'
-WMS_Q_DL = (f'href="{WMS_Q_PDF}" download data-download="d365-scm-warehouse-questionnaire" '
-            'data-gate-title="Get the D365 SCM Warehouse Management Questionnaire" '
-            'data-gate-hint="Tell us who you are and the fillable PDF downloads right away. We may follow up once to see if you have questions. No newsletters." '
-            'data-gate-button="Download the questionnaire" data-gate-require="name,company"')
-WMS_Q_PROMO = f'''<section class="promo-section wq-dl"><div class="wrap"><div class="promo">
-  <a class="promo-cover" {WMS_Q_DL} tabindex="-1" aria-hidden="true"><img src="@/images/wms-questionnaire-cover.webp" alt="" width="640" height="828" loading="lazy"></a>
-  <div class="promo-copy"><span class="eyebrow">Free download</span><h2>Prefer to work offline? Download the fillable PDF</h2><p>The same 81 questions in 14 sections, with every answer's configuration note, the approval gates, the build plan and a readiness sign-off page. Tick answers and type notes right in the PDF, or print it for the workshop.</p>
-    <div class="hero-actions"><a class="btn btn-primary" {WMS_Q_DL}>Download the questionnaire (PDF)</a></div>
-    <p class="hint">Free fillable PDF, 34 pages. Enter your name, email and company to download.</p></div>
-</div></div></section>'''
-WMS_Q_PHOTO = ('pc-q-wms', 'Layered paper-cut illustration of a warehouse with racks, a forklift and loading docks, and a team planning the floor layout at a table with blueprints and a checklist', '62% 30%', '74% 60%')
-add(WMS_Q_PATH, 'q-wms',
-    'D365 SCM Warehouse Management Questionnaire | Q84 Digital',
-    'Interactive design questionnaire for a new warehouse in Dynamics 365 Supply Chain Management: see the configuration impact of each answer, blockers, approvals, a build plan and a decision record.',
-    page_head('Questionnaires', 'D365 SCM warehouse management', 'D365 SCM Warehouse Management Questionnaire',
-              'A guided design workbook for a new warehouse in Dynamics 365 Supply Chain Management. Each answer shows its configuration consequence, raises blockers and approvals, moves the build plan forward and lands in a decision record you can paste into your design document.', button=False, photo=WMS_Q_PHOTO) + WMS_Q_PROMO + WMS_Q_TOOL + f'''
-{cta('Planning a warehouse in Dynamics 365?', 'Talk to a senior consultant about your warehouse design, from layout and locations to waves, mobile devices and integrations.')}''')
-
 
 # PRIVACY
 legal_line = f' Q84 Digital is operated by {esc(CFG["legal_name"])}.' if CFG.get('legal_name') else ''
@@ -2759,7 +2757,7 @@ def _tile_art(m):
     src, w, h = img
     return re.sub(r'<span class="resource-art">.*?</span>', f'<img class="resource-photo" src="{src}" alt="" width="{w}" height="{h}" loading="lazy">', card, count=1, flags=re.S)
 for p in PAGES:
-    if p['path'] in ('guides/', 'questionnaires/'):
+    if p['path'] == 'guides/':
         p['body'] = re.sub(r'<a class="card resource-card" href="([^"]+)">.*?</a>', _tile_art, p['body'], flags=re.S)
 
 # Service structured data for the pages that sell a service; ContactPage for /contact/
@@ -2828,7 +2826,7 @@ html404 = render(nf).replace(f'<link rel="canonical" href="{URL}404.html">\n', '
 open(os.path.join(ROOT, '404.html'), 'w').write(html404)
 
 # Old URLs renamed before launch: GitHub Pages has no server redirects, so leave a small page that forwards
-REDIRECTS = {'integrations/warehouse-mobile/': 'integrations/warehouse-insight/', 'industries/services/': 'industries/professional-services/', 'data-migration/': 'migration/', 'resources/': '', 'guides/': '', 'questionnaires/': 'questionnaires/d365-scm-warehouse-management/', 'resources/erp-readiness-checklist/': 'guides/erp-readiness-checklist/'}
+REDIRECTS = {'integrations/warehouse-mobile/': 'integrations/warehouse-insight/', 'industries/services/': 'industries/professional-services/', 'data-migration/': 'migration/', 'resources/': '', 'guides/': '', 'questionnaires/': 'blog/d365-scm-warehouse-management-questionnaire/', 'questionnaires/d365-scm-warehouse-management/': 'blog/d365-scm-warehouse-management-questionnaire/', 'resources/erp-readiness-checklist/': 'guides/erp-readiness-checklist/'}
 for old, new in REDIRECTS.items():
     os.makedirs(os.path.join(ROOT, old), exist_ok=True)
     open(os.path.join(ROOT, old, 'index.html'), 'w').write(f'''<!doctype html>
@@ -2880,7 +2878,7 @@ llms = (f'# Q84 Digital\n\n> Q84 Digital is a Microsoft partner that implements,
         + _llms_section('Migration', ('migration/',))
         + _llms_section('Integrations', ('integrations/',))
         + _llms_section('Industries', ('industries/',))
-        + _llms_section('Guides, comparisons and questionnaires', ('guides/', 'compare/', 'questionnaires/'))
+        + _llms_section('Guides and comparisons', ('guides/', 'compare/'))
         + _llms_section('Blog', ('blog/',))
         + _llms_section('Company', ('about/', 'contact/', 'business-central-partner-')))
 open(os.path.join(ROOT, 'llms.txt'), 'w').write(llms)

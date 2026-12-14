@@ -335,6 +335,8 @@ section[id],[id].band{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px
 .post{padding-block:clamp(40px,6vw,72px) 8px}
 .post-wrap{display:grid;gap:18px}
 .post-wrap>*{max-width:720px}
+.post-wide>*{max-width:none}
+.post-wide .post-hero img{aspect-ratio:21/9}
 .post-tag{font:600 .75rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .byline{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .byline strong{display:block;font-size:.95rem}

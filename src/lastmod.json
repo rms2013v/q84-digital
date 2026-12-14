@@ -8,12 +8,16 @@
   "hash": "616c1ee631cc2853"
  },
  "blog/": {
-  "date": "2026-12-13",
-  "hash": "a5acdd86465c8f3c"
+  "date": "2026-12-14",
+  "hash": "afdf6d64067a871f"
  },
  "blog/business-central-vs-netsuite/": {
   "date": "2026-12-12",
   "hash": "f3d721d30598c4d4"
+ },
+ "blog/d365-scm-warehouse-management-questionnaire/": {
+  "date": "2026-12-14",
+  "hash": "1118754dcc22d847"
  },
  "blog/nav-customizations-business-central/": {
   "date": "2026-12-12",
@@ -146,10 +150,6 @@
  "privacy/": {
   "date": "2026-11-17",
   "hash": "e635820dee42d021"
- },
- "questionnaires/d365-scm-warehouse-management/": {
-  "date": "2026-12-14",
-  "hash": "68eb91273bea06ef"
  },
  "rescue/": {
   "date": "2026-12-12",
