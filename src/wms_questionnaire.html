@@ -35,17 +35,17 @@
 .wq .hr h2{font-size:22px;margin-bottom:6px}
 .wq .wsub{font-size:14px;margin:0 0 16px;opacity:.85}
 .wq .plan{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
-.wq .plan a{text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 12px;background:var(--soft);border-radius:10px;counter-increment:s}
-.wq .plan a:hover{box-shadow:0 0 0 2px var(--blue);transform:translateY(-1px)}
-.wq .plan a::before{content:counter(s);font:700 15px/26px var(--display);width:26px;height:26px;text-align:center;border-radius:50%;background:var(--blue);color:#fff}
-.wq .plan a.ok::before{content:"✓"}
+.wq .plan .pi{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 12px;background:var(--soft);border-radius:10px;counter-increment:s}
+.wq .plan small a{color:inherit;text-decoration:none;border-radius:4px}.plan small a:hover,.plan small a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.wq .plan .pi::before{content:counter(s);font:700 15px/26px var(--display);width:26px;height:26px;text-align:center;border-radius:50%;background:var(--blue);color:#fff}
+.wq .plan .pi.ok::before{content:"✓"}
 .wq .plan b{font-weight:600}
 .wq .plan span{display:block;font-size:13.5px;opacity:.82;line-height:1.45}
 .wq .plan small{display:block;font-size:12.5px;font-weight:700;color:var(--mi);margin-top:4px}
 .wq .plan em{font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:3px 10px;border-radius:999px;background:var(--mint);color:#1e3a8a}
 .wq .plan em.b{background:var(--red);color:#fff}
 @media(max-width:860px){.wq .wq-top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.wq .plan a{grid-template-columns:26px minmax(0,1fr)}.wq .plan em{grid-column:2;justify-self:start}}
+@media(max-width:480px){.wq .plan .pi{grid-template-columns:26px minmax(0,1fr)}.wq .plan em{grid-column:2;justify-self:start}}
 
 .wq .gates{background:#12213d;color:#eef2fb}
 .wq .gates h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
@@ -356,14 +356,14 @@ const summary=()=>{
   document.getElementById('fl').innerHTML=fl.length?fl.map(x=>`<a href="#q-${x.id}">${pill(x.o.f)} <b>${esc(x.o.l)}</b><small>${esc(Q[x.id].sec[1])}: ${esc(Q[x.id].t)}</small></a>`).join(''):'<div class="empty">Nothing raised yet. Blockers and approval items appear here as you answer.</div>';
   const wm=sel('wms-0'),basic=wm.length===1&&wm[0]===0;
   document.getElementById('plan').innerHTML=P.map(p=>{
-    if(!p[2].length)return `<li><a href="#record"><div><b>${p[0]}</b><span>${p[1]}</span><small>Go to Decision record →</small></div><em>After build</em></a></li>`;
+    if(!p[2].length)return `<li class="pi"><div><b>${p[0]}</b><span>${p[1]}</span><small>Go to <a href="#record">Decision record →</a></small></div><em>After build</em></li>`;
     const ids=order.filter(id=>p[2].includes(Q[id].sec[0]));
     const d=ids.filter(id=>sel(id).length).length,bl=ids.some(id=>flagsOf(id).some(x=>x.o.f==='b'));
     let tag=bl?'<em class="b">Blocked</em>':d===ids.length?'<em>Ready</em>':`<em>${d}/${ids.length}</em>`;
     if(basic&&p[3])tag='<em>Reduced: basic warehouse</em>';
-    const tgt=ids.find(id=>!sel(id).length);const href=tgt?'#q-'+tgt:'#'+p[2][0];
-    const nm=p[2].map(k=>S.find(s=>s[0]===k)[1]).join(' · ');
-    return `<li><a href="${href}" class="${!bl&&d===ids.length?'ok':''}"><div><b>${p[0]}</b><span>${p[1]}</span><small>Go to ${nm} →</small></div>${tag}</a></li>`}).join('');
+    // One link per section: each goes to that section's first open question, or to the section when it is all answered
+    const go=p[2].map((k,i)=>{const t=ids.find(id=>Q[id].sec[0]===k&&!sel(id).length);return `<a href="${t?'#q-'+t:'#'+k}">${esc(S.find(s=>s[0]===k)[1])}${i===p[2].length-1?' →':''}</a>`}).join(' · ');
+    return `<li class="pi${!bl&&d===ids.length?' ok':''}"><div><b>${p[0]}</b><span>${p[1]}</span><small>Go to ${go}</small></div>${tag}</li>`}).join('');
   table();
 };
 const table=()=>{
