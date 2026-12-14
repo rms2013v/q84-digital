@@ -2178,7 +2178,7 @@ POSTS = [
          title='D365 SCM Warehouse Management Questionnaire',
          seo_title='D365 SCM Warehouse Management Questionnaire | Q84 Digital',
          date='2026-12-14', tag='Warehouse management',
-         image='blog-wms-questionnaire.jpg', image_alt='Layered paper-cut illustration of a warehouse with racks, a forklift and loading docks, and a team planning the floor layout at a table with blueprints and a checklist',
+         image='blog-wms-questionnaire-photo.jpg', image_alt='Layered paper-cut illustration of a warehouse with racks, a forklift and loading docks, and a team planning the floor layout at a table with blueprints and a checklist',
          summary='An interactive design questionnaire for a new warehouse in Dynamics 365 Supply Chain Management: 81 questions in 14 sections, with the configuration impact of each answer, blockers, approvals, a build plan and a decision record.',
          promo=False, after=lambda: WMS_Q_PROMO + WMS_Q_TOOL,
          cta=('Planning a warehouse in Dynamics 365?', 'Talk to a senior consultant about your warehouse design, from layout and locations to waves, mobile devices and integrations.'),
