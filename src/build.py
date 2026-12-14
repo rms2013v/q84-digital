@@ -2561,7 +2561,7 @@ WMS_Q_PROMO = f'''<section class="promo-section wq-dl"><div class="wrap"><div cl
   <a class="promo-cover" {WMS_Q_DL} tabindex="-1" aria-hidden="true"><img src="@/images/wms-questionnaire-cover.webp" alt="" width="640" height="828" loading="lazy"></a>
   <div class="promo-copy"><span class="eyebrow">Free download</span><h2>Prefer to work offline? Download the fillable PDF</h2><p>The same 81 questions in 14 sections, with every answer's configuration note, the approval gates, the build plan and a readiness sign-off page. Tick answers and type notes right in the PDF, or print it for the workshop.</p>
     <div class="hero-actions"><a class="btn btn-primary" {WMS_Q_DL}>Download the questionnaire (PDF)</a></div>
-    <p class="hint">Free fillable PDF, 35 pages. Enter your name, email and company to download.</p></div>
+    <p class="hint">Free fillable PDF, 34 pages. Enter your name, email and company to download.</p></div>
 </div></div></section>'''
 WMS_Q_PHOTO = ('pc-q-wms', 'Layered paper-cut illustration of a warehouse with racks, a forklift and loading docks, and a team planning the floor layout at a table with blueprints and a checklist', '62% 30%', '74% 60%')
 add(WMS_Q_PATH, 'q-wms',

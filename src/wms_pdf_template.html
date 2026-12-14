@@ -174,7 +174,7 @@ document.getElementById('secs').innerHTML=S.map((s,si)=>`<section class="sec"><d
   <p class="imp"><strong>Configuration impact.</strong> ${esc(r[2])}</p>
   <div class="notes"><span class="nl">Rationale, owner, evidence</span>${F('ta','notes_'+id)}</div></div>`}).join('')+`</section>`).join('');
 const secName=k=>{const i=S.findIndex(s=>s[0]===k);return (i+1)+'\u00a0'+S[i][1]};
-document.getElementById('plan').innerHTML=P.map((p,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(p[0])}</b><small>${esc(p[1])}</small></td><td>${p[2].length?p[2].map(secName).join('<br>'):'Readiness<br>sign-off page'}</td>
+document.getElementById('plan').innerHTML=P.map((p,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(p[0])}</b><small>${esc(p[1])}</small></td><td>${p[2].map(secName).join('<br>')}</td>
 <td><div class="st">${['Not started','In progress','Done'].map((t,j)=>`<span class="sti">${F('cb','plan_'+i+'_'+j)}${t}</span>`).join('')}</div></td><td>${F('tx','plan_'+i+'_owner')}</td></tr>`).join('');
 document.getElementById('sign').innerHTML=['Warehouse Operations','Finance','Tax','IT / Integration','Security','Product / Inventory','Quality'].map((a,i)=>`<tr><td><b>${a}</b></td><td>${F('tx','sign_'+i+'_name')}</td><td>${F('tx','sign_'+i+'_date')}</td><td>${F('tx','sign_'+i+'_exc')}</td></tr>`).join('');
 document.title='D365 SCM Warehouse Management Questionnaire';
