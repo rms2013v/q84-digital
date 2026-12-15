@@ -37,7 +37,7 @@ def home(s):
             f'<h2 class="visually-hidden">Our clients</h2><ul class="visually-hidden">{names}</ul>'
             f'<div class="rd-cc-top" aria-hidden="true"><div class="rd-cc-feat">{feat}</div><span class="rd-cc-tag">{CLIENT_LOGOS[0][4]}</span></div>'
             '<p class="rd-cc-line">Trusted by distributors, manufacturers and service businesses across the US and Canada.</p>'
-            '<div class="rd-cc-stats"><div><b>30+</b><span>projects delivered</span></div><div><b>100%</b><span>senior-led projects</span></div></div>'
+            '<div class="rd-cc-stats"><div><b>30+</b><span>projects delivered</span></div><div><b>10+ yrs</b><span>Dynamics experience per consultant</span></div></div>'
             f'<div class="rd-cc-grid" aria-hidden="true">{grid}</div><div class="rd-cc-dots" aria-hidden="true">{dots}</div></div>')
     a = f'''<section class="hero rd-hero2"><span class="rd-glow rd-glow-1" aria-hidden="true"></span><span class="rd-glow rd-glow-2" aria-hidden="true"></span><div class="wrap rd-hero2-grid">
   <div class="rd-hero2-copy rd-enter">
@@ -63,7 +63,7 @@ def home(s):
         <li>You’re on <a href="/migration/dynamics-gp/">Dynamics GP</a> or <a href="/migration/dynamics-nav/">NAV</a>, which Microsoft is phasing out.</li>
         <li>The warehouse can’t keep up with picking and shipping.</li>
         <li>Growth adds spreadsheets instead of clear margins.</li></ul></article>
-    <article class="rd-why-col"><span class="rd-why-n">02</span><h3>A senior team, on site when it matters</h3>
+    <article class="rd-why-col"><span class="rd-why-n">02</span><h3>An experienced team, on site when it matters</h3>
       <p>Every Q84 Digital consultant has more than 10 years of Microsoft Dynamics and ERP experience. The people who scope your project are the people who deliver it, with no hand-off to a junior team.</p>
       <p>With offices in <a href="/business-central-partner-vancouver/">Vancouver, BC</a> and <a href="/business-central-partner-tacoma/">Tacoma, WA</a>, we run discovery workshops, warehouse walkthroughs, training and go-live support at your site, and the rest of the project remotely to keep costs down.</p></article>
     <article class="rd-why-col"><span class="rd-why-n">03</span><h3>Deep industry expertise</h3>
@@ -93,7 +93,7 @@ def home(s):
     # E: numbers - split card: copy and three stats on the left, consultant photo on the right
     stats = [('30', '+', 'Projects delivered', 'Implementations, migrations and rescues.'),
              ('10', 'k+', 'Parcels shipped', 'Through systems designed and delivered by us.'),
-             ('100', '%', 'Senior-led', 'The people who scope your project deliver it.')]
+             ('1', '', 'Team, start to finish', 'The people who scope your project deliver it.')]
     tiles = ''.join(f'<div class="rd-n2-stat"><small>0{k}</small><strong><span data-count="{n}">{n}</span>{u}</strong><b>{t}</b><p>{x}</p></div>'
                     for k, (n, u, t, x) in enumerate(stats, 1))
     e = f'''<section class="rd-numbers2"><div class="wrap"><div class="rd-n2">
@@ -103,8 +103,8 @@ def home(s):
     <p class="lede">No junior hand-offs. The people you meet on day one stay accountable through go-live.</p>
     <div class="rd-n2-stats">{tiles}</div>
   </div>
-  <figure class="rd-n2-photo"><span class="rd-n2-circle" aria-hidden="true"></span><img src="/images/clients/headshot-2-cutout.webp" alt="Q84 Digital senior consultant" width="720" height="720" loading="lazy">
-    <figcaption><i aria-hidden="true"></i><span><small>Your project lead</small>Senior-led from first call to go-live</span></figcaption></figure>
+  <figure class="rd-n2-photo"><span class="rd-n2-circle" aria-hidden="true"></span><img src="/images/clients/headshot-2-cutout.webp" alt="Q84 Digital project lead" width="720" height="720" loading="lazy">
+    <figcaption><i aria-hidden="true"></i><span><small>Your project lead</small>With you from first call to go-live</span></figcaption></figure>
 </div></div></section>'''
 
     # F: a true partnership - your side + our side

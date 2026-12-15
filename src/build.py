@@ -538,7 +538,7 @@ impl_text = (f'Most implementations fall between {esc(impl_range)}, depending on
 
 add('', 'home',
     'Business Central Partner | Vancouver & Tacoma | Q84 Digital',
-    'Senior-led Microsoft Business Central partner for distributors and manufacturers: implementation, migration from QuickBooks, GP and NAV, and support.',
+    'Microsoft Business Central partner in Vancouver and Tacoma for distributors and manufacturers: implementation, migration from QuickBooks, GP and NAV, and support.',
     f'''<section class="hero"><div class="wrap">
   <div class="{HERO_CLASS}"><div class="hero-center">
     <a class="announce" href="{CHECKLIST_URL}"><span class="announce-tag">New</span><span>Free ERP Readiness Checklist for Business Central projects</span><span class="announce-link">Download \u2192</span></a>
@@ -1814,9 +1814,9 @@ FAQ_LOCAL = [
 ]
 add('business-central-partner-tacoma/', 'local',
     'Business Central Partner in Tacoma, WA | Q84 Digital',
-    'Microsoft Dynamics 365 Business Central partner in Tacoma, WA. Senior consultants for implementation, migration and support across the Puget Sound.',
+    'Microsoft Dynamics 365 Business Central partner in Tacoma, WA. Experienced consultants for implementation, migration and support across the Puget Sound.',
     page_head('Tacoma, WA', 'Business Central in Tacoma', 'Business Central partner in Tacoma, WA',
-              'Senior-led Microsoft Dynamics 365 Business Central implementation, migration and support for distributors, manufacturers and service businesses in Tacoma, Seattle and across the Puget Sound.', photo=('tacoma-rainier', 'Mount Rainier at sunrise above the Port of Tacoma, with container cranes along the waterfront', '0% 55%', '52% 60%', '138%')) + f'''
+              'Microsoft Dynamics 365 Business Central implementation, migration and support for distributors, manufacturers and service businesses in Tacoma, Seattle and across the Puget Sound.', photo=('tacoma-rainier', 'Mount Rainier at sunrise above the Port of Tacoma, with container cranes along the waterfront', '0% 55%', '52% 60%', '138%')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Local partner</span><h2>A Business Central partner based in Tacoma</h2>
     <p class="lede">Q84 Digital has an office at 1102 A St in downtown Tacoma. For South Sound and Puget Sound companies that means workshops in your building, a consultant who can walk your warehouse floor, and someone nearby when you go live.</p></div>
@@ -1893,9 +1893,9 @@ FAQ_VAN = [
 ]
 add('business-central-partner-vancouver/', 'local-van',
     'Business Central Partner in Vancouver, BC | Q84 Digital',
-    'Microsoft Dynamics 365 Business Central partner in Vancouver, BC. Senior consultants for implementation, migration and support across the Lower Mainland.',
+    'Microsoft Dynamics 365 Business Central partner in Vancouver, BC. Experienced consultants for implementation, migration and support across the Lower Mainland.',
     page_head('Vancouver, BC', 'Business Central in Vancouver', 'Business Central partner in Vancouver, BC',
-              'Senior-led Microsoft Dynamics 365 Business Central implementation, migration and support for distributors, manufacturers and service businesses in Vancouver and across the Lower Mainland.',
+              'Microsoft Dynamics 365 Business Central implementation, migration and support for distributors, manufacturers and service businesses in Vancouver and across the Lower Mainland.',
               photo=('vancouver-skyline', 'Downtown Vancouver skyline at dusk with the snow-covered North Shore mountains behind', '50% 88%', '62% 100%')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Local partner</span><h2>A Business Central partner in downtown Vancouver</h2>

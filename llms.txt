@@ -59,6 +59,6 @@ Contact: hello@q84digital.com, (888) 340-1231
 ## Company
 
 - [About Q84 Digital](https://q84digital.com/about/): Q84 Digital is a Microsoft Dynamics 365 Business Central partner in Vancouver, BC and Tacoma, WA, built by consultants with 10+ years of ERP and supply chain experience.
-- [Business Central Partner in Tacoma, WA](https://q84digital.com/business-central-partner-tacoma/): Microsoft Dynamics 365 Business Central partner in Tacoma, WA. Senior consultants for implementation, migration and support across the Puget Sound.
-- [Business Central Partner in Vancouver, BC](https://q84digital.com/business-central-partner-vancouver/): Microsoft Dynamics 365 Business Central partner in Vancouver, BC. Senior consultants for implementation, migration and support across the Lower Mainland.
+- [Business Central Partner in Tacoma, WA](https://q84digital.com/business-central-partner-tacoma/): Microsoft Dynamics 365 Business Central partner in Tacoma, WA. Experienced consultants for implementation, migration and support across the Puget Sound.
+- [Business Central Partner in Vancouver, BC](https://q84digital.com/business-central-partner-vancouver/): Microsoft Dynamics 365 Business Central partner in Vancouver, BC. Experienced consultants for implementation, migration and support across the Lower Mainland.
 - [Free ERP Readiness Assessment](https://q84digital.com/contact/): Book a free 30-minute ERP readiness assessment. Find out whether Business Central fits your business, what it would involve and what it would cost.
