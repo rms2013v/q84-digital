@@ -1735,41 +1735,57 @@ ABOUT_SCHEMA = {
     "@context": "https://schema.org", "@type": "AboutPage", "url": URL + "about/",
     "name": "About Q84 Digital", "mainEntity": {"@id": URL + "#organization"},
 }
-ABOUT_FACTS = ('<div class="profile-card">'
+ABOUT_PROOF = ('<div class="profile-card">'
+    '<div class="stat"><strong>30+</strong><span>Projects delivered</span></div>'
     '<div class="stat"><strong>10+ years</strong><span>Microsoft Dynamics and ERP experience, for every consultant</span></div>'
-    '<div class="stat"><strong>Senior only</strong><span>No junior delivery team learning on your project</span></div>'
-    '<div class="stat"><strong>2 offices</strong><span>Vancouver, BC and Tacoma, WA</span></div>'
-    '<div class="stat"><strong>US &amp; Canada</strong><span>On site locally, remote everywhere else</span></div></div>')
+    '<div class="stat"><strong>Microsoft partner</strong><span>Full access to Microsoft partner benefits and licensing</span></div>'
+    '<div class="stat"><strong>Same people</strong><span>From the first workshop to support after go-live</span></div></div>')
+ABOUT_TEAM = CFG.get('team') or []
+
+def _about_team():
+    # Filled from site.json "team": [{"name", "role", "bio", "photo" (optional, file in images/)}]. Hidden until real entries exist.
+    if not ABOUT_TEAM: return ''
+    cards = ''.join(
+        '<div class="card">' + (f'<img src="@/images/{esc(m["photo"])}" alt="{esc(m["name"])}" width="400" height="400" loading="lazy" style="border-radius:16px;aspect-ratio:1;object-fit:cover;width:100%;margin-bottom:16px">' if m.get('photo') else '')
+        + f'<h3>{esc(m["name"])}</h3><p class="sub" style="margin:0 0 8px">{esc(m.get("role", ""))}</p><p>{esc(m.get("bio", ""))}</p></div>' for m in ABOUT_TEAM)
+    return ('<section class="band"><div class="wrap">\n'
+            '  <div class="section-head"><span class="eyebrow">The people</span><h2>Who you’ll work with</h2><p class="lede">The people you meet in the first conversation are the people who build and support your system.</p></div>\n'
+            f'  <div class="grid g3">{cards}</div>\n</div></section>\n')
+
+def _band(on):
+    # Bands alternate; the optional team section shifts every later section by one.
+    return ' class="band"' if on != bool(ABOUT_TEAM) else ''
+
 add('about/', 'about',
     'About Q84 Digital | Business Central in Vancouver & Tacoma',
-    'Senior Business Central consultants in Vancouver, BC and Tacoma, WA, each with 10+ years of Microsoft Dynamics, ERP and supply chain experience.',
+    'Q84 Digital is a Microsoft Dynamics 365 Business Central partner in Vancouver, BC and Tacoma, WA, built by consultants with 10+ years of ERP and supply chain experience.',
     page_head('About', 'About', 'About Q84 Digital',
-              'A team of senior Microsoft Dynamics consultants with offices in Vancouver, BC and Tacoma, WA. The people who scope your project are the people who deliver it.') + f'''
+              'A Business Central partner in Vancouver and Tacoma, built by people who have spent years on finance, supply chain and warehouse projects.') + f'''
 <section><div class="wrap split">
-  <div class="stack"><span class="eyebrow">Who we are</span><h2>A senior team on every project</h2>
-    <p class="lede">Q84 Digital is a team of senior Microsoft Dynamics consultants. Every consultant has more than 10 years of hands-on ERP experience in finance, supply chain and operations, across the Dynamics 365 family, from Business Central to Supply Chain Management, Customer Engagement and Field Service.</p>
-    <p>That range matters when you choose an ERP. Because our team has worked hands-on with both Business Central and the larger Dynamics 365 products, we can tell you honestly when Business Central is enough and when it isn’t.</p>
-    <p>We keep the team senior on purpose. The consultants who run your discovery workshops are the ones who configure the system, train your people and stand next to you at go-live.</p>
+  <div class="stack"><span class="eyebrow">Our story</span><h2>Why Q84 Digital exists</h2>
+    <p class="lede">Many small and midsize companies end up with an ERP partner that is either too big to give them real attention or too small to know supply chain well. Q84 Digital was set up to fill that gap.</p>
+    <p>We are a small team of Microsoft Dynamics consultants. Every consultant has more than 10 years of hands-on ERP experience in finance, supply chain and operations, across the Dynamics 365 family. The people who run your discovery workshops are the ones who configure the system, train your team and stand next to you at go-live.</p>
+    <p>We keep the client list deliberately small so every project gets that attention. When a project needs more hands, we bring in trusted specialists for specific pieces such as EDI or custom development, and we stay accountable for the result.</p>
   </div>
-  {ABOUT_FACTS}
+  {ABOUT_PROOF}
 </div></section>
-<section class="band"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Experience</span><h2>What our consultants bring</h2><p class="lede">Each project is staffed with consultants whose experience matches your business, not whoever happens to be free.</p></div>
+{_about_team()}<section{_band(True)}><div class="wrap">
+  <div class="section-head"><span class="eyebrow">What we know well</span><h2>Experience that matches your business</h2><p class="lede">Each project is staffed with consultants whose experience fits your business, not whoever happens to be free.</p></div>
   <div class="grid g3">
-    <div class="card">{icon('ledger')}<h3>Business Central</h3><p>Implementation, migration, integration and support for small and midsize companies.</p></div>
-    <div class="card">{icon('warehouse')}<h3>Supply chain &amp; warehousing</h3><p>Inventory, purchasing, warehouse and transportation processes, from the shop floor up.</p></div>
-    <div class="card">{icon('link')}<h3>The wider Dynamics 365 family</h3><p>Supply Chain Management, Customer Engagement and Field Service, and how they connect to Business Central.</p></div>
+    <div class="card">{icon('ledger')}<h3>Business Central</h3><p>Implementation, migration, integration and support for small and midsize companies.</p><p><a class="more" href="@/business-central/">About Business Central →</a></p></div>
+    <div class="card">{icon('warehouse')}<h3>Supply chain &amp; warehousing</h3><p>Inventory, purchasing, warehouse and transportation processes, from the shop floor up.</p><p><a class="more" href="@/industries/distribution/">Business Central for distributors →</a></p></div>
+    <div class="card">{icon('link')}<h3>The wider Dynamics 365 family</h3><p>We have also worked with Supply Chain Management, Customer Engagement and Field Service, so we can tell you honestly when Business Central is enough and when it isn’t.</p><p><a class="more" href="@/implementation/">How we implement →</a></p></div>
   </div>
 </div></section>
-<section><div class="wrap split">
-  <div class="stack"><span class="eyebrow">How we work</span><h2>What you can expect from us</h2></div>
-  {checks(['<strong>Senior from start to finish.</strong> No hand-off from sales to a junior delivery team.', '<strong>Honest fit advice.</strong> If Business Central isn’t right for you, we’ll say so, even if it means no project.', '<strong>Configure first.</strong> Standard features and proven apps before custom code, so your system stays easy to update.', '<strong>Clear scope and cost.</strong> A written, fixed scope after discovery, so you know what you’re paying for.', '<strong>Here after go-live.</strong> The same consultants who built your system support you once you’re live.'])}
+<section{_band(False)}><div class="wrap split">
+  <div class="stack"><span class="eyebrow">How we work</span><h2>Five commitments you can hold us to</h2><p class="lede">They are part of every proposal we write.</p></div>
+  {checks(['<strong>You work with the same people throughout.</strong> No hand-off from sales to a separate delivery team.', '<strong>We tell you if it’s the wrong fit.</strong> If Business Central isn’t right for you, we’ll say so, even if it means no project.', '<strong>We configure before we customize.</strong> Standard features and proven apps first, so your system stays easy to update.', '<strong>You get a fixed, written scope.</strong> After discovery you know exactly what you’re paying for.', '<strong>We stay after go-live.</strong> The people who built your system support it once you’re live.'])}
 </div></section>
-<section class="band"><div class="wrap split">
-  <div class="stack"><span class="eyebrow">Two offices</span><h2>Vancouver and Tacoma, working across the US and Canada</h2><p class="lede">We have offices in Vancouver, British Columbia and Tacoma, Washington. We work on site with companies across the Vancouver and Seattle–Tacoma areas, and remotely with clients anywhere in the US and Canada.</p><p><a class="more" href="@/business-central-partner-vancouver/">Business Central partner in Vancouver →</a></p><p><a class="more" href="@/business-central-partner-tacoma/">Business Central partner in Tacoma →</a></p></div>
-  {checks(['<strong>Who we work with today:</strong> distributors, a marketing agency, a hair transplant clinic and a construction and restoration company.', '<strong>Microsoft partner:</strong> ' + esc(CFG.get('partner_statement') or 'We help you choose and manage the right Microsoft licenses.')])}
+<section{_band(True)}><div class="wrap split">
+  <div class="stack"><span class="eyebrow">Two offices</span><h2>Vancouver and Tacoma, working across the US and Canada</h2><p class="lede">We have offices in Vancouver, British Columbia and Tacoma, Washington. We work on site across the Vancouver and Seattle–Tacoma areas, and remotely with clients anywhere in the US and Canada.</p><p><a class="more" href="@/business-central-partner-vancouver/">Business Central partner in Vancouver →</a></p><p><a class="more" href="@/business-central-partner-tacoma/">Business Central partner in Tacoma →</a></p></div>
+  {checks(['<strong>Who we work with:</strong> distributors and manufacturers, plus service businesses such as construction and restoration companies, clinics and agencies.', '<strong>Microsoft partner:</strong> ' + esc(CFG.get('partner_statement') or 'We help you choose and manage the right Microsoft licenses.')])}
 </div></section>
-{cta('Talk to a senior consultant')}''', [ABOUT_SCHEMA])
+{cta('Meet the people who would run your project')}''', [ABOUT_SCHEMA])
 
 # TACOMA / PUGET SOUND
 TAC = {'street': '1102 A St Ste 300', 'city': 'Tacoma', 'region': 'WA', 'postal': '98402', 'country': 'US',

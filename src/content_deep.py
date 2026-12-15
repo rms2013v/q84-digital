@@ -110,11 +110,6 @@ DEEP['business-central-partner-tacoma/'] = ('Why work with a local Business Cent
 <p>The region’s economy leans heavily on trade, logistics and manufacturing. Importers bringing goods through the Port of Tacoma and the Port of Seattle need landed costs on every container. Warehouses in the Kent Valley and Fife need accurate bins and fast picking. Manufacturers across Pierce and King counties need production planning and real product costs. Professional services firms in Seattle and Bellevue need project accounting and time tracking. Business Central handles all of these, and we tailor the setup to which one you are.</p>
 ''')
 
-DEEP['about/'] = ('Why Q84 Digital exists', '''
-<p>Many small and midsize companies end up with an ERP partner that is either too big to give them senior attention or too small to know supply chain well. Q84 Digital was set up to fill that gap: a senior consultant with deep Dynamics 365 and supply chain experience who stays with each client from the first conversation to everyday support.</p>
-<p>We keep the client list deliberately small so every project gets that attention. If a project needs more hands, we bring in trusted specialists for specific pieces such as EDI or custom development, and we stay accountable for the result.</p>
-''')
-
 DEEP['integrations/'] = ('Planning an integration that keeps working', '''
 <p>Most integration problems aren’t technical. They come from unclear ownership of data and no plan for what happens when something fails. Before building any connection we agree a few basics with you:</p>
 <ul>
