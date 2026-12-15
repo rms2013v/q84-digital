@@ -80,8 +80,8 @@
   "hash": "a513cac1bf1e092e"
  },
  "implementation/": {
-  "date": "2026-12-12",
-  "hash": "50d8ee443933b687"
+  "date": "2026-12-15",
+  "hash": "332a16ffb941d7ac"
  },
  "industries/distribution/": {
   "date": "2026-12-15",
@@ -93,7 +93,7 @@
  },
  "industries/manufacturing/": {
   "date": "2026-12-15",
-  "hash": "0d33b71dba1c5c9f"
+  "hash": "a59aadba0664e7c7"
  },
  "industries/professional-services/": {
   "date": "2026-12-12",
@@ -104,8 +104,8 @@
   "hash": "9e919520d960f11e"
  },
  "integrations/edi/": {
-  "date": "2026-12-12",
-  "hash": "9cf22eaae4349b61"
+  "date": "2026-12-15",
+  "hash": "9baf4943ccd0933c"
  },
  "integrations/power-bi/": {
   "date": "2026-12-12",

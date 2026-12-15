@@ -785,3 +785,8 @@ section[id],[id].band,.sched{scroll-margin-top:calc(env(safe-area-inset-top,0px)
 @media (min-width:1181px){body>header .dd-wide>.dd-menu,body>header .dd-wide.dd-end>.dd-menu{width:max-content;max-width:calc(100vw - 32px);grid-template-columns:repeat(3,minmax(0,max-content))}}
 /* Questionnaire download promo sits between the header and the tool */
 .wq-dl{padding-block:clamp(28px,4vw,48px) 0}
+.onsite-fig{margin:0;width:100%;max-width:280px;justify-self:center}
+.onsite-frame{position:relative;border-radius:20px;padding:6px;background:linear-gradient(135deg,var(--accent),#14233F);box-shadow:14px 14px 0 var(--accent-soft)}
+.onsite-frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:15px}
+.onsite-tag{position:absolute;left:18px;bottom:18px;background:#14233F;color:#fff;font-size:.75rem;font-weight:600;letter-spacing:.04em;padding:6px 10px;border-radius:999px}
+.onsite-fig figcaption{margin-top:22px;font-size:.88rem;color:var(--muted)}

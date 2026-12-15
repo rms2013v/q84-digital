@@ -201,7 +201,7 @@ def cta(title='Find out if Business Central fits your business', text='Pick a ti
     {right}
   </div></div></section>'''
 
-PHOTO_H = {'real-distribution': 1333, 'real-manufacturing': 1333, 'real-warehouse-scan': 1333, 'real-ecommerce': 1333, 'real-legacy-screen': 1333, 'real-vancouver': 1000, 'real-tacoma': 855, 'real-nav-hero': 1333, 'real-gp-hero': 1333, 'real-navcost-hero': 1334, 'real-bc-hero': 1334, 'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'pc-q-wms': 1125, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119, 'business-central-papercut': 1119, 'pc-cmp-intacct': 1125, 'pc-cmp-netsuite': 1125, 'pc-cmp-odoo': 1125, 'pc-data-migration': 1125, 'pc-development': 1125, 'pc-distribution': 1125, 'pc-ecommerce': 1125, 'pc-edi': 1125, 'pc-guide-cost': 1125, 'pc-guide-timeline': 1125, 'pc-guides': 1125, 'pc-implementation': 1125, 'pc-integrations': 1125, 'pc-licensing': 1125, 'pc-manufacturing': 1125, 'pc-mig-gp': 1125, 'pc-mig-quickbooks': 1125, 'pc-mig-sage': 1125, 'pc-power-bi': 1125, 'pc-rescue': 1125, 'pc-services': 1125, 'pc-shopify': 1125, 'pc-spreadsheets': 1125, 'pc-support': 1125, 'pc-tacoma': 1125, 'pc-vancouver': 1125, 'pc-warehouse-insight': 1125}  # height of the 2000px version
+PHOTO_H = {'real-site-walk': 1333, 'real-label-printer': 1333, 'real-distribution': 1333, 'real-manufacturing': 1333, 'real-warehouse-scan': 1333, 'real-ecommerce': 1333, 'real-legacy-screen': 1333, 'real-vancouver': 1000, 'real-tacoma': 855, 'real-nav-hero': 1333, 'real-gp-hero': 1333, 'real-navcost-hero': 1334, 'real-bc-hero': 1334, 'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'pc-q-wms': 1125, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119, 'business-central-papercut': 1119, 'pc-cmp-intacct': 1125, 'pc-cmp-netsuite': 1125, 'pc-cmp-odoo': 1125, 'pc-data-migration': 1125, 'pc-development': 1125, 'pc-distribution': 1125, 'pc-ecommerce': 1125, 'pc-edi': 1125, 'pc-guide-cost': 1125, 'pc-guide-timeline': 1125, 'pc-guides': 1125, 'pc-implementation': 1125, 'pc-integrations': 1125, 'pc-licensing': 1125, 'pc-manufacturing': 1125, 'pc-mig-gp': 1125, 'pc-mig-quickbooks': 1125, 'pc-mig-sage': 1125, 'pc-power-bi': 1125, 'pc-rescue': 1125, 'pc-services': 1125, 'pc-shopify': 1125, 'pc-spreadsheets': 1125, 'pc-support': 1125, 'pc-tacoma': 1125, 'pc-vancouver': 1125, 'pc-warehouse-insight': 1125}  # height of the 2000px version
 
 # Header cards: a real photo, a photo with a real Business Central screen floating over it, or a framed screenshot
 SHOT_SIZE = {'dashboard.png': (1600, 428), 'inventory.png': (1600, 539), 'sales-order.png': (1600, 1010),
@@ -701,7 +701,7 @@ add('implementation/', 'implementation',
     'Business Central Implementation Partner | Q84 Digital',
     'A senior-led Business Central implementation partner: discovery, design, build, data migration, testing and go-live, delivered by the consultant who scopes it.',
     page_head('Implementation', 'Services / Implementation', 'Business Central implementation partner',
-              'A structured rollout that gets your team working in Business Central with clean data, tested processes and support after go-live.', photo=('pc-implementation', 'Layered paper-cut illustration: a paper construction crane assembling a modern office building block by block, with a team reading blueprints in the foreground', '62% 30%', '74% 60%')) + f'''
+              'A structured rollout that gets your team working in Business Central with clean data, tested processes and support after go-live.', photo=('real-site-walk', 'Project team walking the floor of a client distribution warehouse past packing benches and tall racks of stock', '62% 50%', '28% 60%')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Common problems</span><h2>Why ERP projects go sideways</h2><p class="lede">Most failed implementations fail for the same few reasons. Our method is built to prevent each one.</p></div>
   {checks(['<strong>Vague scope.</strong> Nobody agrees on what “done” means, so the budget keeps moving.', '<strong>Dirty data.</strong> Old records are loaded as-is and cause problems from day one.', '<strong>Too much customization.</strong> Custom code replaces standard features and makes upgrades harder.', '<strong>Rushed testing.</strong> Real processes aren’t tested end to end before go-live.', '<strong>Untrained users.</strong> People go back to spreadsheets because nobody showed them how.'])}
@@ -1333,7 +1333,7 @@ add('integrations/edi/', 'int-edi',
     'Business Central EDI Integration | Q84 Digital',
     'Set up EDI with Microsoft Dynamics 365 Business Central: purchase orders, ship notices, invoices and inventory updates with retailers and trading partners.',
     page_head('Integrations', '<a href="@/integrations/">Integrations</a> / EDI', 'Business Central EDI integration',
-              'Retailers and large customers expect EDI. We connect Business Central to an EDI provider so orders come in, ship notices go out and invoices are accepted the first time.', photo=('pc-edi', 'Layered paper-cut illustration: two warehouses on opposite hills exchanging paper envelopes and documents flying along light blue ribbons, with trucks on the road between them', '62% 30%', '74% 60%')) + f'''
+              'Retailers and large customers expect EDI. We connect Business Central to an EDI provider so orders come in, ship notices go out and invoices are accepted the first time.', photo=('real-label-printer', 'Thermal label printer loaded with a roll of blank shipping labels, used for carton and pallet labels in EDI shipments', '62% 50%', '60% 50%')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">Common documents</span><h2>EDI documents most distributors exchange</h2></div>
   <div class="table-wrap"><table>
@@ -1627,6 +1627,10 @@ add('industries/manufacturing/', 'manufacturing',
     <li><h3>Finish</h3><p>Finished goods move into stock, ready to ship.</p></li>
     <li><h3>Cost</h3><p>Cost adjustment calculates actual costs and variances against standard.</p></li>
   </ol>
+</div></section>
+<section><div class="wrap split">
+  <div class="stack"><span class="eyebrow">On site</span><h2>We walk your plant first</h2><p class="lede">Before we set up production orders, routings or costing, we follow the work on your floor, in whatever your plant requires. It’s the fastest way to see where materials, time and cost really go.</p></div>
+  <figure class="onsite-fig"><div class="onsite-frame"><img src="@/images/real-onsite-food-plant.webp" alt="Q84 Digital consultant in a hairnet, disposable lab coat and boot covers before a food plant floor walk" width="630" height="788" loading="lazy"><span class="onsite-tag">Q84 Digital · On site</span></div><figcaption>Suited up for a food manufacturer’s floor walk.</figcaption></figure>
 </div></section>
 <section class="band"><div class="wrap split">
   <div class="stack"><span class="eyebrow">Is it the right fit?</span><h2>Where Business Central manufacturing works best</h2><p class="lede">Business Central suits most small and midsize discrete manufacturers. A few situations need an add-on or a different product, and it’s better to know that before you start.</p></div>
