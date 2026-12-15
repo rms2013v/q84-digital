@@ -43,7 +43,7 @@ def home(s):
   <div class="rd-hero2-copy rd-enter">
     <span class="eyebrow">Microsoft Dynamics 365 Business Central partner · Vancouver &amp; Tacoma</span>
     <h1 class="rd-slogan"><span>Connected,</span><span>Reliable ERP</span><span class="h1-accent">For Your Business</span></h1>
-    <p class="lede">Replace disconnected accounting, inventory and warehouse systems with one connected ERP platform, implemented and supported by senior consultants.</p>
+    <p class="lede">Replace disconnected accounting, inventory and warehouse systems with one connected ERP platform.</p>
     <div class="hero-actions"><a class="btn btn-primary" href="/contact/#schedule">Book a free ERP assessment</a><a class="btn btn-ghost" href="#steps">See how we work</a></div>
   </div>
   {card}
