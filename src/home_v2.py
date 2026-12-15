@@ -59,7 +59,8 @@ def home(s):
         <li>Inventory counts drift from what’s on the shelf.</li>
         <li>Shipments, invoices and the ledger are reconciled by hand.</li>
         <li>Orders are retyped between email, spreadsheets and systems.</li>
-        <li>You’ve outgrown QuickBooks, Sage, <a href="/migration/dynamics-gp/">Dynamics GP</a> or <a href="/migration/dynamics-nav/">Dynamics NAV</a>.</li>
+        <li>You’ve outgrown QuickBooks or Sage.</li>
+        <li>You’re on <a href="/migration/dynamics-gp/">Dynamics GP</a> or <a href="/migration/dynamics-nav/">NAV</a>, which Microsoft is phasing out.</li>
         <li>The warehouse can’t keep up with picking and shipping.</li>
         <li>Growth adds spreadsheets instead of clear margins.</li></ul></article>
     <article class="rd-why-col"><span class="rd-why-n">02</span><h3>A senior team, on site when it matters</h3>
