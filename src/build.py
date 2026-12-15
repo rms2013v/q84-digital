@@ -201,7 +201,7 @@ def cta(title='Find out if Business Central fits your business', text='Pick a ti
     {right}
   </div></div></section>'''
 
-PHOTO_H = {'real-vancouver': 1000, 'real-tacoma': 855, 'real-nav-hero': 1333, 'real-gp-hero': 1333, 'real-navcost-hero': 1334, 'real-bc-hero': 1334, 'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'pc-q-wms': 1125, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119, 'business-central-papercut': 1119, 'pc-cmp-intacct': 1125, 'pc-cmp-netsuite': 1125, 'pc-cmp-odoo': 1125, 'pc-data-migration': 1125, 'pc-development': 1125, 'pc-distribution': 1125, 'pc-ecommerce': 1125, 'pc-edi': 1125, 'pc-guide-cost': 1125, 'pc-guide-timeline': 1125, 'pc-guides': 1125, 'pc-implementation': 1125, 'pc-integrations': 1125, 'pc-licensing': 1125, 'pc-manufacturing': 1125, 'pc-mig-gp': 1125, 'pc-mig-quickbooks': 1125, 'pc-mig-sage': 1125, 'pc-power-bi': 1125, 'pc-rescue': 1125, 'pc-services': 1125, 'pc-shopify': 1125, 'pc-spreadsheets': 1125, 'pc-support': 1125, 'pc-tacoma': 1125, 'pc-vancouver': 1125, 'pc-warehouse-insight': 1125}  # height of the 2000px version
+PHOTO_H = {'real-distribution': 1333, 'real-manufacturing': 1333, 'real-warehouse-scan': 1333, 'real-ecommerce': 1333, 'real-legacy-screen': 1333, 'real-vancouver': 1000, 'real-tacoma': 855, 'real-nav-hero': 1333, 'real-gp-hero': 1333, 'real-navcost-hero': 1334, 'real-bc-hero': 1334, 'vancouver-skyline': 1333, 'tacoma-rainier': 855, 'guide-gp-papercut': 1119, 'pc-q-wms': 1125, 'guide-nav-cost-papercut': 1119, 'nav-migration-papercut': 1119, 'business-central-papercut': 1119, 'pc-cmp-intacct': 1125, 'pc-cmp-netsuite': 1125, 'pc-cmp-odoo': 1125, 'pc-data-migration': 1125, 'pc-development': 1125, 'pc-distribution': 1125, 'pc-ecommerce': 1125, 'pc-edi': 1125, 'pc-guide-cost': 1125, 'pc-guide-timeline': 1125, 'pc-guides': 1125, 'pc-implementation': 1125, 'pc-integrations': 1125, 'pc-licensing': 1125, 'pc-manufacturing': 1125, 'pc-mig-gp': 1125, 'pc-mig-quickbooks': 1125, 'pc-mig-sage': 1125, 'pc-power-bi': 1125, 'pc-rescue': 1125, 'pc-services': 1125, 'pc-shopify': 1125, 'pc-spreadsheets': 1125, 'pc-support': 1125, 'pc-tacoma': 1125, 'pc-vancouver': 1125, 'pc-warehouse-insight': 1125}  # height of the 2000px version
 
 # Header cards: a real photo, a photo with a real Business Central screen floating over it, or a framed screenshot
 SHOT_SIZE = {'dashboard.png': (1600, 428), 'inventory.png': (1600, 539), 'sales-order.png': (1600, 1010),
@@ -853,7 +853,7 @@ add('migration/', 'migration',
     'Business Central Data Migration Services | Q84 Digital',
     'Move to Business Central with clean, reconciled data. Migration from QuickBooks, Dynamics GP, Dynamics NAV, Sage, other ERPs and spreadsheets.',
     page_head('Migration', 'Migration', 'Business Central data migration',
-              'Move customers, vendors, items, open documents and balances into Business Central, then reconcile everything so your numbers match on day one.', photo=('pc-data-migration', 'Layered paper-cut illustration: paper boxes and folders riding a light blue ribbon conveyor from old filing cabinets on a hill up to a glowing paper cloud above a modern office', '62% 30%', '74% 60%')) + f'''
+              'Move customers, vendors, items, open documents and balances into Business Central, then reconcile everything so your numbers match on day one.', photo=('real-legacy-screen', 'Green-screen IBM terminal at a client site showing a legacy label setup menu, the kind of older system a Business Central migration replaces', '62% 50%', '60% 50%')) + f'''
 <section><div class="wrap">
   <div class="section-head"><span class="eyebrow">Where you're coming from</span><h2>Systems we migrate from</h2>
   <p class="lede">Every source system has its own quirks. QuickBooks stores items and customers differently from Business Central, Dynamics GP has its own migration tools, and <a href="@/migration/dynamics-nav/">Dynamics NAV</a> often carries years of custom code. We plan the move around the system you actually have.</p></div>
@@ -1406,7 +1406,7 @@ add('integrations/warehouse-insight/', 'int-wi',
     'Warehouse Insight WMS for Business Central | Q84 Digital',
     'Warehouse Insight mobile WMS and Order Ship Express parcel shipping for Business Central: scan, pick, pack and print carrier labels, set up by Q84 Digital.',
     page_head('Integrations', '<a href="@/integrations/">Integrations</a> / Warehouse Insight', 'Warehouse Insight mobile WMS for Business Central',
-              'A scanner-first warehouse app for Business Central. Your team receives, puts away, picks, ships and counts on handheld devices, and every scan updates Business Central straight away.', photo=('pc-warehouse-insight', 'Layered paper-cut illustration: a warehouse worker scanning boxes on tall shelves with a handheld scanner, light beams from the scanner, a forklift and neat racks', '62% 30%', '74% 60%')) + f'''
+              'A scanner-first warehouse app for Business Central. Your team receives, puts away, picks, ships and counts on handheld devices, and every scan updates Business Central straight away.', photo=('real-warehouse-scan', 'Steel distribution warehouse at a client site with overhead cranes and a banner that reads If you move it, scan it', '62% 50%', '60% 50%')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">What it is</span><h2>Business Central in your warehouse team’s hands</h2>
     <p class="lede">Warehouse Insight is an advanced warehouse management app for Microsoft Dynamics 365 Business Central. It runs on rugged handhelds and puts every everyday warehouse task on one simple home screen, with large buttons designed for scanning on the move.</p>
@@ -1464,7 +1464,7 @@ add('industries/ecommerce/', 'ecommerce',
     'Business Central for E-commerce Brands | Q84 Digital',
     'Business Central for e-commerce brands: Shopify and marketplace orders, multi-location stock, fulfillment, returns and payout reconciliation.',
     page_head('E-commerce', 'Industries / E-commerce', 'Business Central for e-commerce brands',
-              'Orders from every channel in one system, stock you can trust across warehouses and 3PLs, and payouts that reconcile without a spreadsheet.', photo=('pc-ecommerce', 'Layered paper-cut illustration: a big open laptop like a shop window with parcels flying out along ribbons to small houses, a packing table with boxes and a delivery van', '62% 30%', '74% 60%')) + f'''
+              'Orders from every channel in one system, stock you can trust across warehouses and 3PLs, and payouts that reconcile without a spreadsheet.', photo=('real-ecommerce', 'Packing station at a client fulfilment centre with a label printer, cartons and products ready to ship', '62% 50%', '60% 50%')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Common challenges</span><h2>Where growing online brands get stuck</h2></div>
   {checks(['<strong>Overselling.</strong> Stock in the store doesn’t match the warehouse.', '<strong>Orders typed twice.</strong> Web orders re-entered for fulfillment and accounting.', '<strong>Payouts that don’t reconcile.</strong> Fees, refunds and reserves make bank matching painful.', '<strong>Margins you can’t see.</strong> Shipping, returns and channel fees never reach product margin.'])}
@@ -1558,7 +1558,7 @@ add('industries/distribution/', 'distribution',
     'Business Central for wholesale distributors: multi-location inventory, purchasing, picking, shipping and landed costs, set up by a supply chain specialist.',
     page_head('Distribution', 'Industries / Wholesale distribution', 'Business Central for wholesale distributors',
               'Accurate stock, faster purchasing and a warehouse that ships the right order the first time.',
-              photo=('pc-distribution', 'Layered paper-cut illustration: a large distribution warehouse with tall racks of boxes, forklifts, loading docks and delivery trucks driving out along winding roads', '62% 30%', '74% 60%')) + f'''
+              photo=('real-distribution', 'Pallet racking with labeled aisles and stacked cartons in a client distribution warehouse', '62% 50%', '60% 50%')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Common challenges</span><h2>Where distributors lose time and margin</h2><p class="lede">Most of these problems show up when a growing distributor still runs on entry-level accounting. Read the <a href="@/blog/signs-you-have-outgrown-quickbooks/">seven signs your distribution business has outgrown QuickBooks</a>.</p></div>
   {checks(['<strong>Inventory you can’t trust.</strong> System counts drift from what’s on the shelf.', '<strong>Manual purchasing.</strong> Buyers reorder from memory or spreadsheets.', '<strong>Picking errors.</strong> Wrong items or quantities shipped, and costly returns.', '<strong>Hidden costs.</strong> Freight and duty aren’t added to item costs, so margins look better than they are.'])}
@@ -1602,7 +1602,7 @@ add('industries/manufacturing/', 'manufacturing',
     'Business Central Premium for small and midsize manufacturers: bills of materials, production orders, material planning and product costing, with examples.',
     page_head('Manufacturing', 'Industries / Manufacturing', 'Business Central for manufacturers',
               'Plan production, control materials and know what each product really costs to make.',
-              photo=('pc-manufacturing', 'Layered paper-cut illustration: a factory with conveyor belts, big gears and a robotic arm, finished products moving down a line onto waiting trucks', '62% 30%', '74% 60%')) + f'''
+              photo=('real-manufacturing', 'Manufacturing floor at a client site with production machinery, material bins and a reach truck', '62% 50%', '60% 50%')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Common challenges</span><h2>What holds growing manufacturers back</h2><p class="lede">Most small manufacturers start with accounting software and spreadsheets. That works until order volume grows and nobody can say what’s in production, what’s short or what a product really costs.</p></div>
   {checks(['<strong>No production visibility.</strong> Order status lives on the shop floor, not in the system.', '<strong>Costs worked out in spreadsheets.</strong> Material and labor costs are estimates.', '<strong>Material shortages.</strong> Components run out because demand isn’t planned.', '<strong>Disconnected systems.</strong> Production, stock and accounting don’t share data.'])}

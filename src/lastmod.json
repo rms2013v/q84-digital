@@ -84,16 +84,16 @@
   "hash": "50d8ee443933b687"
  },
  "industries/distribution/": {
-  "date": "2026-12-12",
-  "hash": "910addc73d1d3976"
+  "date": "2026-12-15",
+  "hash": "05dbbc231425003d"
  },
  "industries/ecommerce/": {
-  "date": "2026-12-12",
-  "hash": "bd45dba2e22d7281"
+  "date": "2026-12-15",
+  "hash": "4c20f5f417c66f68"
  },
  "industries/manufacturing/": {
-  "date": "2026-12-12",
-  "hash": "bdaf8331cdda39cf"
+  "date": "2026-12-15",
+  "hash": "0d33b71dba1c5c9f"
  },
  "industries/professional-services/": {
   "date": "2026-12-12",
@@ -116,16 +116,16 @@
   "hash": "979a6d1ebe9a8050"
  },
  "integrations/warehouse-insight/": {
-  "date": "2026-12-12",
-  "hash": "c49022e06ceb676f"
+  "date": "2026-12-15",
+  "hash": "12b8dfb44bdd6ffc"
  },
  "licensing/": {
   "date": "2026-12-12",
   "hash": "f57d29c4c755005f"
  },
  "migration/": {
-  "date": "2026-12-12",
-  "hash": "c57a163e49cf9533"
+  "date": "2026-12-15",
+  "hash": "613d1c7dcca46b5a"
  },
  "migration/dynamics-gp/": {
   "date": "2026-12-12",
