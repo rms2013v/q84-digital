@@ -2211,9 +2211,14 @@ def fmt_date(d):
     x = date.fromisoformat(d)
     return f'<time datetime="{d}">{x.strftime("%B")} {x.day}, {x.year}</time>'
 
+def blog_img(jpg, sizes):
+    # Pages use the WebP sizes; the .jpg stays for structured data and social sharing.
+    n = '@/images/' + jpg.removesuffix('.jpg')
+    return f'src="{n}-1000.webp" srcset="' + ', '.join(f'{n}-{w}.webp {w}w' for w in (480, 800, 1000, 1600)) + f'" sizes="{sizes}"'
+
 def post_card(p):
     draft = '<span class="pill low">Placeholder</span>' if p.get('placeholder') else ''
-    art = f'''<img class="post-card-img" src="@/images/{p['image']}" alt="" width="1600" height="904" loading="lazy">''' if p.get('image') else ''
+    art = f'''<img class="post-card-img" {blog_img(p['image'], '(max-width:720px) calc(100vw - 34px), 374px')} alt="" width="1600" height="904" loading="lazy">''' if p.get('image') else ''
     return f'''<a class="card post-card{' has-img' if art else ''}" href="@/blog/{p['slug']}/">{art}<span class="tag">{esc(p['tag'])}</span>{draft}<h3>{esc(p['title'])}</h3><p>{esc(p['summary'])}</p><span class="post-meta">{fmt_date(p['date'])}</span></a>'''
 
 add('blog/', 'blog', 'Business Central & ERP Blog | Q84 Digital',
@@ -2238,7 +2243,7 @@ for p in POSTS:
   <span class="tag post-tag">{esc(p['tag'])}</span>
   <h1>{esc(p['title'])}</h1>
   <div class="byline"><span><span>{fmt_date(p['date'])}</span></span></div>
-  {f'<figure class="post-hero"><img src="@/images/{p["image"]}" alt="{esc(p["image_alt"])}" width="1600" height="904" fetchpriority="high"></figure>' if p.get('image') else ''}
+  {f'<figure class="post-hero"><img {blog_img(p["image"], "(max-width:1160px) calc(100vw - 34px), 1128px" if p.get("after") else "(max-width:752px) calc(100vw - 34px), 720px")} alt="{esc(p["image_alt"])}" width="1600" height="904" fetchpriority="high"></figure>' if p.get('image') else ''}
   {notice}
   <div class="post-body">{p['body']}</div>
   {'' if p.get('after') else '<p style="margin-top:32px"><a class="more" href="@/blog/">← All articles</a></p>'}
