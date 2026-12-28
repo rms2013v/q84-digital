@@ -176,6 +176,10 @@ def footer():
         <a class="logo" href="@/"><span class="logo-mark" aria-hidden="true">Q84</span><span class="logo-text">Q84 Digital<small>Dynamics 365 implementation partner</small></span></a>
         <p>Microsoft Dynamics 365 Business Central partner. <a href="{esc(CFG['ms_partner']['url'])}" target="_blank" rel="noopener">See our Microsoft listing</a>.</p>
         <a class="foot-ms" href="{esc(CFG['ms_partner']['url'])}" target="_blank" rel="noopener"><img src="@/images/microsoft-partner-logo.webp" alt="Microsoft Partner" width="510" height="131" loading="lazy"></a>
+        <div><a href="https://www.topbcpartners.com/partner/q84-digital" target="_blank" rel="noopener" title="Q84 Digital on Top BC Partners" style="display:inline-flex;align-items:center;gap:8px;background:#1e3a5f;color:#fff;font-family:sans-serif;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none;">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+  Listed on TopBC<span style="color:#60a5fa">Partners</span>
+</a></div>
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:4px"><li style="user-select:all">{esc(EMAIL)}</li>{phone}<li><a href="@/business-central-partner-vancouver/">555 Burrard St, Vancouver, BC V7X 1M8</a></li><li><a href="@/business-central-partner-tacoma/">1102 A St Ste 300, Tacoma, WA 98402</a></li></ul>
         {social_links()}
       </div>
