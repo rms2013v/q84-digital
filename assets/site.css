@@ -790,3 +790,10 @@ section[id],[id].band,.sched{scroll-margin-top:calc(env(safe-area-inset-top,0px)
 .onsite-frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:15px}
 .onsite-tag{position:absolute;left:18px;bottom:18px;background:#14233F;color:#fff;font-size:.75rem;font-weight:600;letter-spacing:.04em;padding:6px 10px;border-radius:999px}
 .onsite-fig figcaption{margin-top:22px;font-size:.88rem;color:var(--muted)}
+
+/* Phones: brand block takes a full row so the link columns are not cut off */
+@media (max-width:760px){.foot>div:first-child{grid-column:1/-1}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Footer: Microsoft Partner logo, linked to the Microsoft listing */
+.foot-ms{display:block;width:110px;margin:4px 0}
+.foot-ms img{display:block;width:100%;height:auto}

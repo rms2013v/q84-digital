@@ -174,7 +174,8 @@ def footer():
     <div class="foot">
       <div class="stack" style="gap:12px">
         <a class="logo" href="@/"><span class="logo-mark" aria-hidden="true">Q84</span><span class="logo-text">Q84 Digital<small>Dynamics 365 implementation partner</small></span></a>
-        <p>Microsoft Dynamics 365 Business Central partner.</p>
+        <p>Microsoft Dynamics 365 Business Central partner. <a href="{esc(CFG['ms_partner']['url'])}" target="_blank" rel="noopener">See our Microsoft listing</a>.</p>
+        <a class="foot-ms" href="{esc(CFG['ms_partner']['url'])}" target="_blank" rel="noopener"><img src="@/images/microsoft-partner-logo.webp" alt="Microsoft Partner" width="510" height="131" loading="lazy"></a>
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:4px"><li style="user-select:all">{esc(EMAIL)}</li>{phone}<li><a href="@/business-central-partner-vancouver/">555 Burrard St, Vancouver, BC V7X 1M8</a></li><li><a href="@/business-central-partner-tacoma/">1102 A St Ste 300, Tacoma, WA 98402</a></li></ul>
         {social_links()}
       </div>
@@ -399,7 +400,7 @@ FAQ_HOME = [
     ('Can Business Central replace QuickBooks?', 'Yes. Companies usually move when they need proper inventory, multiple companies or better reporting. We handle the data migration.', ('@/migration/quickbooks/', 'QuickBooks to Business Central')),
     ('Can you move us from Dynamics NAV to Business Central?', 'Yes. Business Central is the modern version of NAV. Depending on your NAV version and custom code, we either upgrade your NAV database or set Business Central up fresh and migrate your data. Most NAV moves take three to six months.', ('@/migration/dynamics-nav/', 'Dynamics NAV to Business Central migration')),
     ('Can Business Central integrate with Shopify?', 'Yes. Business Central has a Shopify connector, and we build other integrations through its APIs.', ('@/integrations/shopify/', 'Shopify integration')),
-    ('Are you a Microsoft partner?', CFG.get('partner_statement') or 'Q84 Digital is an independent Business Central consultancy. Microsoft licenses are billed by Microsoft or a Microsoft licensing partner. We help you choose the right plan, set it up and keep it right-sized as you grow.', ('@/licensing/', 'Licensing & pricing')),
+    ('Are you a Microsoft partner?', CFG.get('partner_statement') or 'Q84 Digital is an independent Business Central consultancy. Microsoft licenses are billed by Microsoft or a Microsoft licensing partner. We help you choose the right plan, set it up and keep it right-sized as you grow.', (CFG['ms_partner']['url'], 'See our Microsoft partner listing')),
     ('Do you only work with companies in Tacoma?', 'No. We have offices in Vancouver, BC and Tacoma, WA, work on site across the Vancouver and Seattle–Tacoma areas, and work remotely with companies anywhere in the US and Canada. Business Central is a cloud system, so most project work happens online either way.', ('@/business-central-partner-tacoma/', 'Business Central in Tacoma & Seattle')),
     ('Who will I actually work with?', 'A senior Q84 Digital consultant with more than 10 years of Microsoft Dynamics experience. We don’t hand projects to a junior team, so the consultants who scope your project are the ones who deliver it.', ('@/about/', 'About Q84 Digital')),
 ]
@@ -407,7 +408,8 @@ FAQ_HOME = [
 def faq_html(items):
     out = []
     for q, a, link in items:
-        more = f' <a href="{link[0]}">{link[1]} →</a>' if link else ''
+        ext = ' target="_blank" rel="noopener"' if link and link[0].startswith('http') else ''
+        more = f' <a href="{link[0]}"{ext}>{link[1]} →</a>' if link else ''
         out.append(f'<details><summary>{esc(q)}</summary><p>{esc(a)}{more}</p></details>')
     return '<div class="faq">' + ''.join(out) + '</div>'
 
@@ -415,10 +417,13 @@ def faq_schema(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in items]}
 
+# Q84's public listings in Microsoft's partner directory: one per office.
+MSP = CFG['ms_partner']
+
 ORG_SCHEMA = {
-    "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Q84 Digital",
+    "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Q84 Digital", "legalName": MSP['name'],
     "url": URL, "email": EMAIL,
-    "description": "Microsoft Dynamics 365 Business Central implementation, integration and support for distributors, manufacturers and inventory-driven businesses.",
+    "description": "Microsoft partner in Vancouver, BC and Tacoma, WA for Dynamics 365 Business Central implementation, integration and support for distributors, manufacturers and inventory-driven businesses.",
     "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Canada"}],
     "address": [{"@type": "PostalAddress", "streetAddress": "555 Burrard St", "addressLocality": "Vancouver", "addressRegion": "BC", "postalCode": "V7X 1M8", "addressCountry": "CA"},
                 {"@type": "PostalAddress", "streetAddress": "1102 A St Ste 300", "addressLocality": "Tacoma", "addressRegion": "WA", "postalCode": "98402", "addressCountry": "US"}],
@@ -429,7 +434,7 @@ ORG_SCHEMA = {
 if CFG.get('phone'):
     ORG_SCHEMA['telephone'] = PHONE_TEL
 if CFG.get('social_linkedin_url'):
-    ORG_SCHEMA['sameAs'] = [u for u in (CFG.get('social_linkedin_url'), CFG.get('social_youtube_url')) if u]
+    ORG_SCHEMA['sameAs'] = [u for u in (CFG.get('social_linkedin_url'), CFG.get('social_youtube_url'), MSP['url']) if u]
 
 WEBSITE_SCHEMA = {
     "@context": "https://schema.org", "@type": "WebSite", "@id": URL + "#website",
@@ -538,7 +543,7 @@ impl_text = (f'Most implementations fall between {esc(impl_range)}, depending on
 
 add('', 'home',
     'Business Central Partner | Vancouver & Tacoma | Q84 Digital',
-    'Microsoft Business Central partner in Vancouver and Tacoma for distributors and manufacturers: implementation, migration from QuickBooks, GP and NAV, and support.',
+    'Microsoft Business Central partner in Vancouver, BC and Tacoma, WA. Implementation, support and migration from QuickBooks, Dynamics GP and NAV.',
     f'''<section class="hero"><div class="wrap">
   <div class="{HERO_CLASS}"><div class="hero-center">
     <a class="announce" href="{CHECKLIST_URL}"><span class="announce-tag">New</span><span>Free ERP Readiness Checklist for Business Central projects</span><span class="announce-link">Download \u2192</span></a>
@@ -1742,7 +1747,7 @@ ABOUT_SCHEMA = {
 ABOUT_PROOF = ('<div class="profile-card">'
     '<div class="stat"><strong>30+</strong><span>Projects delivered</span></div>'
     '<div class="stat"><strong>10+ years</strong><span>Microsoft Dynamics and ERP experience, for every consultant</span></div>'
-    '<div class="stat"><strong>Microsoft partner</strong><span>Full access to Microsoft partner benefits and licensing</span></div>'
+    '<div class="stat"><strong>Microsoft partner</strong><span>Listed by Microsoft for both our Vancouver and Tacoma offices</span></div>'
     '<div class="stat"><strong>Same people</strong><span>From the first workshop to support after go-live</span></div></div>')
 ABOUT_TEAM = CFG.get('team') or []
 
@@ -1787,7 +1792,7 @@ add('about/', 'about',
 </div></section>
 <section{_band(True)}><div class="wrap split">
   <div class="stack"><span class="eyebrow">Two offices</span><h2>Vancouver and Tacoma, working across the US and Canada</h2><p class="lede">We have offices in Vancouver, British Columbia and Tacoma, Washington. We work on site across the Vancouver and Seattle–Tacoma areas, and remotely with clients anywhere in the US and Canada.</p><p><a class="more" href="@/business-central-partner-vancouver/">Business Central partner in Vancouver →</a></p><p><a class="more" href="@/business-central-partner-tacoma/">Business Central partner in Tacoma →</a></p></div>
-  {checks(['<strong>Who we work with:</strong> distributors and manufacturers, plus service businesses such as construction and restoration companies, clinics and agencies.', '<strong>Microsoft partner:</strong> ' + esc(CFG.get('partner_statement') or 'We help you choose and manage the right Microsoft licenses.')])}
+  {checks(['<strong>Who we work with:</strong> distributors and manufacturers, plus service businesses such as construction and restoration companies, clinics and agencies.', '<strong>Microsoft partner:</strong> ' + esc((CFG.get('partner_statement') or 'We help you choose and manage the right Microsoft licenses.').removeprefix('Yes. ')) + f' <a href="{esc(MSP["url"])}" target="_blank" rel="noopener">See our Microsoft partner listing →</a>'])}
 </div></section>
 {cta('Meet the people who would run your project')}''', [ABOUT_SCHEMA])
 
@@ -1796,7 +1801,7 @@ TAC = {'street': '1102 A St Ste 300', 'city': 'Tacoma', 'region': 'WA', 'postal'
        'maps': 'https://maps.google.com/?cid=17044258344101276518',
        'directions': 'https://www.google.com/maps/dir/?api=1&destination=Q84+Digital+1102+A+St+Ste+300+Tacoma+WA+98402'}
 LOCAL_SCHEMA = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": URL + "business-central-partner-tacoma/#office",
-                "name": "Q84 Digital", "url": URL + "business-central-partner-tacoma/", "parentOrganization": {"@id": URL + "#organization"},
+                "name": "Q84 Digital", "url": URL + "business-central-partner-tacoma/", "sameAs": [MSP['tacoma']], "parentOrganization": {"@id": URL + "#organization"},
                 "description": "Microsoft Dynamics 365 Business Central partner in Tacoma, WA: implementation, data migration, integrations and support for Puget Sound businesses.",
                 "address": {"@type": "PostalAddress", "streetAddress": TAC['street'], "addressLocality": TAC['city'], "addressRegion": TAC['region'], "postalCode": TAC['postal'], "addressCountry": TAC['country']},
                 "hasMap": TAC['maps'],
@@ -1806,6 +1811,7 @@ LOCAL_SCHEMA = {"@context": "https://schema.org", "@type": "ProfessionalService"
 if CFG.get('phone'):
     LOCAL_SCHEMA['telephone'] = PHONE_TEL
 FAQ_LOCAL = [
+    ('Is Q84 Digital a Microsoft partner in Tacoma?', 'Yes. Q84 Digital is a Microsoft partner, and our Tacoma office is listed in Microsoft’s partner directory. We implement, migrate and support Dynamics 365 Business Central.', (MSP['tacoma'], 'See our Tacoma listing')),
     ('Why choose a Business Central partner based in Tacoma?', 'Most of a Business Central project can happen online, but discovery workshops, warehouse walkthroughs, training and go-live day go better in person. With an office in Tacoma, we can be there for those moments without travel costs on your invoice, and we work the same Pacific hours as your team.', None),
     ('Do you meet clients in person?', 'Yes, for companies in the Seattle–Tacoma area. Discovery workshops, warehouse walkthroughs, training and go-live support can happen at your office or warehouse. Day-to-day project work happens online.', None),
     ('Can Business Central handle Washington sales tax?', 'Yes. Washington uses destination-based sales tax, so the rate depends on where goods are delivered. Business Central handles this with tax areas and jurisdictions, or you can connect a tax engine such as Avalara if you ship to many locations or several states.', None),
@@ -1813,9 +1819,9 @@ FAQ_LOCAL = [
     ('Do you only work with companies in Washington?', 'No. We have offices in Tacoma and Vancouver, BC, and Business Central is a cloud system, so we work remotely with companies across the US and Canada.', ('@/business-central-partner-vancouver/', 'Business Central partner in Vancouver, BC')),
 ]
 add('business-central-partner-tacoma/', 'local',
-    'Business Central Partner in Tacoma, WA | Q84 Digital',
+    'Microsoft Business Central Partner in Tacoma, WA',
     'Microsoft Dynamics 365 Business Central partner in Tacoma, WA. Experienced consultants for implementation, migration and support across the Puget Sound.',
-    page_head('Tacoma, WA', 'Business Central in Tacoma', 'Business Central partner in Tacoma, WA',
+    page_head('Tacoma, WA', 'Business Central in Tacoma', 'Microsoft Business Central partner in Tacoma, WA',
               'Microsoft Dynamics 365 Business Central implementation, migration and support for distributors, manufacturers and service businesses in Tacoma, Seattle and across the Puget Sound.', photo=('tacoma-rainier', 'Mount Rainier at sunrise above the Port of Tacoma, with container cranes along the waterfront', '0% 55%', '52% 60%', '138%')) + f'''
 <section><div class="wrap split">
   <div class="stack"><span class="eyebrow">Local partner</span><h2>A Business Central partner based in Tacoma</h2>
@@ -1825,6 +1831,8 @@ add('business-central-partner-tacoma/', 'local',
 <section class="band"><div class="wrap split">
   <div class="stack"><span class="eyebrow">Our Tacoma office</span><h2>Contact our Tacoma office</h2>
     <p class="lede">Call, email or book a free 30-minute call to talk through your project with a senior consultant.</p>
+    <p><strong>Microsoft partner.</strong> Our Tacoma office is listed in Microsoft’s partner directory as {esc(MSP['name'])}.</p>
+    <p><a class="more" href="{esc(MSP['tacoma'])}" target="_blank" rel="noopener">See our Tacoma listing on Microsoft Marketplace →</a></p>
     <p><a class="more" href="{TAC['maps']}" target="_blank" rel="noopener">View Q84 Digital on Google Maps →</a></p></div>
   <div class="card stack" style="gap:10px">
     <h3>Q84 Digital, Tacoma</h3>
@@ -1876,7 +1884,7 @@ VAN = {'street': '555 Burrard St', 'city': 'Vancouver', 'region': 'BC', 'postal'
        'hours': 'Monday to Friday, 8 a.m. to 5 p.m. Pacific'}
 VAN_URL = '@/business-central-partner-vancouver/'
 VAN_SCHEMA = {"@context": "https://schema.org", "@type": "ProfessionalService", "@id": URL + "business-central-partner-vancouver/#office",
-              "name": "Q84 Digital", "url": URL + "business-central-partner-vancouver/", "parentOrganization": {"@id": URL + "#organization"},
+              "name": "Q84 Digital", "url": URL + "business-central-partner-vancouver/", "sameAs": [MSP['vancouver']], "parentOrganization": {"@id": URL + "#organization"},
               "description": "Microsoft Dynamics 365 Business Central partner in Vancouver, BC: implementation, data migration, integrations and support for Lower Mainland businesses.",
               "address": {"@type": "PostalAddress", "streetAddress": VAN['street'], "addressLocality": VAN['city'], "addressRegion": VAN['region'], "postalCode": VAN['postal'], "addressCountry": VAN['country']},
               "hasMap": VAN['maps'], "image": URL + "images/og-default-photo.jpg", "logo": URL + "images/logo.png", "email": EMAIL,
@@ -1886,15 +1894,16 @@ VAN_SCHEMA = {"@context": "https://schema.org", "@type": "ProfessionalService", 
 if CFG.get('phone'):
     VAN_SCHEMA['telephone'] = PHONE_TEL
 FAQ_VAN = [
+    ('Is Q84 Digital a Microsoft partner in Vancouver?', 'Yes. Q84 Digital is a Microsoft partner, and our Vancouver office is listed in Microsoft’s partner directory. We implement, migrate and support Dynamics 365 Business Central.', (MSP['vancouver'], 'See our Vancouver listing')),
     ('Do you meet clients in person in Vancouver?', 'Yes. Our office is at 555 Burrard St in downtown Vancouver, and we work on site with companies across the Vancouver area for discovery workshops, warehouse walkthroughs, training and go-live support. Day-to-day project work happens online.', None),
     ('Can Business Central handle GST and PST in British Columbia?', 'Yes. The Canadian version of Business Central handles GST, PST and HST with tax areas and tax groups, so a BC sale can carry 5% GST and 7% PST while a sale shipped to Ontario carries 13% HST. We set up the tax areas, exemptions and reports for the provinces and US states you sell into.', None),
     ('Can you set up a company that trades in both Canada and the US?', 'Yes. Business Central handles CAD and USD with exchange rates and realized and unrealized gains, and can run a Canadian and a US company side by side with intercompany transactions and consolidated reporting. We have offices in both Vancouver, BC and Tacoma, WA.', None),
     ('Do you only work with companies in British Columbia?', 'No. We have offices in Vancouver and Tacoma, and Business Central is a cloud system, so we work remotely with companies across Canada and the US.', None),
 ]
 add('business-central-partner-vancouver/', 'local-van',
-    'Business Central Partner in Vancouver, BC | Q84 Digital',
+    'Microsoft Business Central Partner in Vancouver, BC',
     'Microsoft Dynamics 365 Business Central partner in Vancouver, BC. Experienced consultants for implementation, migration and support across the Lower Mainland.',
-    page_head('Vancouver, BC', 'Business Central in Vancouver', 'Business Central partner in Vancouver, BC',
+    page_head('Vancouver, BC', 'Business Central in Vancouver', 'Microsoft Business Central partner in Vancouver, BC',
               'Microsoft Dynamics 365 Business Central implementation, migration and support for distributors, manufacturers and service businesses in Vancouver and across the Lower Mainland.',
               photo=('vancouver-skyline', 'Downtown Vancouver skyline at dusk with the snow-covered North Shore mountains behind', '50% 88%', '62% 100%')) + f'''
 <section><div class="wrap split">
@@ -1905,6 +1914,8 @@ add('business-central-partner-vancouver/', 'local-van',
 <section class="band"><div class="wrap split">
   <div class="stack"><span class="eyebrow">Our Vancouver office</span><h2>Contact our Vancouver office</h2>
     <p class="lede">Call, email or book a free 30-minute call to talk through your project with a senior consultant.</p>
+    <p><strong>Microsoft partner.</strong> Our Vancouver office is listed in Microsoft’s partner directory as {esc(MSP['name'])}.</p>
+    <p><a class="more" href="{esc(MSP['vancouver'])}" target="_blank" rel="noopener">See our Vancouver listing on Microsoft Marketplace →</a></p>
     <p><a class="more" href="{VAN['maps']}" target="_blank" rel="noopener">View Q84 Digital on Google Maps →</a></p></div>
   <div class="card stack" style="gap:10px">
     <h3>Q84 Digital, Vancouver</h3>
@@ -2603,7 +2614,7 @@ analytics_line = ''.join([
 ]) or '<p>This site does not currently use analytics or advertising cookies.</p>'
 add('privacy/', 'privacy', 'Privacy Policy | Q84 Digital',
     'How Q84 Digital collects, uses and protects personal information submitted through this website.',
-    page_head('Privacy', 'Privacy', 'Privacy policy', f'Last updated {date.today().strftime("%B %-d, %Y")}.', button=False) + f'''
+    page_head('Privacy', 'Privacy', 'Privacy policy', f'Last updated {date.fromisoformat(CFG["privacy_updated"]).strftime("%B %-d, %Y")}.', button=False) + f'''
 <section style="padding-top:24px"><div class="wrap prose">
 <p>This policy explains how Q84 Digital handles personal information you share through this website.{legal_line}</p>
 <h2>What we collect</h2><p>When you request a consultation we collect the details you enter: your name, business email, company, the topic you choose and any message you write. When you download the ERP Readiness Checklist we collect your email address and, if you enter them, your first name and company.</p>
@@ -2898,6 +2909,7 @@ def _llms_section(title, prefixes):
 llms = (f'# Q84 Digital\n\n> Q84 Digital is a Microsoft partner that implements, migrates, integrates and supports Microsoft Dynamics 365 Business Central '
         f'for distributors, manufacturers, e-commerce and professional services companies. Offices in Vancouver, BC and Tacoma, WA; '
         f'clients across the US and Canada.\n\n'
+        f'Microsoft partner listing: {MSP["url"]}\n\n'
         f'Contact: {EMAIL}' + (f', {CFG["phone"]}' if CFG.get('phone') else '') + '\n'
         + _llms_section('Services', ('business-central/', 'implementation/', 'rescue/', 'development/', 'support/', 'licensing/'))
         + _llms_section('Migration', ('migration/',))

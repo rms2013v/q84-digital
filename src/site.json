@@ -14,7 +14,14 @@
   "consultant_photo": "oleh-karnaukhov.webp",
   "allow_indexing": true,
   "implementation_range": "",
-  "partner_statement": "Yes. Q84 Digital is a Microsoft partner with full access to Microsoft partner benefits. We help you choose the right licenses, set up Business Central and keep it right-sized as you grow.",
+  "partner_statement": "Yes. Q84 Digital is a Microsoft partner, listed in Microsoft’s partner directory for both our Vancouver, BC and Tacoma, WA offices. We help you choose the right licenses, set up Business Central and keep it right-sized as you grow.",
+  "privacy_updated": "2026-12-13",
+  "ms_partner": {
+    "name": "Q84 Digital LLC",
+    "url": "https://marketplace.microsoft.com/en-us/partners/de13049c-0200-4485-be70-a809ca4c3cc2/overview",
+    "vancouver": "https://marketplace.microsoft.com/en-us/partners/de13049c-0200-4485-be70-a809ca4c3cc2/overview?location=3e49fdf4-4d64-495d-a7e4-6eefd566a7c3",
+    "tacoma": "https://marketplace.microsoft.com/en-us/partners/de13049c-0200-4485-be70-a809ca4c3cc2/overview?location=5d82ef6e-71a5-4dbb-a2d8-bd278f56a23a"
+  },
   "case_studies": [],
   "testimonials": [
       {

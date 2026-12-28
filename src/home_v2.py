@@ -52,7 +52,7 @@ def home(s):
     # C: SEO copy - why Q84 Digital
     c = '''<section id="why-q84"><div class="wrap">
   <div class="section-head"><span class="eyebrow">Why Q84 Digital</span><h2>A Business Central partner that knows how your business runs</h2>
-    <p class="lede">Q84 Digital implements Microsoft Dynamics 365 Business Central for distributors, manufacturers and service businesses across the US and Canada. Here’s when it’s time for a new ERP, and why companies choose us to deliver it.</p></div>
+    <p class="lede">Q84 Digital is a Microsoft partner with offices in Vancouver, BC and Tacoma, WA. We implement Dynamics 365 Business Central for distributors, manufacturers and service businesses across the US and Canada. Here’s when it’s time for a new ERP, and why companies choose us to deliver it.</p></div>
   <div class="rd-why">
     <article class="rd-why-col"><span class="rd-why-n">01</span><h3>Common signs you need a new ERP</h3>
       <ul class="rd-ticks">
