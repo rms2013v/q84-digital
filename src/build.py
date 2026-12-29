@@ -2220,6 +2220,45 @@ POSTS = [
          body='''<p>This questionnaire works as a quick refresher for seasoned D365 SCM professionals and a solid starting point for junior consultants.</p>
 <p>This questionnaire contains the business questions I work through before touching configuration. Each question lists the common answers, what each answer means in SCM, and the configuration impact. Answers flagged <strong>Blocker</strong> stop the build until resolved. Answers flagged <strong>Needs approval</strong> require a named owner to sign off.</p>
 <p>It has 81 questions in 14 topic sections, which feed a 9-step build plan. Work through it below, on its own or live in a design workshop. Prefer paper? Download the same questions as a fillable PDF.</p>'''),
+    dict(slug='copilot-in-business-central',
+         title='Just ask: what Copilot can do for you in Business Central',
+         seo_title='What Copilot Can Do in Business Central | Q84 Digital',
+         date='2026-12-29', tag='Copilot',
+         image='blog-copilot-cover.jpg', image_alt='Just ask Business Central: Copilot answering a question about overdue invoices beside an analysis view',
+         summary='Ask about your own data, build analysis views from a plain-English prompt and draft sales order lines: what Copilot does in Business Central, with real screens.',
+         cta=('Get Copilot working with your own data', 'Pick a time for a free 30-minute assessment. We’ll look at which Copilot features fit how your team works.'),
+         body='''
+<p>“Which customers have overdue invoices, and how much do they owe?”</p>
+<p>We typed that into Copilot in our Business Central demo company. It came back with five customers, 14 overdue invoices and a total of $123,489.66 CAD, broken down by customer. We didn’t run a report or set a filter.</p>
+<p>Copilot now covers a lot of everyday work in Microsoft Dynamics 365 Business Central, from answering questions to building analysis views and drafting order lines. Here is what you can ask it to do today, with real screens.</p>
+<h2>1. Ask about your own data</h2>
+<p>Starting with version 29, Microsoft Copilot replaces the older Chat with Copilot in Business Central. Open it from the button near the top right of any page and ask in plain English.</p>
+<figure class="bc-shot"><img src="@/images/blog-copilot-ask-1600.webp" srcset="@/images/blog-copilot-ask-800.webp 800w, @/images/blog-copilot-ask-1600.webp 1600w" sizes="(max-width:752px) calc(100vw - 34px), 720px" alt="Copilot in Business Central listing overdue invoices by customer, next to three example questions" width="1600" height="900" loading="lazy"><figcaption>Copilot’s answer in our demo company, with two more questions to try.</figcaption></figure>
+<p>You can keep going with follow-up questions, and answers can include links to the records behind them, so you can check the source. Copilot also explains how things work: try “How do I post a sales order?” or “Explain the Inventory Setup page.”</p>
+<p>It sees only what your own Business Central permissions allow. It is also read-only, so asking a question can’t change a record.</p>
+<h2>2. Build an analysis view by describing it</h2>
+<p>This is the one to try if you export to Excel every Monday. Open a list, such as customer ledger entries or items, choose <strong>Copilot &gt; Analyze list</strong>, and describe the view you want.</p>
+<figure class="bc-shot"><img src="@/images/blog-copilot-analysis-1600.webp" srcset="@/images/blog-copilot-analysis-800.webp 800w, @/images/blog-copilot-analysis-1600.webp 1600w" sizes="(max-width:752px) calc(100vw - 34px), 720px" alt="A pivot view of customer invoices by month, built by Copilot in Business Central" width="1600" height="900" loading="lazy"><figcaption>Customer balances by month, built from a plain-English prompt.</figcaption></figure>
+<p>Copilot sets up the rows, columns, totals and filters. Not quite right? Tell it what to change, or adjust it by hand. Then keep it as a tab on that list and come back to it whenever you need it.</p>
+<p>Some to try on your item list:</p>
+<ul><li>Show low-stock items by category</li><li>Show average cost per category</li><li>Group items by vendor’s country/region</li></ul>
+<h2>3. Get the summary before the call</h2>
+<p>Open a customer and Copilot puts the main points beside the record. In our demo, it showed straight away that School of Fine Art had $85,401.00 CAD overdue. That’s useful to know before you pick up the phone.</p>
+<figure class="bc-shot"><img src="@/images/blog-copilot-summary-1600.webp" srcset="@/images/blog-copilot-summary-800.webp 800w, @/images/blog-copilot-summary-1600.webp 1600w" sizes="(max-width:752px) calc(100vw - 34px), 720px" alt="Copilot summary on a Business Central customer card showing overdue payments and balance" width="1600" height="900" loading="lazy"><figcaption>A Copilot summary on a customer card. Each underlined figure is a link.</figcaption></figure>
+<h2>4. Turn a request into order lines</h2>
+<p>A customer asks for “4 ATHENS desks and 6 PARIS guest chairs, black.” On the sales order, choose <strong>Suggest sales lines</strong> and type it in, paste their message, or attach their file. Copilot finds the matching items and proposes the lines. Nothing is added until you’ve reviewed it.</p>
+<figure class="bc-shot"><img src="@/images/blog-copilot-sales-lines-1600.webp" srcset="@/images/blog-copilot-sales-lines-800.webp 800w, @/images/blog-copilot-sales-lines-1600.webp 1600w" sizes="(max-width:752px) calc(100vw - 34px), 720px" alt="The Suggest Sales Lines window in Business Central with an order typed in plain English" width="1600" height="900" loading="lazy"><figcaption>Describe the order in plain English, then choose Generate.</figcaption></figure>
+<h2>5. Hand over the repetitive work</h2>
+<p>Copilot can also:</p>
+<ul><li>Propose matches between bank statement lines and ledger entries</li><li>Suggest values for fields as you fill in a record</li><li>Draft product descriptions from an item’s attributes</li></ul>
+<p>Agents go further. The <strong>Sales Order Agent</strong> turns emailed requests into quotes for you to review, then into orders once the customer confirms. The <strong>Payables Agent</strong> picks up vendor invoices from a mailbox and matches them to purchase orders and receipts.</p>
+<h2>Before you start</h2>
+<ul><li><strong>Check what’s on.</strong> Search for “Copilot &amp; agent capabilities” in Business Central. An administrator can switch each feature on or off.</li><li><strong>Check the billing type.</strong> On our system, chat, list analysis, summaries and sales line suggestions show as “Not Billed”. The agents are billed.</li><li><strong>Expect some previews.</strong> The new Copilot chat, summaries and sales line suggestions are still in preview, so details may change.</li><li><strong>Review the results.</strong> Copilot can be wrong. Check important numbers against the records.</li></ul>
+<figure class="bc-shot"><img src="@/images/blog-copilot-capabilities-1600.webp" srcset="@/images/blog-copilot-capabilities-800.webp 800w, @/images/blog-copilot-capabilities-1600.webp 1600w" sizes="(max-width:752px) calc(100vw - 34px), 720px" alt="The Copilot and agent capabilities page in Business Central, listing each feature, its status and billing type" width="1600" height="900" loading="lazy"><figcaption>Every Copilot feature, its status and its billing type on one page.</figcaption></figure>
+<p>These features are for Business Central online. If you’re still on NAV or an on-premises version, they’re one more reason to <a href="@/migration/dynamics-nav/">look at the move</a>.</p>
+<h2>What would you ask first?</h2>
+<p>Pick one question your team answers with a report or a spreadsheet today, and try it in Copilot. If you’d like help getting it working with your own data, <a href="@/contact/">book a free assessment</a>.</p>
+<p><em>Screens show Microsoft’s CRONUS demo data.</em></p>'''),
 ]
 
 def fmt_date(d):

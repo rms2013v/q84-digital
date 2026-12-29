@@ -8,12 +8,16 @@
   "hash": "6c8e82b7c44be053"
  },
  "blog/": {
-  "date": "2026-12-14",
-  "hash": "c4600f2f93d61fd5"
+  "date": "2026-12-29",
+  "hash": "14f6fa1839934f34"
  },
  "blog/business-central-vs-netsuite/": {
   "date": "2026-12-12",
   "hash": "41df17458f01b10a"
+ },
+ "blog/copilot-in-business-central/": {
+  "date": "2026-12-29",
+  "hash": "b93dc51b08be773b"
  },
  "blog/d365-scm-warehouse-management-questionnaire/": {
   "date": "2026-12-14",

@@ -57,6 +57,7 @@ Contact: hello@q84digital.com, (888) 340-1231
 - [Business Central vs NetSuite for Distributors (2027)](https://q84digital.com/blog/business-central-vs-netsuite/): An honest comparison of Business Central and NetSuite for small distributors: pricing, warehouse features, Microsoft 365 fit and when each one fits best.
 - [NAV to Business Central: What Happens to Customizations](https://q84digital.com/blog/nav-customizations-business-central/): Years of NAV custom code is the biggest question in any move to Business Central. Here’s how each customization is kept, replaced, rebuilt or retired.
 - [D365 SCM Warehouse Management Questionnaire](https://q84digital.com/blog/d365-scm-warehouse-management-questionnaire/): An interactive design questionnaire for a new warehouse in Dynamics 365 Supply Chain Management: 81 questions in 14 sections, with the configuration impact of each answer, blockers, approvals, a build plan and a decision record.
+- [What Copilot Can Do in Business Central](https://q84digital.com/blog/copilot-in-business-central/): Ask about your own data, build analysis views from a plain-English prompt and draft sales order lines: what Copilot does in Business Central, with real screens.
 
 ## Company
 
