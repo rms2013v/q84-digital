@@ -2303,7 +2303,8 @@ for p in POSTS:
   {'' if p.get('after') else '<p style="margin-top:32px"><a class="more" href="@/blog/">← All articles</a></p>'}
 </div></article>{p['after']() if p.get('after') else ''}
 {checklist_promo() if p.get('promo', True) else ''}
-{cta(*p.get('cta', ()))}''', [schema])
+{cta(*p.get('cta', ()))}''', [schema],
+        image=(p['image'], p['image_alt'], 1600, 904) if p.get('image') else None)  # link previews use the post's cover
 
 # CONTACT
 phone_card = f'<div class="card"><span class="tag">Phone</span><p class="mono" style="color:var(--ink)"><a href="tel:{PHONE_TEL}" style="color:inherit">{esc(CFG["phone"])}</a></p></div>' if CFG.get('phone') else ''
@@ -2712,8 +2713,9 @@ def render(p):
     bc = breadcrumb_schema(p)
     if p.get('subnav'): p = dict(p, body=with_subnav(p['body']))
     if bc: p = dict(p, schema=p['schema'] + [bc])
-    img, img_alt = p.get('image') or ('og-default-photo.jpg', 'Q84 Digital: Microsoft Business Central for distribution and manufacturing')
+    img, img_alt, *img_size = p.get('image') or ('og-default-photo.jpg', 'Q84 Digital: Microsoft Business Central for distribution and manufacturing')
     img_url = URL + 'images/' + img
+    img_w, img_h = img_size or (1200, 630)
     schema = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>\n' for s in p['schema'])
     noindex = '' if CFG.get('allow_indexing', True) else '<meta name="robots" content="noindex, nofollow">\n'
     verify = noindex + (f'<meta name="google-site-verification" content="{esc(CFG["gsc_verification"])}">\n' if CFG.get('gsc_verification') else '')
@@ -2736,8 +2738,8 @@ def render(p):
 <meta property="og:description" content="{esc(p['desc'])}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{img_url}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="{img_w}">
+<meta property="og:image:height" content="{img_h}">
 <meta property="og:image:alt" content="{esc(img_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{img_url}">
